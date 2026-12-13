@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics failure-mode fragment",
+  "description": "YAML frontmatter for a fragment under skill-source/fragments/failure_mode/. Body is one short imperative 'Do not …' paragraph naming a process-time mistake the role must avoid.",
+  "type": "object",
+  "required": ["fragment_id", "display_name"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^failure_mode\\.[a-z][a-z0-9_]*$"
+    },
+    "display_name": { "type": "string", "minLength": 1 },
+    "applies_when": {
+      "type": "object",
+      "description": "Optional predicate describing when this failure mode is relevant. AND-of-key-membership over the four state namespaces (scalar = equality, list = set membership).",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

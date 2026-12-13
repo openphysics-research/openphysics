@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics canon skill block (v2)",
+  "description": "YAML frontmatter for the canon root-file template under skill-source/canon/. Exactly one canon block defines the provider root guidance file (Claude Code CLAUDE.md / Codex AGENTS.md). Body-only; the compositor expands body-level conditionals before adapters render the flat body.",
+  "type": "object",
+  "required": ["block_id", "kind"],
+  "properties": {
+    "block_id": {
+      "type": "string",
+      "pattern": "^canon\\.[a-z][a-z0-9_]*$"
+    },
+    "kind": { "const": "canon" },
+    "max_words": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": false
+}

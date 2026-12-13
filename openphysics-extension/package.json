@@ -1,0 +1,467 @@
+{
+  "name": "openphysics",
+  "displayName": "OpenPhysics",
+  "description": "A research environment for theoretical physics where you and LLM agents work on a shared research record.",
+  "version": "1.0.0",
+  "publisher": "OpenPhysics",
+  "icon": "media/logo.png",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openphysics-research/openphysics.git",
+    "directory": "openphysics-extension"
+  },
+  "files": [
+    "bundled",
+    "dist",
+    "docs",
+    "media",
+    "package.json",
+    "walkthroughs",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "QUICK-START.md",
+    "RELEASE-NOTES.md"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Data Science",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "physics",
+    "theoretical physics",
+    "research",
+    "dependency graph",
+    "AI agents",
+    "LLM",
+    "Claude Code",
+    "Codex",
+    "OpenCode",
+    "MCP"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:openphysicsAttribution",
+    "onWebviewPanel:openphysicsAudit",
+    "onWebviewPanel:openphysicsClusterGraph",
+    "onWebviewPanel:openphysicsCommsBrowser",
+    "onWebviewPanel:openphysicsDashboard",
+    "onWebviewPanel:openphysicsGraph",
+    "onWebviewPanel:openphysicsLiterature",
+    "onWebviewPanel:openphysicsNodeInspector",
+    "onWebviewPanel:openphysicsPredicatePlayground",
+    "onWebviewPanel:openphysicsProject",
+    "onWebviewPanel:openphysicsProjectGuidance",
+    "onWebviewPanel:openphysicsProposals",
+    "onWebviewPanel:openphysicsReferencesView",
+    "onWebviewPanel:openphysicsSettings",
+    "onWebviewPanel:openphysicsSharing",
+    "onWebviewPanel:openphysicsSharingInspection",
+    "onWebviewPanel:openphysicsSkillWorkshop",
+    "onWebviewPanel:openphysicsSubstitutionInspector",
+    "onWebviewPanel:openphysicsWizard"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openphysics",
+          "title": "OpenPhysics",
+          "icon": "media/openphysics.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "openphysics.refresh",
+        "title": "OpenPhysics: Refresh"
+      },
+      {
+        "command": "openphysics.retryNativeLayout",
+        "title": "OpenPhysics: Retry Native Graph Layout"
+      },
+      {
+        "command": "openphysics.setupBackend",
+        "title": "OpenPhysics: Install or Update"
+      },
+      {
+        "command": "openphysics.chooseInstallLocation",
+        "title": "OpenPhysics: Change Install Location",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "openphysics.rollbackBackend",
+        "title": "OpenPhysics: Roll Back Last Update"
+      },
+      {
+        "command": "openphysics.restoreAuthoringBackup",
+        "title": "OpenPhysics: Restore Authoring Backup…"
+      },
+      {
+        "command": "openphysics.removeBackend",
+        "title": "OpenPhysics: Remove Installed Files…"
+      },
+      {
+        "command": "openphysics.startDaemon",
+        "title": "OpenPhysics: Start Engine"
+      },
+      {
+        "command": "openphysics.restartDaemon",
+        "title": "OpenPhysics: Restart Engine"
+      },
+      {
+        "command": "openphysics.stopDaemon",
+        "title": "OpenPhysics: Stop Engine"
+      },
+      {
+        "command": "openphysics.initializeProject",
+        "title": "OpenPhysics: Initialize Project"
+      },
+      {
+        "command": "openphysics.finishSetup",
+        "title": "OpenPhysics: Finish Project Setup"
+      },
+      {
+        "command": "openphysics.showProviderStatus",
+        "title": "OpenPhysics: Show Provider Status"
+      },
+      {
+        "command": "openphysics.runProviderSetupAction",
+        "title": "OpenPhysics: Run Provider Setup Action"
+      },
+      {
+        "command": "openphysics.showOutput",
+        "title": "OpenPhysics: Show Output"
+      },
+      {
+        "command": "openphysics.openGraphViewer",
+        "title": "OpenPhysics: Open Graph Viewer"
+      },
+      {
+        "command": "openphysics.openNodeInspector",
+        "title": "OpenPhysics: Open Node Inspector"
+      },
+      {
+        "command": "openphysics.openProposalReview",
+        "title": "OpenPhysics: Review Node-Edit Proposals"
+      },
+      {
+        "command": "openphysics.openAuditView",
+        "title": "OpenPhysics: Open Activity Log"
+      },
+      {
+        "command": "openphysics.showReleaseNotes",
+        "title": "OpenPhysics: What's New"
+      },
+      {
+        "command": "openphysics.composeSkills",
+        "title": "OpenPhysics: Compose Skills"
+      },
+      {
+        "command": "openphysics.setProvider",
+        "title": "OpenPhysics: Set Provider"
+      },
+      {
+        "command": "openphysics.editProjectGuidance",
+        "title": "OpenPhysics: Edit Project Guidance"
+      },
+      {
+        "command": "openphysics.openProject",
+        "title": "OpenPhysics: Open Project Page"
+      },
+      {
+        "command": "openphysics.openSettings",
+        "title": "OpenPhysics: Open Settings"
+      },
+      {
+        "command": "openphysics.toggleFlagRepairMode",
+        "title": "OpenPhysics: Toggle Flag Repair Mode"
+      },
+      {
+        "command": "openphysics.toggleAutoNodeEdits",
+        "title": "OpenPhysics: Toggle Allow Agent Node Edits"
+      },
+      {
+        "command": "openphysics.toggleAgentFlagClearing",
+        "title": "OpenPhysics: Toggle Allow Agent Flag-Clearing"
+      },
+      {
+        "command": "openphysics.lockLabels",
+        "title": "OpenPhysics: Lock Labels"
+      },
+      {
+        "command": "openphysics.unlockLabels",
+        "title": "OpenPhysics: Unlock Labels"
+      },
+      {
+        "command": "openphysics.openSkillSource",
+        "title": "OpenPhysics: Open Skill Source"
+      },
+      {
+        "command": "openphysics.showSkillDiagnostics",
+        "title": "OpenPhysics: Show Skill Workshop"
+      },
+      {
+        "command": "openphysics.showSkillManifest",
+        "title": "OpenPhysics: Show Skill Manifest"
+      },
+      {
+        "command": "openphysics.scaffoldRole",
+        "title": "OpenPhysics: Scaffold New Role"
+      },
+      {
+        "command": "openphysics.scaffoldCapability",
+        "title": "OpenPhysics: Scaffold New Capability"
+      },
+      {
+        "command": "openphysics.openTmpConfig",
+        "title": "OpenPhysics: Open Authoring Test Config (.tmp/config.json)"
+      },
+      {
+        "command": "openphysics.openPredicatePlayground",
+        "title": "OpenPhysics: Open Predicate Playground"
+      },
+      {
+        "command": "openphysics.openSubstitutionInspector",
+        "title": "OpenPhysics: Open Substitution Inspector"
+      },
+      {
+        "command": "openphysics.openReferencesView",
+        "title": "OpenPhysics: Open References View"
+      },
+      {
+        "command": "openphysics.openLiterature",
+        "title": "OpenPhysics: Open Literature"
+      },
+      {
+        "command": "openphysics.openAttributionResolution",
+        "title": "OpenPhysics: Resolve Subagent Attribution"
+      },
+      {
+        "command": "openphysics.openDashboard",
+        "title": "OpenPhysics: Open Dashboard"
+      },
+      {
+        "command": "openphysics.openCommsBrowser",
+        "title": "OpenPhysics: Open Communications Browser"
+      },
+      {
+        "command": "openphysics.openClusterGraph",
+        "title": "OpenPhysics: Open Cluster Graph"
+      },
+      {
+        "command": "openphysics.openSharing",
+        "title": "OpenPhysics: Open Sharing"
+      },
+      {
+        "command": "openphysics.openUserGuide",
+        "title": "OpenPhysics: Open the User Guide"
+      }
+    ],
+    "views": {
+      "openphysics": [
+        {
+          "id": "openphysics.statusView",
+          "name": "OpenPhysics"
+        },
+        {
+          "id": "openphysics.footerView",
+          "type": "webview",
+          "name": "Version",
+          "initialSize": 10
+        }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "openphysics.chooseInstallLocation",
+          "when": "view == openphysics.statusView && viewItem == openphysics.installLocation",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "openphysics.openClusterGraph",
+          "when": "openphysics.cartographyEnabled"
+        },
+        {
+          "command": "openphysics.openReferencesView",
+          "when": "openphysics.authoringMode"
+        },
+        {
+          "command": "openphysics.openTmpConfig",
+          "when": "openphysics.authoringMode"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "openphysics.statusView",
+        "contents": "Open a folder to hold your OpenPhysics project — its notes, calculations, and knowledge graph all live inside it.\n\n[Open Folder](command:vscode.openFolder)",
+        "when": "workbenchState == empty"
+      },
+      {
+        "view": "openphysics.statusView",
+        "contents": "This workspace isn't an OpenPhysics project yet.\n\n[Set Up OpenPhysics](command:openphysics.initializeProject)",
+        "when": "!openphysics.authoringMode && !openphysics.setupIncomplete && !openphysics.backendAttention && workbenchState != empty"
+      },
+      {
+        "view": "openphysics.statusView",
+        "contents": "Project setup was interrupted before it finished.\n\n[Finish Setting Up](command:openphysics.finishSetup)",
+        "when": "!openphysics.authoringMode && openphysics.setupIncomplete && !openphysics.backendAttention && workbenchState != empty"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "openphysics.gettingStarted",
+        "title": "Get started with OpenPhysics",
+        "description": "Finish installing OpenPhysics, connect your AI provider, and create your first research project.",
+        "steps": [
+          {
+            "id": "openphysics.step.backend",
+            "title": "Finish installing OpenPhysics",
+            "description": "A one-time ~80 MB download into a single folder; nothing else on your system changes.\n[Finish installing](command:openphysics.setupBackend)",
+            "media": {
+              "markdown": "walkthroughs/backend.md"
+            },
+            "completionEvents": [
+              "onContext:openphysics.backendHealthy"
+            ]
+          },
+          {
+            "id": "openphysics.step.harness",
+            "title": "Install your AI provider and sign in",
+            "description": "OpenPhysics works through an AI coding assistant — Claude Code, Codex, or OpenCode. Install the one you use and sign in.\n[Claude Code](https://docs.claude.com/en/docs/claude-code/ide-integrations) · [Codex](https://developers.openai.com/codex/ide) · [OpenCode](https://opencode.ai/docs/)",
+            "media": {
+              "markdown": "walkthroughs/harness.md"
+            },
+            "completionEvents": [
+              "onLink:https://docs.claude.com/en/docs/claude-code/ide-integrations",
+              "onLink:https://developers.openai.com/codex/ide",
+              "onLink:https://opencode.ai/docs/"
+            ]
+          },
+          {
+            "id": "openphysics.step.project",
+            "title": "Create your first project",
+            "description": "Open an empty folder, then let the wizard set it up.\n[Set Up OpenPhysics Project](command:openphysics.initializeProject)",
+            "media": {
+              "markdown": "walkthroughs/project.md"
+            },
+            "completionEvents": [
+              "onContext:openphysics.projectInitialized"
+            ]
+          },
+          {
+            "id": "openphysics.step.guide",
+            "title": "Open the user guide",
+            "description": "Everything from your first target to troubleshooting, in Markdown preview.\n[Open the User Guide](command:openphysics.openUserGuide)",
+            "media": {
+              "markdown": "walkthroughs/guide.md"
+            },
+            "completionEvents": [
+              "onCommand:openphysics.openUserGuide"
+            ]
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "OpenPhysics",
+      "properties": {
+        "openphysics.layout.wasmIdleTimeoutMinutes": {
+          "type": "integer",
+          "default": 180,
+          "minimum": 1,
+          "scope": "machine",
+          "description": "Minutes to keep the graph layout worker warm after its queue becomes empty. A shorter timeout releases retained memory sooner, but the next WebAssembly solve may take longer. Never interrupts an active solve."
+        },
+        "openphysics.daemon.urlOverride": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Local developer override for an OpenPhysics daemon. Must be an explicit-port http://127.x.x.x or http://[::1] root URL serving this exact project. Machine-scoped: workspace and folder values are rejected."
+        },
+        "openphysics.backend.home": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Directory holding the provisioned OpenPhysics runtime (venv, Python, tools). Written when OpenPhysics finishes installing; empty means the platform default (%LOCALAPPDATA%\\openphysics, ~/Library/Application Support/openphysics, or ~/.local/share/openphysics). Machine-scoped: never synced between machines."
+        },
+        "openphysics.literature.pdfViewer": {
+          "type": "string",
+          "enum": [
+            "vscode",
+            "system"
+          ],
+          "enumLabels": [
+            "Prefer VS Code",
+            "System viewer"
+          ],
+          "default": "vscode",
+          "scope": "window",
+          "description": "Choose how downloaded literature PDFs open. Prefer VS Code respects your editor associations and falls back to the operating system viewer when no editor association handles PDFs. System viewer always uses the operating system viewer."
+        },
+        "openphysics.daemon.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Developer override: absolute path to a Python 3.12 or newer interpreter with the `openphysics` package installed (e.g. a repo checkout's .venv). When empty, the interpreter is derived from the provisioned OpenPhysics install. The extension invokes `<python> -P -m openphysics.daemon ...` to spawn the per-project daemon."
+        },
+        "openphysics.daemon.startupTimeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 1000,
+          "description": "How long to wait for a spawned engine to announce itself before warning; a short grace period follows before the spawn is abandoned and the child terminated. The engine announces itself as soon as it is bound, before composing skills."
+        },
+        "openphysics.daemon.heartbeatIntervalMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "How often the extension refreshes health state while active."
+        },
+        "openphysics.daemon.idleTimeoutSeconds": {
+          "type": "number",
+          "default": 900,
+          "minimum": 30,
+          "description": "Daemon idle timeout requested when the extension starts a new daemon."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node ./esbuild.js",
+    "build:release": "node ./esbuild.js --no-sourcemap",
+    "check": "tsc -p ./tsconfig.json --noEmit",
+    "compile": "npm run check && npm run build",
+    "compile:release": "npm run check && npm run build:release",
+    "test": "npm run compile && npm run test:compiled --",
+    "test:compiled": "node -e \"require('fs').rmSync('out-test', { recursive: true, force: true })\" && tsc -p ./tsconfig.test.json && node --test out-test/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.31.0",
+    "@types/jsdom": "^28.0.3",
+    "@types/node": "^20.12.12",
+    "@types/picomatch": "4.0.3",
+    "@types/vscode": "^1.90.0",
+    "ajv": "^8.17.1",
+    "cytoscape": "3.33.2",
+    "diff": "9.0.0",
+    "esbuild": "^0.21.5",
+    "jsdom": "^22.1.0",
+    "katex": "^0.16.45",
+    "markdown-it": "15.0.2",
+    "picomatch": "4.0.7",
+    "typescript": "^5.4.5",
+    "yaml": "^2.6.0"
+  }
+}

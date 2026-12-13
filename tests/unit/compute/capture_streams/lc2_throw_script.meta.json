@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "Throw::nocatch: Uncaught Throw[2] returned to top level.\n",
+  "program": {
+    "kind": "script",
+    "source": "Print[\"a\"];\nThrow[2];\nPrint[\"b\"]\n",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

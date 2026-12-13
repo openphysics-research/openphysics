@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "Message[m1::t]; Message[m2::t]; Message[m3::t]; Message[m4::t]; Message[m5::t]; Message[m6::t]; Message[m7::t]; Message[m8::t]; Message[m9::t]; Message[m10::t]; Message[m11::t]; Message[m12::t]; Message[m13::t]; Message[m14::t]; Message[m15::t]; Message[m16::t]; Message[m17::t]; Message[m18::t]; Message[m19::t]; Message[m20::t]; Message[m21::t]; Message[m22::t]; Message[m23::t]; Message[m24::t]; Message[m25::t]; Do[Message[General::shdw, \"a\", \"b\", \"c\"], {3}]; Message[FrontEndObject::notavail]; \"done\"",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

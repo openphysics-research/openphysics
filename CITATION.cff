@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use OpenPhysics in your research, please cite it as below."
+title: OpenPhysics
+type: software
+authors:
+  - family-names: Monten
+    given-names: Ruben
+    orcid: "https://orcid.org/0000-0003-3485-1543"
+  - family-names: Myers
+    given-names: Richard M.
+    orcid: "https://orcid.org/0000-0003-3687-0908"
+abstract: >-
+  An open source research environment built by and for working theoretical
+  physicists. Researchers and LLM agents work on a shared research record,
+  with results organized as a dependency graph that grows at the
+  researcher's direction and only after adversarial review.
+repository-code: "https://github.com/openphysics-research/openphysics"
+url: "https://github.com/openphysics-research/openphysics"
+license: Apache-2.0

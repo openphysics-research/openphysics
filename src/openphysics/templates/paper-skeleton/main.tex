@@ -1,0 +1,84 @@
+\documentclass[12pt, a4paper, draft]{article}
+
+
+%% title, author, date
+\title{\textsc{[Paper Title]\wip}}
+\author{%
+	[Author]\wip%
+	\texorpdfstring{%
+		\thanks{\href{mailto:[email]}{\texttt{[email]\wip}}}
+	}{}
+}
+
+
+%% page setup, font, packages
+\usepackage[hmargin=.1\paperwidth,vmargin=.1\paperheight]{geometry}
+
+% \usepackage{lmodern}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath, cite}
+\usepackage[dvipsnames]{xcolor}
+
+\usepackage{iftex}
+\ifpdf
+	\usepackage[allcolors=blue!75!black, colorlinks, final, linktoc=all, pdfusetitle]{hyperref}
+\else
+	\usepackage[allcolors=blue!75!black, colorlinks, dvipdfm, final, linktoc=all, pdfusetitle]{hyperref}
+\fi
+\usepackage[hyperpageref]{backref}
+\renewcommand*{\backrefalt}[4]{(cited on p.#2)}
+\usepackage{cleveref, footnotebackref}
+
+%% tweaks
+\numberwithin{equation}{section}
+\makeatletter
+\g@addto@macro\bfseries{\boldmath}
+\makeatother
+
+
+%% draft options %%
+\usepackage{ifdraft}
+\ifoptiondraft{%
+	\usepackage[inline]{showlabels}
+    
+    \usepackage{fancyhdr}
+    \setlength{\headheight}{14.5pt}
+    \usepackage{datetime2}
+    \fancyhead{} % clear all header fields
+    \fancyhead[C]{\textbf{DRAFT} (\DTMnow)}
+    \pagestyle{fancy}
+    
+    \newcommand{\wip}{\texorpdfstring{{\color{orange} \P}}{}}
+
+    \geometry{lmargin=.05\paperwidth,rmargin=.15\paperwidth}
+}{}
+\usepackage[color=orange!40, obeyDraft, textsize=scriptsize]{todonotes}
+\setlength{\marginparwidth}{.14\paperwidth}
+\newcommand{\note}[1]{\todo[color=blue!25]{#1}}
+%% end draft options %%
+
+
+\begin{document}
+	\maketitle
+	%% draft %%
+	\ifoptiondraft{\thispagestyle{fancy}}{}
+	%% end draft %%
+	
+	\begin{abstract}
+		[Abstract]\wip
+	\end{abstract}
+	
+	{%
+		\hypersetup{linkcolor=black}
+		\tableofcontents
+	}
+	
+	\section{[Section]\wip}
+	
+	% References are managed by OpenPhysics -- do not edit the two lines below.
+	% Cite catalog papers with \cite{<key>}; the reference list is built from
+	% the project's literature catalog.
+	\bibliographystyle{utphys}
+	\bibliography{<OPENPHYSICS_BIB>}
+\end{document}

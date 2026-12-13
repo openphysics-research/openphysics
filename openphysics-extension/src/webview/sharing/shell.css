@@ -1,0 +1,61 @@
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; font-size: var(--vscode-font-size, 13px); line-height: 1.45; }
+body > .panel { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0; overflow: auto; }
+.panel > .notice, .panel > .error-line, .panel > .warnings, .panel > .sh-outcome { padding: 6px 16px; margin: 0; }
+#sharingHome:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+#sharingFirstRun { margin: 0 auto; padding: 48px 24px; max-width: 768px; width: 100%; border: 0; box-sizing: border-box; }
+#sharingFirstRun h2 { font-size: 20px; }
+#sharingFirstRun p { max-width: 62ch; color: var(--vscode-descriptionForeground); }
+.sharing-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0; font-size: 12px; color: var(--vscode-descriptionForeground); }
+.sharing-steps .sh-home-operation-glyph { width: 73px; height: 65px; }
+.sh-home-operation-glyph { flex: none; }
+.sh-home-operation-glyph path { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-linecap: round; }
+.sh-home-operation-glyph .base { stroke-width: 2.75; }
+.sh-home-operation-glyph .draft, .sh-home-operation-glyph .new { stroke-dasharray: 4 3; }
+.sh-home-operation-glyph .new { stroke: var(--vscode-focusBorder); }
+.sh-home-operation-glyph .gone { opacity: .4; stroke-dasharray: 1 3.5; }
+.sh-home-operation-glyph .base-node { fill: var(--ink-soft); }
+.sh-home-operation-glyph .other-node { fill: var(--vscode-editor-background); stroke: var(--ink-soft); stroke-width: 1.75; }
+.sh-home-operation-glyph .workspace-ring { fill: var(--vscode-editor-background); stroke: var(--vscode-focusBorder); stroke-width: 1.75; stroke-dasharray: 2.6 2; }
+.sh-home-operation-glyph .sealed-node, .sh-home-operation-glyph .workspace-core { fill: var(--vscode-focusBorder); }
+.sharing-steps h3 { font-size: 13px; margin: 6px 0 2px; color: var(--vscode-foreground); }
+#firstRunAdd { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; }
+@media (max-width: 540px) { .sharing-steps { grid-template-columns: 1fr; } }
+.sharing-toolbar { flex: none; padding: 7px 16px; min-height: 44px; gap: 12px; flex-wrap: nowrap; }
+.sharing-toolbar > details { position: relative; min-width: 0; }
+.sharing-toolbar > details > summary {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box;
+  padding: 3px 5px; border: 1px solid transparent; border-radius: 4px;
+  list-style: none; cursor: pointer; color: var(--vscode-descriptionForeground);
+}
+.sharing-toolbar summary::-webkit-details-marker { display: none; }
+.sharing-toolbar > details > summary:hover, .sharing-toolbar > details[open] > summary { background: var(--vscode-list-hoverBackground); }
+.sharing-toolbar summary:focus-visible, .sharing-toolbar button:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+.sh-home-icon { width: 16px; height: 16px; display: block; flex: none; stroke: currentColor; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.sharing-toolbar #originMenu > summary { margin-left: -5px; gap: 8px; font-size: 14px; font-weight: 600; color: var(--vscode-foreground); }
+#originMenuTitle, #busyLine { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#originMenu > summary > svg { width: 12px; }
+.sharing-origin-status { display: flex; gap: 10px; color: var(--vscode-descriptionForeground); font-size: 12px; white-space: nowrap; }
+#originAvailability::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--ok); }
+#originAvailability[data-available=false]::before { background: var(--warm); }
+.sharing-toolbar #nameMenu { flex: none; font-size: 12px; }
+#nameMenuTitle b { color: var(--vscode-foreground); }
+#nameMenuTitle:not(.unset) svg { width: 12px; opacity: 0; }
+#nameMenuTitle:hover svg, #nameMenuTitle:focus-visible svg { opacity: 1; }
+.sharing-toolbar #nameMenuTitle.unset { border-color: var(--warm); color: var(--warm); }
+.sharing-toolbar #moreMenu { flex: none; }
+#moreMenu > summary svg { stroke-width: 2.4; }
+.sharing-toolbar .zone, .sharing-name-popup, .sharing-menu-popup {
+  position: absolute; z-index: 30; top: calc(100% + 4px); max-height: 65vh; overflow: auto; box-sizing: border-box;
+  margin: 0; padding: 8px; background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); border-radius: 6px; box-shadow: 0 6px 22px var(--vscode-widget-shadow, #0005);
+}
+#originsZone { left: -4px; width: min(430px, calc(100vw - 32px)); }
+#originsZone #btnAddShareFolder { margin-top: 8px; }
+.sharing-name-popup { right: 0; width: min(300px, calc(100vw - 70px)); padding: 12px; }
+.sharing-name-popup input { width: 100%; box-sizing: border-box; margin: 6px 0; }
+.sharing-menu-popup { right: 0; width: min(220px, calc(100vw - 32px)); padding: 4px; }
+.sharing-menu-popup button:not([hidden]) { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border: 0; text-align: left; background: transparent; color: inherit; }
+.sharing-menu-popup button:hover { background: var(--vscode-list-hoverBackground); }
+@media (max-width: 640px) { .sharing-origin-status { display: none; } }
+@media (max-width: 420px) { .sharing-toolbar { gap: 4px; padding-inline: 8px; } #nameMenuTitle span { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }

@@ -1,0 +1,26 @@
+% Synthetic out-of-contract fixture: a two-column plain-TeX layout.
+%
+% Both PDF text extractors read a genuinely two-column page in the wrong order
+% — a full-width heading bridges the column bands — so the printed sequence
+% the extractor recovers is not the sequence the paper prints. The scan's
+% prediction is correct; the gate mismatches and refuses, which is the v1
+% contract for this layout. Project-authored; freely redistributable.
+\magnification=1000
+\hsize=6.5in \vsize=8.5in
+\centerline{\bf A Two-Column Note}
+\bigskip
+\newdimen\colwidth \colwidth=3.1in
+\setbox0=\vbox{\hsize=\colwidth
+\noindent The left column opens with a numbered display:
+$$ a = b \eqno(1) $$
+\noindent and carries a second one:
+$$ c = d \eqno(2) $$
+}
+\setbox1=\vbox{\hsize=\colwidth
+\noindent The right column continues the numbering:
+$$ e = f \eqno(3) $$
+\noindent and closes it:
+$$ g = h \eqno(4) $$
+}
+\line{\box0 \hfil \box1}
+\bye

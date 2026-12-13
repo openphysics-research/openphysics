@@ -1,0 +1,3757 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "producer": "district_fold",
+    "command": "district_fold.ts <input.json> <output.svg> --hybrid --lod=node --stage-shape=boxy --stage-collision=clean --stage-members=cards --routing-spacing=52 --scene-json=<scene.json>",
+    "configuration": {
+      "stageShape": "boxy",
+      "stageCollision": "clean",
+      "stageMembers": "cards",
+      "routingSpacing": 52,
+      "modelScale": 1,
+      "coordinateQuantum": 0.001
+    },
+    "generatedBy": "openphysics-extension/src/test/fixtures/hierarchy/generateParityFixtures.mjs",
+    "excludes": [
+      "dependency edges",
+      "cable routes",
+      "routing diagnostics",
+      "SVG paths"
+    ]
+  },
+  "fixture": {
+    "id": "test7",
+    "inputIdentity": "41a10a319cdf11f40b2eb587bcd92e14b6bb78e4902edb4cf783d3dc38b70791",
+    "input": {
+      "nodes": [
+        {
+          "label": "LAMBDA_REL_A_O2O2O_SETUP",
+          "createdAt": "2026-07-23T09:40:23Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+          ],
+          "literature": true,
+          "goalId": "target-9b73bf66afe9482c"
+        },
+        {
+          "label": "LAMBDA_REL_A_TTO_SETUP",
+          "createdAt": "2026-07-23T09:41:08Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+          ],
+          "literature": true,
+          "goalId": "target-9b73bf66afe9482c"
+        },
+        {
+          "label": "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR",
+          "createdAt": "2026-07-23T15:28:47Z",
+          "dependencies": [
+            "LAMBDA_REL_A_O2O2O_SETUP",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "N4_STT_SUBA_LEVEL1_FERMIONS",
+            "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+            "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-48c6ce053d864da6"
+        },
+        {
+          "label": "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+          "createdAt": "2026-07-23T16:20:48Z",
+          "dependencies": [
+            "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-1c2a888b53f446b8"
+        },
+        {
+          "label": "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+          "createdAt": "2026-07-23T16:21:57Z",
+          "dependencies": [
+            "LAMBDA_REL_A_O2O2O_SETUP",
+            "LAMBDA_REL_A_TTO_SETUP",
+            "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR",
+            "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-1c2a888b53f446b8"
+        },
+        {
+          "label": "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+          "createdAt": "2026-07-24T21:11:47Z",
+          "dependencies": [
+            "LAMBDA_REL_A_TTO_SETUP",
+            "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ",
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-e9c1d6fe2f2e4504"
+        },
+        {
+          "label": "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ",
+          "createdAt": "2026-07-24T18:53:52Z",
+          "dependencies": [
+            "LAMBDA_REL_A_TTO_SETUP",
+            "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+            "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM"
+          ],
+          "literature": true,
+          "goalId": "target-e9c1d6fe2f2e4504"
+        },
+        {
+          "label": "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+          "createdAt": "2026-07-24T14:45:20Z",
+          "dependencies": [
+            "LAMBDA_REL_A_TTO_SETUP",
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM"
+          ],
+          "literature": true,
+          "goalId": "target-b42a5b39e5c64e00"
+        },
+        {
+          "label": "LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+          "createdAt": "2026-07-24T13:09:40Z",
+          "dependencies": [
+            "LAMBDA_REL_A_O2O2O_SETUP",
+            "LAMBDA_REL_A_TTO_SETUP",
+            "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-edc1768dffc24b58"
+        },
+        {
+          "label": "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+          "createdAt": "2026-07-24T14:36:09Z",
+          "dependencies": [
+            "LAMBDA_REL_A_O2O2O_SETUP",
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS"
+          ],
+          "literature": true,
+          "goalId": "target-010707150dde42a6"
+        },
+        {
+          "label": "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+          "createdAt": "2026-07-24T14:35:35Z",
+          "dependencies": [
+            "LAMBDA_REL_A_TTO_SETUP",
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS"
+          ],
+          "literature": true,
+          "goalId": "target-010707150dde42a6"
+        },
+        {
+          "label": "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+          "createdAt": "2026-07-22T13:02:26Z",
+          "dependencies": [
+            "N4_STT_BELITSKY_CONVENTIONS"
+          ],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_BELITSKY_CONVENTIONS",
+          "createdAt": "2026-07-22T13:01:33Z",
+          "dependencies": [],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE",
+          "createdAt": "2026-07-22T13:06:01Z",
+          "dependencies": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS"
+          ],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+          "createdAt": "2026-07-22T13:04:43Z",
+          "dependencies": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+            "N4_STT_BELITSKY_CONVENTIONS",
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT"
+          ],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_DO_CONVENTIONS",
+          "createdAt": "2026-07-22T13:01:53Z",
+          "dependencies": [],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_DO_MULTIPLET_CONTENT",
+          "createdAt": "2026-07-22T13:02:55Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS"
+          ],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_DO_SUSY_TRANSFORMATIONS",
+          "createdAt": "2026-07-22T13:03:38Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT"
+          ],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+          "createdAt": "2026-07-22T13:04:00Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT"
+          ],
+          "literature": true,
+          "goalId": "target-00d99e8642484e97"
+        },
+        {
+          "label": "N4_STT_SUBA_GAMMA_BASIS",
+          "createdAt": "2026-07-22T19:48:04Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS"
+          ],
+          "literature": true,
+          "goalId": "target-63a4845fbe1b4505"
+        },
+        {
+          "label": "N4_STT_SUBA_KAPPA_NORMALIZATION",
+          "createdAt": "2026-07-22T19:48:36Z",
+          "dependencies": [
+            "N4_STT_BELITSKY_CONVENTIONS",
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-63a4845fbe1b4505"
+        },
+        {
+          "label": "N4_STT_SUBA_LEVEL1_FERMIONS",
+          "createdAt": "2026-07-22T19:49:06Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "literature": true,
+          "goalId": "target-63a4845fbe1b4505"
+        },
+        {
+          "label": "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+          "createdAt": "2026-07-22T19:49:50Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "N4_STT_SUBA_LEVEL1_FERMIONS"
+          ],
+          "literature": true,
+          "goalId": "target-63a4845fbe1b4505"
+        },
+        {
+          "label": "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+          "createdAt": "2026-07-23T07:22:18Z",
+          "dependencies": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "N4_STT_SUBA_LEVEL1_FERMIONS",
+            "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS"
+          ],
+          "literature": true,
+          "goalId": "target-ea47eb8503a24c5c"
+        },
+        {
+          "label": "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+          "createdAt": "2026-07-23T07:23:14Z",
+          "dependencies": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+            "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE",
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "N4_STT_SUBA_LEVEL1_FERMIONS",
+            "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+            "N4_STT_SUBB_LEVEL3_SUPERCURRENTS"
+          ],
+          "literature": true,
+          "goalId": "target-ea47eb8503a24c5c"
+        },
+        {
+          "label": "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+          "createdAt": "2026-07-22T14:46:20Z",
+          "dependencies": [
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_CONVENTIONS"
+          ],
+          "literature": true,
+          "goalId": "target-0783770a94ee422a"
+        },
+        {
+          "label": "SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+          "createdAt": "2026-07-22T14:47:58Z",
+          "dependencies": [
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+          ],
+          "literature": true,
+          "goalId": "target-0783770a94ee422a"
+        },
+        {
+          "label": "SUSY_ALGEBRA_R_LORENTZ_ACTION",
+          "createdAt": "2026-07-22T14:46:51Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR"
+          ],
+          "literature": true,
+          "goalId": "target-0783770a94ee422a"
+        },
+        {
+          "label": "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE",
+          "createdAt": "2026-07-22T14:47:20Z",
+          "dependencies": [
+            "N4_STT_DO_CONVENTIONS",
+            "SUSY_ALGEBRA_R_LORENTZ_ACTION"
+          ],
+          "literature": true,
+          "goalId": "target-0783770a94ee422a"
+        }
+      ],
+      "stages": [
+        {
+          "handle": "draft:DIGESTER_BELITSKY_COMPONENT_EXTRACTION",
+          "description": "Belitsky et al. definition of the stress-tensor-multiplet components as differential extraction operators on the harmonic superfield $\\mathcal{T}$: $O$, $J$ ($\\mathbf{15}$), $\\Psi$, $T$ (Eqs. 1.1, 2.13-2.17, main.tex).",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:08:41Z",
+          "updatedAt": "2026-07-22T10:08:41Z",
+          "resolvedAt": "2026-07-22T13:06:07Z",
+          "memberLabels": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_BELITSKY_CONVENTIONS",
+          "description": "Belitsky et al. (Belitsky:2014zha) conventions for the $\\mathcal{N}=4$ stress-tensor multiplet: metric/spinor signature, $SU(4)$ (harmonic) R-symmetry index, $\\mathbf{20}'=O^{AB,CD}$.",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:06:49Z",
+          "updatedAt": "2026-07-22T10:06:49Z",
+          "resolvedAt": "2026-07-22T13:06:06Z",
+          "memberLabels": [
+            "N4_STT_BELITSKY_CONVENTIONS"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_DO_BELITSKY_COEFFICIENT_TABLE",
+          "description": "Consolidated SUSY-transformation coefficient table for the $\\mathcal{N}=4$ stress-tensor multiplet linking $O_2$, level-1 fermions, $J^\\mu$ ($\\mathbf{15}$), supercurrents, $T^{\\mu\\nu}$, in the Dolan-Osborn anchor convention with Belitsky cross-checks / UNVERIFIED flags.",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:10:04Z",
+          "updatedAt": "2026-07-22T12:51:01Z",
+          "resolvedAt": "2026-07-22T13:06:18Z",
+          "memberLabels": [
+            "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_DO_BELITSKY_TRANSLATION_DICTIONARY",
+          "description": "Explicit convention-translation dictionary Dolan-Osborn $\\leftrightarrow$ Belitsky et al. for the $\\mathcal{N}=4$ stress-tensor multiplet: signature, $SU(4)$-vs-$SO(6)$ index map, component correspondence, and flagged gaps.",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:09:26Z",
+          "updatedAt": "2026-07-22T10:09:26Z",
+          "resolvedAt": "2026-07-22T13:06:17Z",
+          "memberLabels": [
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_DO_CONVENTIONS",
+          "description": "Dolan-Osborn (Dolan:2001tt) conventions for the $\\mathcal{N}=4$ $p=2$/$\\mathbf{20}'$ stress-tensor multiplet: metric/spinor signature, $SO(6)$ R-symmetry index, gamma-matrix algebra.",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:06:31Z",
+          "updatedAt": "2026-07-22T10:06:31Z",
+          "resolvedAt": "2026-07-22T13:06:08Z",
+          "memberLabels": [
+            "N4_STT_DO_CONVENTIONS"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_DO_MULTIPLET_CONTENT",
+          "description": "Dolan-Osborn field content of the $\\mathcal{N}=4$ $p=2$ stress-tensor multiplet: fields, $SU(4)$ reps, spins, dimensions, and constraints (source table, main.txt:844-890).",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:07:14Z",
+          "updatedAt": "2026-07-22T12:51:29Z",
+          "resolvedAt": "2026-07-22T13:06:09Z",
+          "memberLabels": [
+            "N4_STT_DO_MULTIPLET_CONTENT"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_DO_SUSY_TRANSFORMATIONS",
+          "description": "Dolan-Osborn explicit component-field superconformal transformations of the $\\mathcal{N}=4$ stress-tensor multiplet (Eq. defour, main.txt:936-993), the load-bearing SUSY coefficients linking $\\varphi_{rs}$, $\\psi$, $J_{rs}$, $\\Psi$, $T$.",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:07:52Z",
+          "updatedAt": "2026-07-22T10:07:52Z",
+          "resolvedAt": "2026-07-22T13:06:14Z",
+          "memberLabels": [
+            "N4_STT_DO_SUSY_TRANSFORMATIONS"
+          ]
+        },
+        {
+          "handle": "draft:DIGESTER_DO_TWO_POINT_NORMALIZATIONS",
+          "description": "Dolan-Osborn two-point-function normalizations of the $\\mathcal{N}=4$ stress-tensor multiplet components fixed by $\\hat N$ (Eq. twofourP, main.txt:1112-1139), including $\\langle\\varphi\\varphi\\rangle$, $\\langle J J\\rangle$, $\\langle TT\\rangle$.",
+          "state": "resolved",
+          "goalId": "target-00d99e8642484e97",
+          "createdAt": "2026-07-22T10:08:14Z",
+          "updatedAt": "2026-07-22T10:08:14Z",
+          "resolvedAt": "2026-07-22T13:06:15Z",
+          "memberLabels": [
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_A_O2O2O_SETUP",
+          "description": "Setup of the scalar three-point function $\\langle O_2 O_2 O\\rangle$ for a generic scalar singlet $O$ of dimension $\\Delta$: its unique conformal structure and the definition of $\\lambda_{O_2O_2O}$ against the DO $\\hat N$-fixed $O_2$ two-point normalization (sub-target A; NOT the relation).",
+          "state": "resolved",
+          "goalId": "target-9b73bf66afe9482c",
+          "createdAt": "2026-07-23T09:13:10Z",
+          "updatedAt": "2026-07-23T09:13:10Z",
+          "resolvedAt": "2026-07-23T09:41:15Z",
+          "memberLabels": [
+            "LAMBDA_REL_A_O2O2O_SETUP"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_A_TTO_SETUP",
+          "description": "Setup of $\\langle T^{\\mu\\nu} T^{\\rho\\sigma} O\\rangle$ for a generic scalar singlet $O$ of dimension $\\Delta$: the SINGLE conformal tensor structure (Osborn:1993cr Eqs. 3.3-3.6, CAS-verified unique up to one constant), its explicit $\\Delta$-dependence, and the definition of $\\lambda_{TTO}\\equiv a$ against the DO $\\hat N$-fixed $T$ two-point normalization (sub-target A; NOT the relation). [R1: auxiliary general-$d$ $b/a$ formula corrected.]",
+          "state": "resolved",
+          "goalId": "target-9b73bf66afe9482c",
+          "createdAt": "2026-07-23T09:13:48Z",
+          "updatedAt": "2026-07-23T09:26:38Z",
+          "resolvedAt": "2026-07-23T09:41:18Z",
+          "memberLabels": [
+            "LAMBDA_REL_A_TTO_SETUP"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_B1_N4_DESCENT_OPERATOR",
+          "description": "B1 (round-1 rebuild after FATAL): the validated 3-level $\\mathcal{N}=4$ superconformal single-leg descent operator $\\mathcal{D}^{(3)}:\\ O_2\\to\\Psi$ on three-point kinematics (levels $O_2\\to\\psi\\to\\{J,f,\\rho\\}\\to\\Psi$, up to the dim-$7/2$ supercurrent), built as a CORRECTED MIXED-CHIRALITY composition of Manenti:2019jds covariant descendant-differential operators (chiral $Q$ raising $j_1$, antichiral $\\bar Q$ raising $j_2$, spin-lowering $\\psi\\to\\rho$), with the GENUINE order-$Q\\bar Q$ and order-$Q^2\\bar Q$ conformal-descendant subtractions actually PERFORMED and INSTANTIATED (half-BPS shortening removes only the chiral $Q^{1,2}$ null branches, not these subtractions). DO-anchored coefficient chain $O_2\\xrightarrow{-1}\\psi$, $O_2\\to J:+1$, $f\\to\\Psi:+2$, $J\\to\\Psi:+1$, $\\kappa=1/16$; $\\partial\\!\\cdot\\!J=0$ validation; $\\kappa$-invariant Belitsky $\\Psi:\\tfrac23$ cross-check on the assembled operator (NOT a substitute for the subtraction). $\\Delta$ kept symbolic; scope stops at $\\Psi$.",
+          "state": "abandoned",
+          "goalId": "target-48c6ce053d864da6",
+          "createdAt": "2026-07-23T12:26:07Z",
+          "updatedAt": "2026-07-23T13:24:33Z",
+          "resolvedAt": "2026-07-23T15:58:07Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_B1_N4_DESCENT_OPERATOR_INSTANTIATED",
+          "description": "Genuine instantiation (Mathematica) of Manenti's covariant dual descent operators $\\mathcal{CD}_\\alpha,\\overline{\\mathcal{CD}}_{\\dot\\alpha}$ on $(X,\\Theta,\\Thetab)$ for the $\\mathcal{N}=4$ single-leg descent $O_2\\to\\Psi$: operators BUILT as explicit differential objects, graded algebra $\\{\\mathcal{CD}_a,\\overline{\\mathcal{CD}}_{\\dot a}\\}=2i\\sigma^\\mu_{a\\dot a}\\partial_\\mu$ VERIFIED, composed raising blocks shown to GENERATE the explicit conformal descendant $2i(\\chi\\sigma\\chib)\\partial O$. Level-3 cross-order $Q^2\\bar Q$ subtraction ESCALATED (blocks on the $t(Z_3)$ tensor-structure package).",
+          "state": "abandoned",
+          "goalId": "target-48c6ce053d864da6",
+          "createdAt": "2026-07-23T14:12:11Z",
+          "updatedAt": "2026-07-23T14:12:11Z",
+          "resolvedAt": "2026-07-23T15:58:11Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_B1_RESIDUAL_TO_B2",
+          "description": "The residual object B1 hands to sub-target B2: the level-4 $\\Psi\\to T$ composition and the full-operator assembly $\\mathcal{D}^{(4)}:\\ O_2\\to T$ (application to $\\langle O_2 O_2 O\\rangle$ to expand $\\langle TTO\\rangle$ in the unique structure), with the degenerate points $\\Delta=8,10$ entering only at that downstream step, not in B1.",
+          "state": "abandoned",
+          "goalId": "target-48c6ce053d864da6",
+          "createdAt": "2026-07-23T12:26:34Z",
+          "updatedAt": "2026-07-23T12:26:34Z",
+          "resolvedAt": "2026-07-23T15:58:21Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+          "description": "B2 level 4: the PERFORMED order-$Q^2\\bar Q^2$ ($\\Psi\\to T$) super-descendant subtraction via the Manenti `order4` package coefficient $\\texttt{QsqQbsqO}$, exhibited as a charge-sensitive $\\mathcal D\\mathcal K=0$ vanishing at $O_2$'s charges $(1,1,0,0)$ and nonzero at off-shell/generic controls (including a same-$T$-quantum-number long point).",
+          "state": "resolved",
+          "goalId": "target-1c2a888b53f446b8",
+          "createdAt": "2026-07-23T16:09:21Z",
+          "updatedAt": "2026-07-23T16:09:21Z",
+          "resolvedAt": "2026-07-23T16:20:55Z",
+          "memberLabels": [
+            "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+          "description": "Deliverable B2: the assembled four-level $\\mathcal N=4$ single-leg descent operator $\\mathcal D:O_2\\to T$ (chirality chain $Q\\bar QQ\\bar Q$, order $Q^2\\bar Q^2$) with its inherited coefficient (DO chain $-1,+1,+1,+1$; $\\kappa=1/16$), acting on $\\langle O_2O_2O\\rangle$ and projecting onto the unique $\\langle TTO\\rangle$ tensor structure — the map between the two three-point structures, $\\Delta$ symbolic.",
+          "state": "resolved",
+          "goalId": "target-1c2a888b53f446b8",
+          "createdAt": "2026-07-23T16:10:05Z",
+          "updatedAt": "2026-07-23T16:10:05Z",
+          "resolvedAt": "2026-07-23T16:22:06Z",
+          "memberLabels": [
+            "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_B_N4_SINGLE_LEG_DESCENT_OPERATOR_D3",
+          "description": "Validated 3-level $\\mathcal N=4$ superconformal single-leg descent operator $\\mathcal D^{(3)}:O_2\\to\\Psi$ (mixed-chirality $Q\\bar Q Q$ chain to the dim-$7/2$ supercurrent $\\Psi$, $\\bar{\\mathbf 4}$, $(1,\\tfrac12)$), built with Manenti:2019jds's covariant descendant-operator method instantiated from its ancillary package; the load-bearing order-$Q^2\\bar Q$ conformal-descendant subtraction is exhibited as a charge-sensitive $\\mathcal D\\mathcal K=0$ that vanishes at $O_2$'s charges and fails at generic charges. Genuine operator construction is the covariant-derivative/graded-algebra instantiation; the composition step is $(\\Delta,(j_1,j_2),SU(4))$ quantum-number bookkeeping tracking the descent.",
+          "state": "resolved",
+          "goalId": "target-48c6ce053d864da6",
+          "createdAt": "2026-07-23T14:59:17Z",
+          "updatedAt": "2026-07-23T15:18:09Z",
+          "resolvedAt": "2026-07-23T15:28:58Z",
+          "memberLabels": [
+            "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_CONSERVED_A_SUBTRACTION",
+          "description": "C-followup Route 1 (R2): the primary-preserving descendant subtraction isolating Osborn's conserved $a$ from the raw two-leg $\\langle TTO\\rangle$ descent gives $a^{Osb}_{\\rm cons}=\\tfrac12\\mathcal J_1^2=\\tfrac1{32}(\\Delta-4)^2(\\Delta-6)^2$; conservation gate PASSES; $a^{Osb}_{\\rm cons}/f=\\tfrac12$ a $\\Delta$-INDEPENDENT constant, so the $\\Delta$-structure of the headline $f=\\mathcal J_1^2$ is INDEPENDENTLY CONFIRMED (residual $\\tfrac12$ is a normalization constant, not a $\\Delta$-dependent discrepancy). Supersedes the R1 non-conserved prenode. Non-load-bearing stretch cross-check.",
+          "state": "abandoned",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "createdAt": "2026-07-24T17:12:59Z",
+          "updatedAt": "2026-07-24T17:12:59Z",
+          "resolvedAt": "2026-07-24T18:54:07Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+          "description": "Route 1 R4 DEFINITIVE no-go: the genuine operator-level $\\mathcal{DK}=0$ descendant subtraction was PERFORMED — the node-C iterated single-leg descent operator satisfies the exact operator identity $L=\\tfrac1{16}\\mathrm{Pg}^2$ (pure $\\partial^2 O_2$ descendant, $\\beta_{\\partial J}=0$, zero primary content), so the subtracted two-leg object $(L_1-\\tfrac1{16}\\mathrm{Pg}_1^2)(L_2-\\tfrac1{16}\\mathrm{Pg}_2^2)\\langle O_2O_2O\\rangle=0$ identically: no conserved $\\langle TTO\\rangle$ component exists in the frame realization, no $a^{Osb}$ can be read, and Route 1 can neither confirm nor refute $f=\\mathcal J_1^2$ for ANY compute budget. Supersedes the R3 out-of-sandbox-compute framing (obstruction is structural); fully explains R3's off-ray $c_{P_1}\\propto(\\Delta-4)(\\Delta-6)(\\Delta-8)(\\Delta-10)$. Headline $f=\\tfrac1{16}(\\Delta-4)^2(\\Delta-6)^2$ (rests on B2+crux-1) untouched.",
+          "state": "resolved",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "createdAt": "2026-07-24T20:47:23Z",
+          "updatedAt": "2026-07-24T20:47:23Z",
+          "resolvedAt": "2026-07-24T21:11:56Z",
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ_R3",
+          "description": "C-followup Route 1 (R3, SUPERSEDES the R2 scalar-manipulation prenode): HONEST non-closure of the genuine operator-level two-leg $a$-projection cross-check of $f=\\mathcal J_1^2$. The $1\\leftrightarrow2$-symmetric two-leg $O_2\\to T$ descent of $\\langle O_2O_2O\\rangle$ runs symbolically in $\\Delta$; its pure operator-level $a$-structure coefficient $c_{P_1}=\\tfrac1{32}(\\Delta-4)(\\Delta-6)(\\Delta-8)(\\Delta-10)\\ne\\mathcal J_1^2$, and the descent is genuinely OFF Osborn's conserved ray (three conservation prescriptions disagree). The conserved projection needed to read $a^{Osb}$ could not be closed in-sandbox; escalated. Headline $f=\\tfrac1{16}(\\Delta-4)^2(\\Delta-6)^2$ (node B2 + crux-1) undisturbed; non-load-bearing stretch cross-check.",
+          "state": "resolved",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "createdAt": "2026-07-24T17:56:32Z",
+          "updatedAt": "2026-07-24T17:56:32Z",
+          "resolvedAt": "2026-07-24T18:54:02Z",
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+          "description": "Route 2 (C-followup) NEGATIVE result: the exact $\\Delta$-independent spinor-monomial$\\to$Osborn structure-map $M=\\big(\\begin{smallmatrix}1/16&0&0\\\\1/2&-1/2&0\\\\1/2&-1&1/2\\end{smallmatrix}\\big)$ projects the raw second-leg tensor $\\{a_1,a_2,a_3\\}=\\{-\\tfrac14(\\Delta-10)(\\Delta-6),\\tfrac12(\\Delta-10),0\\}$ (ref $\\lambda_{O_2TO}=1$) onto a NON-CONSERVED Osborn tensor $(a^{Osb},b^{Osb},c^{Osb})=(-4(\\Delta-10)(\\Delta-8),10-\\Delta,0)$, so the consistency gate FAILS and Route 2 CANNOT confirm $f=\\mathcal J_1^2$. The verified headline $f=\\tfrac1{16}(\\Delta-4)^2(\\Delta-6)^2$ is unaffected; ESCALATION recorded.",
+          "state": "resolved",
+          "goalId": "target-b42a5b39e5c64e00",
+          "createdAt": "2026-07-24T14:15:43Z",
+          "updatedAt": "2026-07-24T14:15:43Z",
+          "resolvedAt": "2026-07-24T14:45:30Z",
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+          "description": "Sub-target C deliverable: the closed-form $\\lambda_{TTO}=f(\\Delta)\\,\\lambda_{O_2O_2O}$ with $f(\\Delta)=\\mathcal J(\\Delta)=\\tfrac1{64}(\\Delta-4)^2(\\Delta-6)^2$, computed by genuinely applying the Manenti order-4 $Q^2\\bar Q^2$ `diffOpsWithci` operator in the SpinorAlgebra/CFTs4D formalism to $\\langle O_2O_2O\\rangle$ and projecting onto the unique $\\langle TTO\\rangle$ $h^1h^1$ structure. Single-leg OPE Jacobian $\\mathcal J_1(\\Delta)=-\\tfrac18(\\Delta-4)(\\Delta-6)$; two-leg $f=\\mathcal J_1^2$ ($c_\\text{chain}^2=+1$). $\\hat N$/$N$/coupling/$\\kappa$-independent; $\\Delta$ symbolic (no $\\Delta=8,10$ division).",
+          "state": "abandoned",
+          "goalId": "target-edc1768dffc24b58",
+          "createdAt": "2026-07-23T21:10:08Z",
+          "updatedAt": "2026-07-23T21:10:08Z",
+          "resolvedAt": "2026-07-24T13:09:52Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM_R2",
+          "description": "Sub-target C deliverable (round-2 corrected, SUPERSEDES draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM): $\\lambda_{TTO}=f(\\Delta)\\lambda_{O_2O_2O}$ with $f(\\Delta)=\\tfrac1{16}(\\Delta-4)^2(\\Delta-6)^2$, from the CORRECTED single-$Q$ ($B_1$) half-BPS shortening ($C_2/C_1=-i(\\Delta-4)$, DO-anchor-selected chiral frame), single-leg $\\mathcal J_1(\\Delta)=-\\tfrac14(\\Delta-4)(\\Delta-6)$, two-leg $f=\\mathcal J_1^2$ (crux 1). Round-1's $A_2$/$C_2=0$ error and $\\tfrac1{64}$ value superseded (factor 4). $\\Delta$ symbolic. Second-leg $a$-projection flagged as open verification gap.",
+          "state": "resolved",
+          "goalId": "target-edc1768dffc24b58",
+          "createdAt": "2026-07-24T12:52:24Z",
+          "updatedAt": "2026-07-24T12:52:24Z",
+          "resolvedAt": "2026-07-24T13:09:48Z",
+          "memberLabels": [
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_ROUTE1_TWO_LEG_A_PROJECTION_NONCONSERVED",
+          "description": "Route-1 corrected $(M^{-1})^T$ projection of the two-leg symmetric $\\langle TTO\\rangle$ descent (ref $\\lambda_{O_2O_2O}$): the raw projected tensor is NOT conserved and $a^{Osb}\\ne f=\\mathcal J_1^2$ (honest negative); records that round-0's \"$M$ inconsistent\" claim was a convention error. Supersedes the round-0 projection-blocked prenode.",
+          "state": "abandoned",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "createdAt": "2026-07-24T16:32:35Z",
+          "updatedAt": "2026-07-24T16:32:35Z",
+          "resolvedAt": "2026-07-24T18:54:10Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_ROUTE1_TWO_LEG_SYMMETRIC_DESCENT_PROJECTION_BLOCKED",
+          "description": "C-followup Route 1: the genuine $1\\leftrightarrow2$-symmetric two-leg package descent of $\\langle O_2O_2O\\rangle$ (ref $\\lambda_{O_2O_2O}$) to $\\langle TTO\\rangle$ RUNS to completion ($\\sim$37s, no order-4 compute wall) with full symbolic $\\Delta$-structure obtained; the final package-spinor$\\to$Osborn conservation projection to read off $a^{Osb}$ is BLOCKED (honest neither-confirm-nor-refute of the verified headline $f=\\tfrac1{16}(\\Delta-4)^2(\\Delta-6)^2$).",
+          "state": "abandoned",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "createdAt": "2026-07-24T16:05:27Z",
+          "updatedAt": "2026-07-24T16:05:27Z",
+          "resolvedAt": "2026-07-24T18:54:14Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_C_TWO_LEG_DESCENT_F_DELTA_STRUCTURE",
+          "description": "Sub-target C: the two-leg descent $\\langle TTO\\rangle=\\mathcal D_{(1)}\\mathcal D_{(2)}\\langle O_2O_2O\\rangle$ with the two crux points DERIVED — two-leg coefficient composition $=c_\\text{chain}^2=+1$ (no inversion-frame factor), and $\\hat N$/$N$/coupling/$\\kappa$-independence of $f(\\Delta)=\\lambda_{TTO}/\\lambda_{O_2O_2O}$ — giving the structural form $f(\\Delta)=c_\\text{chain}^2\\,\\mathcal J(\\Delta)=\\mathcal J(\\Delta)$; the explicit rational Jacobian $\\mathcal J(\\Delta)$ (proven $\\Delta$-dependent, $\\propto(\\Delta-2)^2$ at leading derivative order) is marked SOURCE-GAP and escalated.",
+          "state": "abandoned",
+          "goalId": "target-edc1768dffc24b58",
+          "createdAt": "2026-07-23T17:50:19Z",
+          "updatedAt": "2026-07-23T17:50:19Z",
+          "resolvedAt": "2026-07-24T13:09:56Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+          "description": "Sub-target D CHECK (ii) + OVERALL VERDICT: the $O_2$-side $\\lambda_{O_2O_2O}$ cross-check against Nirschl-Osborn $\\langle O_2O_2O_2O_2\\rangle$ (`Nirschl:2004pa`) is a SOURCE-GAP at generic $\\Delta$ (data resides in the dynamically-free $\\mathcal H$/$\\mathcal K$); consistency-checked at protected/free-field points only. OVERALL: D is a consistency-level cross-check, NOT a fully independent re-derivation of $f(\\Delta)$; C corroborated, not sent back.",
+          "state": "resolved",
+          "goalId": "target-010707150dde42a6",
+          "createdAt": "2026-07-24T14:02:49Z",
+          "updatedAt": "2026-07-24T14:02:49Z",
+          "resolvedAt": "2026-07-24T14:36:20Z",
+          "memberLabels": [
+            "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT"
+          ]
+        },
+        {
+          "handle": "draft:LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+          "description": "Sub-target D CHECK (i): the $\\Delta\\to2$ ($O\\to O_2$) degenerate-limit cross-check of $f(\\Delta)$ against Dolan-Osborn $\\langle T\\varphi\\varphi\\rangle$ (`Dolan:2001tt` [threeppT] main.txt:1276-1281) is a STRUCTURAL/SIGN CONSISTENCY test, CIRCULAR on magnitude. VERDICT: PASS at consistency level.",
+          "state": "resolved",
+          "goalId": "target-010707150dde42a6",
+          "createdAt": "2026-07-24T14:02:23Z",
+          "updatedAt": "2026-07-24T14:02:23Z",
+          "resolvedAt": "2026-07-24T14:36:17Z",
+          "memberLabels": [
+            "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT"
+          ]
+        },
+        {
+          "handle": "draft:N4_STT_SUBA_GAMMA_BASIS",
+          "description": "Explicit numerical $SO(6)$ gamma basis $\\gamma_r^{ij}$ realizing the Dolan-Osborn relations, and the identification $\\gamma_{[r}\\bar\\gamma_{s]}=$ the $\\mathbf{15}$ ($SU(4)_R$ adjoint) $R$-current projector.",
+          "state": "resolved",
+          "goalId": "target-63a4845fbe1b4505",
+          "createdAt": "2026-07-22T18:39:47Z",
+          "updatedAt": "2026-07-22T18:39:47Z",
+          "resolvedAt": "2026-07-22T19:48:10Z",
+          "memberLabels": [
+            "N4_STT_SUBA_GAMMA_BASIS"
+          ]
+        },
+        {
+          "handle": "draft:N4_STT_SUBA_KAPPA_NORMALIZATION",
+          "description": "Closes the $\\kappa$ SOURCE-GAP: the $SO(6)\\leftrightarrow SU(4)$ relative normalization between Dolan-Osborn $\\varphi_{rs}$ and Belitsky $O^{AB,CD}$, $\\kappa=1/16$, fixed by an exact operator identity and cross-checked by the free-field two-point function.",
+          "state": "resolved",
+          "goalId": "target-63a4845fbe1b4505",
+          "createdAt": "2026-07-22T18:40:13Z",
+          "updatedAt": "2026-07-22T18:40:13Z",
+          "resolvedAt": "2026-07-22T19:48:42Z",
+          "memberLabels": [
+            "N4_STT_SUBA_KAPPA_NORMALIZATION"
+          ]
+        },
+        {
+          "handle": "draft:N4_STT_SUBA_LEVEL1_FERMIONS",
+          "description": "Level-1 fermions (dim $5/2$, $\\mathbf{20}$) of the $\\mathcal N=4$ stress-tensor multiplet from acting once with $Q$ on the $\\tfrac12$-BPS primary $O_2$, with $\\mathbf{20}'\\otimes\\mathbf{4}=\\mathbf{60}\\oplus\\mathbf{20}$ reduced by BPS shortening and DO transformation coefficients.",
+          "state": "resolved",
+          "goalId": "target-63a4845fbe1b4505",
+          "createdAt": "2026-07-22T18:40:37Z",
+          "updatedAt": "2026-07-22T18:40:37Z",
+          "resolvedAt": "2026-07-22T19:49:11Z",
+          "memberLabels": [
+            "N4_STT_SUBA_LEVEL1_FERMIONS"
+          ]
+        },
+        {
+          "handle": "draft:N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+          "description": "Level-2 dim-3 operators of the $\\mathcal N=4$ stress-tensor multiplet: conserved $SU(4)_R$ current $J^\\mu$ ($\\mathbf{15}$), the $\\mathbf{10}+\\overline{\\mathbf{10}}$ scalars $\\rho_{ij},\\bar\\rho^{ij}$, and $\\mathbf 6$ tensors $f,\\bar f$; current conservation fixes the relative $J$-coefficient; $O_2\\to J$ coefficient anchored on DO.",
+          "state": "resolved",
+          "goalId": "target-63a4845fbe1b4505",
+          "createdAt": "2026-07-22T18:41:11Z",
+          "updatedAt": "2026-07-22T19:40:38Z",
+          "resolvedAt": "2026-07-22T19:49:56Z",
+          "memberLabels": [
+            "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS"
+          ]
+        },
+        {
+          "handle": "draft:N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+          "description": "Level-3 supercurrents $\\Psi^i_{\\alpha\\beta\\dot\\alpha}$ (dim $7/2$, $\\bar{\\mathbf 4}$, $(1,\\tfrac12)$) and conjugate $\\bar\\Psi_i$ ($\\mathbf 4$, $(\\tfrac12,1)$) of the $\\mathcal N=4$ stress-tensor multiplet, from $Q$ on the verified Sub-A level-2 operators; conserved/gamma-traceless; $f\\to\\Psi$ coeff $2$ and $J\\to\\Psi$ coeff $1$ anchored on DO `\\defour`, with a quantitative $\\kappa=1/16$ Belitsky cross-check of the $\\tfrac23$ extraction ratio. (R1 label fix: the $\\rho$-channel is $\\mathbf{10}\\otimes\\bar{\\mathbf 4}=\\mathbf{36}\\oplus\\bar{\\mathbf 4}$, matching what `su4tp.wl` computes.)",
+          "state": "resolved",
+          "goalId": "target-ea47eb8503a24c5c",
+          "createdAt": "2026-07-22T20:40:23Z",
+          "updatedAt": "2026-07-23T07:13:40Z",
+          "resolvedAt": "2026-07-23T07:22:23Z",
+          "memberLabels": [
+            "N4_STT_SUBB_LEVEL3_SUPERCURRENTS"
+          ]
+        },
+        {
+          "handle": "draft:N4_STT_SUBB_LEVEL3_SUPERCURRENTS_R2LABELFIX",
+          "description": "Round-2 label-consistency fix of flagged `N4_STT_SUBB_LEVEL3_SUPERCURRENTS`. Level-3 supercurrents $\\Psi^i_{\\alpha\\beta\\dot\\alpha}$ (dim $7/2$, $\\bar{\\mathbf 4}$, $(1,\\tfrac12)$) and $\\bar\\Psi_i$ ($\\mathbf 4$, $(\\tfrac12,1)$). ONLY the $SU(4)$ conjugation labels / group-theory-block prose are corrected versus round 1; all transformation coefficients ($f\\to\\Psi=+2$, $J\\to\\Psi=+1$), content/dim/spin/conservation, the $\\kappa=1/16$ Belitsky $\\tfrac23$ cross-check, and dependencies are unchanged. Single stated convention $\\mathbf 4=[0,0,1]$ (rule $[a,b,c]$ with $a<c$ un-barred), giving the $\\rho$-channel $\\mathbf{10}\\otimes\\bar{\\mathbf 4}=[1,0,2]\\oplus[0,0,1]=\\mathbf{36}\\oplus\\mathbf 4$ with low-lying piece the fundamental $\\mathbf 4=[0,0,1]=\\bar\\Psi$'s rep. Supersedes the flagged node's group-theory block.",
+          "state": "resolved",
+          "goalId": "target-ea47eb8503a24c5c",
+          "createdAt": "2026-07-23T08:00:05Z",
+          "updatedAt": "2026-07-23T08:00:05Z",
+          "resolvedAt": "2026-07-23T08:34:04Z",
+          "memberLabels": []
+        },
+        {
+          "handle": "draft:N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+          "description": "Level-4 stress tensor $T_{\\alpha\\beta\\dot\\alpha\\dot\\beta}$ ($SU(4)$ singlet, dim 4, $(1,1)$, symmetric traceless conserved spin-2) closing the $\\mathcal N=4$ stress-tensor multiplet, from $Q$ on the level-3 supercurrent ($\\bar{\\mathbf 4}\\otimes\\mathbf 4=\\mathbf{15}\\oplus\\mathbf 1$); $\\Psi\\to T$ top coeff $+1$ anchored on DO `\\defour`; multiplet closure; full operator table with the DO-anchored $O_2\\leftrightarrow T$ coefficient chain; quantitative $\\kappa=1/16$ Belitsky cross-check of the $\\{-1,-1,\\tfrac16\\}$ extraction ratios.",
+          "state": "resolved",
+          "goalId": "target-ea47eb8503a24c5c",
+          "createdAt": "2026-07-22T20:41:52Z",
+          "updatedAt": "2026-07-22T20:41:52Z",
+          "resolvedAt": "2026-07-23T07:23:20Z",
+          "memberLabels": [
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+          ]
+        },
+        {
+          "handle": "draft:SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+          "description": "$\\mathfrak{psu}(2,2|4)$ conventions, conformal $\\mathfrak{so}(4,2)$ sector, and Poincare-supersymmetry (anti)commutators $\\{Q,\\bar Q\\}=2\\delta\\,\\sigma^\\mu P_\\mu$, $\\{Q,Q\\}=\\{\\bar Q,\\bar Q\\}=0$.",
+          "state": "resolved",
+          "goalId": "target-0783770a94ee422a",
+          "createdAt": "2026-07-22T13:58:29Z",
+          "updatedAt": "2026-07-22T13:58:29Z",
+          "resolvedAt": "2026-07-22T14:48:05Z",
+          "memberLabels": [
+            "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR"
+          ]
+        },
+        {
+          "handle": "draft:SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+          "description": "Half-BPS shortening for $\\mathfrak{psu}(2,2|4)$: $Q^i_\\alpha|hw\\rangle=0$ ($i=1,2$, $k=0$) with $\\Delta=\\tfrac12(2p+q)$; for $[0,p,0]$, $\\Delta=p$ (so $p=2\\Rightarrow\\Delta=2$, the stress-tensor primary).",
+          "state": "resolved",
+          "goalId": "target-0783770a94ee422a",
+          "createdAt": "2026-07-22T13:59:52Z",
+          "updatedAt": "2026-07-22T14:39:45Z",
+          "resolvedAt": "2026-07-22T14:48:11Z",
+          "memberLabels": [
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ]
+        },
+        {
+          "handle": "draft:SUSY_ALGEBRA_R_LORENTZ_ACTION",
+          "description": "$SU(4)_R$ and Lorentz action on the $\\mathcal N=4$ supercharges: $[M_\\alpha{}^\\beta,Q]$, $[R^i{}_j,Q]$, $[D,Q]$, with $R^i{}_i=0$ reducing $SU(2,2|4)\\to\\mathfrak{psu}(2,2|4)$.",
+          "state": "resolved",
+          "goalId": "target-0783770a94ee422a",
+          "createdAt": "2026-07-22T13:58:57Z",
+          "updatedAt": "2026-07-22T13:58:57Z",
+          "resolvedAt": "2026-07-22T14:48:07Z",
+          "memberLabels": [
+            "SUSY_ALGEBRA_R_LORENTZ_ACTION"
+          ]
+        },
+        {
+          "handle": "draft:SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE",
+          "description": "Special supercharges $S_i{}^\\alpha,\\bar S^{i\\dot\\alpha}$: $\\{S,\\bar S\\}\\sim K$, $K$-$Q$/$P$-$S$ brackets, and the load-bearing $\\{Q,S\\}=4(\\delta(M-\\tfrac12 iD)-\\delta R)$ closure whose trace fixes $D$ and R-charge.",
+          "state": "resolved",
+          "goalId": "target-0783770a94ee422a",
+          "createdAt": "2026-07-22T13:59:23Z",
+          "updatedAt": "2026-07-22T13:59:23Z",
+          "resolvedAt": "2026-07-22T14:48:09Z",
+          "memberLabels": [
+            "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "id": "target-00d99e8642484e97",
+          "label": "Digest: N=4 stress-tensor multiplet conventions and coefficients",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "2026-07-22T09:59:30Z",
+          "updatedAt": "2026-07-22T12:56:00Z"
+        },
+        {
+          "id": "target-010707150dde42a6",
+          "label": "lambda relation D: cross-checks",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "lambda relation C: execute descent, read off f(Delta)"
+          ],
+          "createdAt": "2026-07-23T08:51:55Z",
+          "updatedAt": "2026-07-24T14:30:37Z"
+        },
+        {
+          "id": "target-0783770a94ee422a",
+          "label": "Supersymmetry algebra",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "2026-07-22T09:22:14Z",
+          "updatedAt": "2026-07-22T14:44:45Z"
+        },
+        {
+          "id": "target-1c2a888b53f446b8",
+          "label": "lambda relation B2: Psi to T descent and assembly",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "lambda relation B: N=4 single-leg descent operator"
+          ],
+          "createdAt": "2026-07-23T12:11:56Z",
+          "updatedAt": "2026-07-23T16:18:28Z"
+        },
+        {
+          "id": "target-31130b18c1d54715",
+          "label": "Relation between lambda_TTO and lambda_O2O2O",
+          "state": "ready",
+          "active": false,
+          "dependencies": [
+            "Stress tensor multiplet: supercurrents to stress tensor (Sub-B)"
+          ],
+          "createdAt": "2026-07-22T09:58:16Z",
+          "updatedAt": "2026-07-25T10:41:06Z"
+        },
+        {
+          "id": "target-3123d46ae62b45b5",
+          "label": "Write-up S8: consistency checks (degenerate limit and Nirschl source-gap)",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S5: three-point structures and OPE-coefficient definitions",
+            "Write-up S7: the closed-form relation lambda_TTO = f(Delta) lambda_O2O2O"
+          ],
+          "createdAt": "2026-07-24T22:35:01Z",
+          "updatedAt": "2026-07-25T11:26:53Z"
+        },
+        {
+          "id": "target-48c6ce053d864da6",
+          "label": "lambda relation B: N=4 single-leg descent operator",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "lambda relation A: three-point setup"
+          ],
+          "createdAt": "2026-07-23T08:51:35Z",
+          "updatedAt": "2026-07-23T15:26:41Z"
+        },
+        {
+          "id": "target-4f5d95a24da94895",
+          "label": "Write-up S9: discussion and outlook",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up AppA: attempted independent cross-checks - two no-go results",
+            "Write-up S7: the closed-form relation lambda_TTO = f(Delta) lambda_O2O2O",
+            "Write-up S8: consistency checks (degenerate limit and Nirschl source-gap)"
+          ],
+          "createdAt": "2026-07-24T22:35:23Z",
+          "updatedAt": "2026-07-25T11:47:02Z"
+        },
+        {
+          "id": "target-5476c43261b04a8d",
+          "label": "Write-up AppA: attempted independent cross-checks - two no-go results",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S5: three-point structures and OPE-coefficient definitions",
+            "Write-up S6: N=4 single-leg descent operators O2->Psi and O2->T",
+            "Write-up S7: the closed-form relation lambda_TTO = f(Delta) lambda_O2O2O"
+          ],
+          "createdAt": "2026-07-24T22:35:12Z",
+          "updatedAt": "2026-07-25T12:01:14Z"
+        },
+        {
+          "id": "target-5d6517ed67454f22",
+          "label": "Write-up S5: three-point structures and OPE-coefficient definitions",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S2: superconformal algebra and Dolan-Osborn conventions"
+          ],
+          "createdAt": "2026-07-24T22:34:07Z",
+          "updatedAt": "2026-07-25T09:07:43Z"
+        },
+        {
+          "id": "target-63a4845fbe1b4505",
+          "label": "Stress tensor multiplet: primary to R-current (Sub-A)",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Supersymmetry algebra"
+          ],
+          "createdAt": "2026-07-22T09:42:26Z",
+          "updatedAt": "2026-07-22T19:46:41Z"
+        },
+        {
+          "id": "target-6d0205408cab43de",
+          "label": "Write-up S3: Belitsky realization and the kappa=1/16 dictionary",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S2: superconformal algebra and Dolan-Osborn conventions"
+          ],
+          "createdAt": "2026-07-24T22:34:00Z",
+          "updatedAt": "2026-07-25T12:00:04Z"
+        },
+        {
+          "id": "target-8d0f1a99e4f44055",
+          "label": "Write-up S7: the closed-form relation lambda_TTO = f(Delta) lambda_O2O2O",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S2: superconformal algebra and Dolan-Osborn conventions",
+            "Write-up S5: three-point structures and OPE-coefficient definitions",
+            "Write-up S6: N=4 single-leg descent operators O2->Psi and O2->T"
+          ],
+          "createdAt": "2026-07-24T22:34:48Z",
+          "updatedAt": "2026-07-25T12:02:22Z"
+        },
+        {
+          "id": "target-9b73bf66afe9482c",
+          "label": "lambda relation A: three-point setup",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "2026-07-23T08:51:23Z",
+          "updatedAt": "2026-07-23T09:39:09Z"
+        },
+        {
+          "id": "target-a300281b6f704629",
+          "label": "Write-up S6: N=4 single-leg descent operators O2->Psi and O2->T",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S2: superconformal algebra and Dolan-Osborn conventions",
+            "Write-up S4: the stress-tensor multiplet level by level",
+            "Write-up S5: three-point structures and OPE-coefficient definitions"
+          ],
+          "createdAt": "2026-07-24T22:34:33Z",
+          "updatedAt": "2026-07-25T12:01:47Z"
+        },
+        {
+          "id": "target-a721d6a8d904456f",
+          "label": "Write-up S2: superconformal algebra and Dolan-Osborn conventions",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "2026-07-24T22:33:49Z",
+          "updatedAt": "2026-07-25T12:03:09Z"
+        },
+        {
+          "id": "target-af207543b96c4ed2",
+          "label": "Write-up S4: the stress-tensor multiplet level by level",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S2: superconformal algebra and Dolan-Osborn conventions",
+            "Write-up S3: Belitsky realization and the kappa=1/16 dictionary"
+          ],
+          "createdAt": "2026-07-24T22:34:20Z",
+          "updatedAt": "2026-07-25T10:04:50Z"
+        },
+        {
+          "id": "target-b42a5b39e5c64e00",
+          "label": "C-followup: definitive second-leg a-projection cross-check (f=J1^2)",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "lambda relation C: execute descent, read off f(Delta)"
+          ],
+          "createdAt": "2026-07-24T12:58:51Z",
+          "updatedAt": "2026-07-24T14:27:00Z"
+        },
+        {
+          "id": "target-c85295ca8d5745f1",
+          "label": "Write-up S1: introduction and summary of results",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Write-up S2: superconformal algebra and Dolan-Osborn conventions",
+            "Write-up S3: Belitsky realization and the kappa=1/16 dictionary",
+            "Write-up S4: the stress-tensor multiplet level by level",
+            "Write-up S6: N=4 single-leg descent operators O2->Psi and O2->T",
+            "Write-up S9: discussion and outlook"
+          ],
+          "createdAt": "2026-07-24T22:35:35Z",
+          "updatedAt": "2026-07-25T12:17:11Z"
+        },
+        {
+          "id": "target-e9c1d6fe2f2e4504",
+          "label": "C-followup Route 1: independent package a-projection of the conserved two-leg descent",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "2026-07-24T15:42:24Z",
+          "updatedAt": "2026-07-24T21:07:28Z"
+        },
+        {
+          "id": "target-ea47eb8503a24c5c",
+          "label": "Stress tensor multiplet: supercurrents to stress tensor (Sub-B)",
+          "state": "completed",
+          "active": false,
+          "dependencies": [
+            "Stress tensor multiplet: primary to R-current (Sub-A)"
+          ],
+          "createdAt": "2026-07-22T09:42:40Z",
+          "updatedAt": "2026-07-23T08:32:04Z"
+        },
+        {
+          "id": "target-edc1768dffc24b58",
+          "label": "lambda relation C: execute descent, read off f(Delta)",
+          "state": "ready",
+          "active": false,
+          "dependencies": [
+            "lambda relation B2: Psi to T descent and assembly"
+          ],
+          "createdAt": "2026-07-23T08:51:48Z",
+          "updatedAt": "2026-07-25T17:06:30Z"
+        }
+      ]
+    },
+    "ordering": {
+      "nodes": [
+        "LAMBDA_REL_A_O2O2O_SETUP",
+        "LAMBDA_REL_A_TTO_SETUP",
+        "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR",
+        "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+        "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+        "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+        "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ",
+        "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+        "LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+        "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+        "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+        "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+        "N4_STT_BELITSKY_CONVENTIONS",
+        "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE",
+        "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+        "N4_STT_DO_CONVENTIONS",
+        "N4_STT_DO_MULTIPLET_CONTENT",
+        "N4_STT_DO_SUSY_TRANSFORMATIONS",
+        "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+        "N4_STT_SUBA_GAMMA_BASIS",
+        "N4_STT_SUBA_KAPPA_NORMALIZATION",
+        "N4_STT_SUBA_LEVEL1_FERMIONS",
+        "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+        "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+        "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+        "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+        "SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+        "SUSY_ALGEBRA_R_LORENTZ_ACTION",
+        "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+      ],
+      "stages": [
+        "draft:DIGESTER_BELITSKY_COMPONENT_EXTRACTION",
+        "draft:DIGESTER_BELITSKY_CONVENTIONS",
+        "draft:DIGESTER_DO_BELITSKY_COEFFICIENT_TABLE",
+        "draft:DIGESTER_DO_BELITSKY_TRANSLATION_DICTIONARY",
+        "draft:DIGESTER_DO_CONVENTIONS",
+        "draft:DIGESTER_DO_MULTIPLET_CONTENT",
+        "draft:DIGESTER_DO_SUSY_TRANSFORMATIONS",
+        "draft:DIGESTER_DO_TWO_POINT_NORMALIZATIONS",
+        "draft:LAMBDA_REL_A_O2O2O_SETUP",
+        "draft:LAMBDA_REL_A_TTO_SETUP",
+        "draft:LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+        "draft:LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+        "draft:LAMBDA_REL_B_N4_SINGLE_LEG_DESCENT_OPERATOR_D3",
+        "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+        "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ_R3",
+        "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+        "draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM_R2",
+        "draft:LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+        "draft:LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+        "draft:N4_STT_SUBA_GAMMA_BASIS",
+        "draft:N4_STT_SUBA_KAPPA_NORMALIZATION",
+        "draft:N4_STT_SUBA_LEVEL1_FERMIONS",
+        "draft:N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+        "draft:N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+        "draft:N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+        "draft:SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+        "draft:SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+        "draft:SUSY_ALGEBRA_R_LORENTZ_ACTION",
+        "draft:SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+      ],
+      "goals": [
+        "target-00d99e8642484e97",
+        "target-010707150dde42a6",
+        "target-0783770a94ee422a",
+        "target-1c2a888b53f446b8",
+        "target-48c6ce053d864da6",
+        "target-63a4845fbe1b4505",
+        "target-9b73bf66afe9482c",
+        "target-b42a5b39e5c64e00",
+        "target-e9c1d6fe2f2e4504",
+        "target-ea47eb8503a24c5c",
+        "target-edc1768dffc24b58"
+      ]
+    },
+    "expected": {
+      "nodes": [
+        {
+          "label": "LAMBDA_REL_A_O2O2O_SETUP",
+          "x": 1250.366,
+          "y": 1043,
+          "width": 175.6,
+          "height": 29,
+          "layer": 11,
+          "goalId": "target-9b73bf66afe9482c",
+          "stageId": "draft:LAMBDA_REL_A_O2O2O_SETUP"
+        },
+        {
+          "label": "LAMBDA_REL_A_TTO_SETUP",
+          "x": 1251.966,
+          "y": 745,
+          "width": 162.8,
+          "height": 29,
+          "layer": 13,
+          "goalId": "target-9b73bf66afe9482c",
+          "stageId": "draft:LAMBDA_REL_A_TTO_SETUP"
+        },
+        {
+          "label": "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR",
+          "x": 792.708,
+          "y": 894,
+          "width": 169.2,
+          "height": 42,
+          "layer": 12,
+          "goalId": "target-48c6ce053d864da6",
+          "stageId": "draft:LAMBDA_REL_B_N4_SINGLE_LEG_DESCENT_OPERATOR_D3"
+        },
+        {
+          "label": "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+          "x": 1633.966,
+          "y": 745,
+          "width": 175.6,
+          "height": 42,
+          "layer": 13,
+          "goalId": "target-1c2a888b53f446b8",
+          "stageId": "draft:LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION"
+        },
+        {
+          "label": "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+          "x": 1630.766,
+          "y": 596,
+          "width": 169.2,
+          "height": 42,
+          "layer": 14,
+          "goalId": "target-1c2a888b53f446b8",
+          "stageId": "draft:LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T"
+        },
+        {
+          "label": "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+          "x": 2221.108,
+          "y": 149,
+          "width": 156.4,
+          "height": 55,
+          "layer": 17,
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "stageId": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO"
+        },
+        {
+          "label": "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ",
+          "x": 2221.108,
+          "y": 298,
+          "width": 156.4,
+          "height": 42,
+          "layer": 16,
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "stageId": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ_R3"
+        },
+        {
+          "label": "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+          "x": 1144.308,
+          "y": 298,
+          "width": 156.4,
+          "height": 42,
+          "layer": 16,
+          "goalId": "target-b42a5b39e5c64e00",
+          "stageId": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL"
+        },
+        {
+          "label": "LAMBDA_REL_C_F_DELTA_CLOSED_FORM",
+          "x": 783.108,
+          "y": 447,
+          "width": 150,
+          "height": 42,
+          "layer": 15,
+          "goalId": "target-edc1768dffc24b58",
+          "stageId": "draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM_R2"
+        },
+        {
+          "label": "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+          "x": 1856.708,
+          "y": 298,
+          "width": 156.4,
+          "height": 55,
+          "layer": 16,
+          "goalId": "target-010707150dde42a6",
+          "stageId": "draft:LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT"
+        },
+        {
+          "label": "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+          "x": 1621.908,
+          "y": 298,
+          "width": 169.2,
+          "height": 42,
+          "layer": 16,
+          "goalId": "target-010707150dde42a6",
+          "stageId": "draft:LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT"
+        },
+        {
+          "label": "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+          "x": 492.97,
+          "y": 2533,
+          "width": 150,
+          "height": 42,
+          "layer": 1,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_BELITSKY_COMPONENT_EXTRACTION"
+        },
+        {
+          "label": "N4_STT_BELITSKY_CONVENTIONS",
+          "x": 259.508,
+          "y": 2682,
+          "width": 118,
+          "height": 42,
+          "layer": 0,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_BELITSKY_CONVENTIONS"
+        },
+        {
+          "label": "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE",
+          "x": 269.108,
+          "y": 1341,
+          "width": 137.2,
+          "height": 42,
+          "layer": 9,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_DO_BELITSKY_COEFFICIENT_TABLE"
+        },
+        {
+          "label": "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+          "x": 260.4,
+          "y": 2384,
+          "width": 162.8,
+          "height": 42,
+          "layer": 2,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_DO_BELITSKY_TRANSLATION_DICTIONARY"
+        },
+        {
+          "label": "N4_STT_DO_CONVENTIONS",
+          "x": 468.708,
+          "y": 2682,
+          "width": 156.4,
+          "height": 29,
+          "layer": 0,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_DO_CONVENTIONS"
+        },
+        {
+          "label": "N4_STT_DO_MULTIPLET_CONTENT",
+          "x": 274.17,
+          "y": 2533,
+          "width": 143.6,
+          "height": 42,
+          "layer": 1,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_DO_MULTIPLET_CONTENT"
+        },
+        {
+          "label": "N4_STT_DO_SUSY_TRANSFORMATIONS",
+          "x": 252.504,
+          "y": 1788,
+          "width": 118,
+          "height": 42,
+          "layer": 6,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_DO_SUSY_TRANSFORMATIONS"
+        },
+        {
+          "label": "N4_STT_DO_TWO_POINT_NORMALIZATIONS",
+          "x": 280.651,
+          "y": 1639,
+          "width": 143.6,
+          "height": 42,
+          "layer": 7,
+          "goalId": "target-00d99e8642484e97",
+          "stageId": "draft:DIGESTER_DO_TWO_POINT_NORMALIZATIONS"
+        },
+        {
+          "label": "N4_STT_SUBA_GAMMA_BASIS",
+          "x": 1263.81,
+          "y": 1788,
+          "width": 169.2,
+          "height": 29,
+          "layer": 6,
+          "goalId": "target-63a4845fbe1b4505",
+          "stageId": "draft:N4_STT_SUBA_GAMMA_BASIS"
+        },
+        {
+          "label": "N4_STT_SUBA_KAPPA_NORMALIZATION",
+          "x": 1227.966,
+          "y": 1490,
+          "width": 130.8,
+          "height": 42,
+          "layer": 8,
+          "goalId": "target-63a4845fbe1b4505",
+          "stageId": "draft:N4_STT_SUBA_KAPPA_NORMALIZATION"
+        },
+        {
+          "label": "N4_STT_SUBA_LEVEL1_FERMIONS",
+          "x": 1262.352,
+          "y": 1639,
+          "width": 137.2,
+          "height": 42,
+          "layer": 7,
+          "goalId": "target-63a4845fbe1b4505",
+          "stageId": "draft:N4_STT_SUBA_LEVEL1_FERMIONS"
+        },
+        {
+          "label": "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+          "x": 1449.966,
+          "y": 1490,
+          "width": 169.2,
+          "height": 42,
+          "layer": 8,
+          "goalId": "target-63a4845fbe1b4505",
+          "stageId": "draft:N4_STT_SUBA_LEVEL2_DIM3_OPERATORS"
+        },
+        {
+          "label": "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+          "x": 844.57,
+          "y": 1341,
+          "width": 137.2,
+          "height": 42,
+          "layer": 9,
+          "goalId": "target-ea47eb8503a24c5c",
+          "stageId": "draft:N4_STT_SUBB_LEVEL3_SUPERCURRENTS"
+        },
+        {
+          "label": "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+          "x": 869.966,
+          "y": 1192,
+          "width": 169.2,
+          "height": 42,
+          "layer": 10,
+          "goalId": "target-ea47eb8503a24c5c",
+          "stageId": "draft:N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+        },
+        {
+          "label": "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+          "x": 857.37,
+          "y": 2235,
+          "width": 162.8,
+          "height": 42,
+          "layer": 3,
+          "goalId": "target-0783770a94ee422a",
+          "stageId": "draft:SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR"
+        },
+        {
+          "label": "SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+          "x": 854.17,
+          "y": 1788,
+          "width": 156.4,
+          "height": 42,
+          "layer": 6,
+          "goalId": "target-0783770a94ee422a",
+          "stageId": "draft:SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+        },
+        {
+          "label": "SUSY_ALGEBRA_R_LORENTZ_ACTION",
+          "x": 857.37,
+          "y": 2086,
+          "width": 162.8,
+          "height": 42,
+          "layer": 4,
+          "goalId": "target-0783770a94ee422a",
+          "stageId": "draft:SUSY_ALGEBRA_R_LORENTZ_ACTION"
+        },
+        {
+          "label": "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE",
+          "x": 841.37,
+          "y": 1937,
+          "width": 130.8,
+          "height": 55,
+          "layer": 5,
+          "goalId": "target-0783770a94ee422a",
+          "stageId": "draft:SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+        }
+      ],
+      "stages": [
+        {
+          "id": "draft:DIGESTER_BELITSKY_COMPONENT_EXTRACTION",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_BELITSKY_COMPONENT_EXTRACTION",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION"
+          ],
+          "layer0": 1,
+          "layer1": 1,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 410.97,
+              "y0": 2466,
+              "x1": 574.97,
+              "y1": 2574
+            },
+            "pieces": [
+              {
+                "x0": 410.97,
+                "y0": 2466,
+                "x1": 574.97,
+                "y1": 2574
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 410.97,
+                    "y": 2466
+                  },
+                  {
+                    "x": 574.97,
+                    "y": 2466
+                  },
+                  {
+                    "x": 574.97,
+                    "y": 2574
+                  },
+                  {
+                    "x": 410.97,
+                    "y": 2574
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 410.97,
+            "y0": 2466,
+            "x1": 574.97,
+            "y1": 2498
+          }
+        },
+        {
+          "id": "draft:DIGESTER_BELITSKY_CONVENTIONS",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_BELITSKY_CONVENTIONS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_BELITSKY_CONVENTIONS"
+          ],
+          "layer0": 0,
+          "layer1": 0,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 193.508,
+              "y0": 2615,
+              "x1": 325.508,
+              "y1": 2723
+            },
+            "pieces": [
+              {
+                "x0": 193.508,
+                "y0": 2615,
+                "x1": 325.508,
+                "y1": 2723
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 193.508,
+                    "y": 2615
+                  },
+                  {
+                    "x": 325.508,
+                    "y": 2615
+                  },
+                  {
+                    "x": 325.508,
+                    "y": 2723
+                  },
+                  {
+                    "x": 193.508,
+                    "y": 2723
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 193.508,
+            "y0": 2615,
+            "x1": 325.508,
+            "y1": 2647
+          }
+        },
+        {
+          "id": "draft:DIGESTER_DO_BELITSKY_COEFFICIENT_TABLE",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_DO_BELITSKY_COEFFICIENT_TABLE",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE"
+          ],
+          "layer0": 9,
+          "layer1": 9,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 193.508,
+              "y0": 1274,
+              "x1": 344.708,
+              "y1": 1382
+            },
+            "pieces": [
+              {
+                "x0": 193.508,
+                "y0": 1274,
+                "x1": 344.708,
+                "y1": 1382
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 193.508,
+                    "y": 1274
+                  },
+                  {
+                    "x": 344.708,
+                    "y": 1274
+                  },
+                  {
+                    "x": 344.708,
+                    "y": 1382
+                  },
+                  {
+                    "x": 193.508,
+                    "y": 1382
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 193.508,
+            "y0": 1274,
+            "x1": 344.708,
+            "y1": 1306
+          }
+        },
+        {
+          "id": "draft:DIGESTER_DO_BELITSKY_TRANSLATION_DICTIONARY",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_DO_BELITSKY_TRANSLATION_DICTIONARY",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY"
+          ],
+          "layer0": 2,
+          "layer1": 2,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 172,
+              "y0": 2317,
+              "x1": 348.8,
+              "y1": 2425
+            },
+            "pieces": [
+              {
+                "x0": 172,
+                "y0": 2317,
+                "x1": 348.8,
+                "y1": 2425
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 172,
+                    "y": 2317
+                  },
+                  {
+                    "x": 348.8,
+                    "y": 2317
+                  },
+                  {
+                    "x": 348.8,
+                    "y": 2425
+                  },
+                  {
+                    "x": 172,
+                    "y": 2425
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 172,
+            "y0": 2317,
+            "x1": 348.8,
+            "y1": 2349
+          }
+        },
+        {
+          "id": "draft:DIGESTER_DO_CONVENTIONS",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_DO_CONVENTIONS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_DO_CONVENTIONS"
+          ],
+          "layer0": 0,
+          "layer1": 0,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 383.508,
+              "y0": 2621.5,
+              "x1": 553.908,
+              "y1": 2716.5
+            },
+            "pieces": [
+              {
+                "x0": 383.508,
+                "y0": 2621.5,
+                "x1": 553.908,
+                "y1": 2716.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 383.508,
+                    "y": 2621.5
+                  },
+                  {
+                    "x": 553.908,
+                    "y": 2621.5
+                  },
+                  {
+                    "x": 553.908,
+                    "y": 2716.5
+                  },
+                  {
+                    "x": 383.508,
+                    "y": 2716.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 383.508,
+            "y0": 2621.5,
+            "x1": 553.908,
+            "y1": 2653.5
+          }
+        },
+        {
+          "id": "draft:DIGESTER_DO_MULTIPLET_CONTENT",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_DO_MULTIPLET_CONTENT",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_DO_MULTIPLET_CONTENT"
+          ],
+          "layer0": 1,
+          "layer1": 1,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 195.37,
+              "y0": 2466,
+              "x1": 352.97,
+              "y1": 2574
+            },
+            "pieces": [
+              {
+                "x0": 195.37,
+                "y0": 2466,
+                "x1": 352.97,
+                "y1": 2574
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 195.37,
+                    "y": 2466
+                  },
+                  {
+                    "x": 352.97,
+                    "y": 2466
+                  },
+                  {
+                    "x": 352.97,
+                    "y": 2574
+                  },
+                  {
+                    "x": 195.37,
+                    "y": 2574
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 195.37,
+            "y0": 2466,
+            "x1": 352.97,
+            "y1": 2498
+          }
+        },
+        {
+          "id": "draft:DIGESTER_DO_SUSY_TRANSFORMATIONS",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_DO_SUSY_TRANSFORMATIONS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_DO_SUSY_TRANSFORMATIONS"
+          ],
+          "layer0": 6,
+          "layer1": 6,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 186.504,
+              "y0": 1721,
+              "x1": 318.504,
+              "y1": 1829
+            },
+            "pieces": [
+              {
+                "x0": 186.504,
+                "y0": 1721,
+                "x1": 318.504,
+                "y1": 1829
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 186.504,
+                    "y": 1721
+                  },
+                  {
+                    "x": 318.504,
+                    "y": 1721
+                  },
+                  {
+                    "x": 318.504,
+                    "y": 1829
+                  },
+                  {
+                    "x": 186.504,
+                    "y": 1829
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 186.504,
+            "y0": 1721,
+            "x1": 318.504,
+            "y1": 1753
+          }
+        },
+        {
+          "id": "draft:DIGESTER_DO_TWO_POINT_NORMALIZATIONS",
+          "goalId": "target-00d99e8642484e97",
+          "title": "DIGESTER_DO_TWO_POINT_NORMALIZATIONS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS"
+          ],
+          "layer0": 7,
+          "layer1": 7,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 201.851,
+              "y0": 1572,
+              "x1": 359.451,
+              "y1": 1680
+            },
+            "pieces": [
+              {
+                "x0": 201.851,
+                "y0": 1572,
+                "x1": 359.451,
+                "y1": 1680
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 201.851,
+                    "y": 1572
+                  },
+                  {
+                    "x": 359.451,
+                    "y": 1572
+                  },
+                  {
+                    "x": 359.451,
+                    "y": 1680
+                  },
+                  {
+                    "x": 201.851,
+                    "y": 1680
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 201.851,
+            "y0": 1572,
+            "x1": 359.451,
+            "y1": 1604
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_A_O2O2O_SETUP",
+          "goalId": "target-9b73bf66afe9482c",
+          "title": "LAMBDA_REL_A_O2O2O_SETUP",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_A_O2O2O_SETUP"
+          ],
+          "layer0": 11,
+          "layer1": 11,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1155.566,
+              "y0": 982.5,
+              "x1": 1345.166,
+              "y1": 1077.5
+            },
+            "pieces": [
+              {
+                "x0": 1155.566,
+                "y0": 982.5,
+                "x1": 1345.166,
+                "y1": 1077.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1155.566,
+                    "y": 982.5
+                  },
+                  {
+                    "x": 1345.166,
+                    "y": 982.5
+                  },
+                  {
+                    "x": 1345.166,
+                    "y": 1077.5
+                  },
+                  {
+                    "x": 1155.566,
+                    "y": 1077.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1155.566,
+            "y0": 982.5,
+            "x1": 1345.166,
+            "y1": 1014.5
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_A_TTO_SETUP",
+          "goalId": "target-9b73bf66afe9482c",
+          "title": "LAMBDA_REL_A_TTO_SETUP",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_A_TTO_SETUP"
+          ],
+          "layer0": 13,
+          "layer1": 13,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1163.566,
+              "y0": 684.5,
+              "x1": 1340.366,
+              "y1": 779.5
+            },
+            "pieces": [
+              {
+                "x0": 1163.566,
+                "y0": 684.5,
+                "x1": 1340.366,
+                "y1": 779.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1163.566,
+                    "y": 684.5
+                  },
+                  {
+                    "x": 1340.366,
+                    "y": 684.5
+                  },
+                  {
+                    "x": 1340.366,
+                    "y": 779.5
+                  },
+                  {
+                    "x": 1163.566,
+                    "y": 779.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1163.566,
+            "y0": 684.5,
+            "x1": 1340.366,
+            "y1": 716.5
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+          "goalId": "target-1c2a888b53f446b8",
+          "title": "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION"
+          ],
+          "layer0": 13,
+          "layer1": 13,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1539.166,
+              "y0": 678,
+              "x1": 1728.766,
+              "y1": 786
+            },
+            "pieces": [
+              {
+                "x0": 1539.166,
+                "y0": 678,
+                "x1": 1728.766,
+                "y1": 786
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1539.166,
+                    "y": 678
+                  },
+                  {
+                    "x": 1728.766,
+                    "y": 678
+                  },
+                  {
+                    "x": 1728.766,
+                    "y": 786
+                  },
+                  {
+                    "x": 1539.166,
+                    "y": 786
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1539.166,
+            "y0": 678,
+            "x1": 1728.766,
+            "y1": 710
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+          "goalId": "target-1c2a888b53f446b8",
+          "title": "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T"
+          ],
+          "layer0": 14,
+          "layer1": 14,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1539.166,
+              "y0": 529,
+              "x1": 1722.366,
+              "y1": 637
+            },
+            "pieces": [
+              {
+                "x0": 1539.166,
+                "y0": 529,
+                "x1": 1722.366,
+                "y1": 637
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1539.166,
+                    "y": 529
+                  },
+                  {
+                    "x": 1722.366,
+                    "y": 529
+                  },
+                  {
+                    "x": 1722.366,
+                    "y": 637
+                  },
+                  {
+                    "x": 1539.166,
+                    "y": 637
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1539.166,
+            "y0": 529,
+            "x1": 1722.366,
+            "y1": 561
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_B_N4_SINGLE_LEG_DESCENT_OPERATOR_D3",
+          "goalId": "target-48c6ce053d864da6",
+          "title": "LAMBDA_REL_B_N4_SINGLE_LEG_DESCENT_OPERATOR_D3",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR"
+          ],
+          "layer0": 12,
+          "layer1": 12,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 701.108,
+              "y0": 827,
+              "x1": 884.308,
+              "y1": 935
+            },
+            "pieces": [
+              {
+                "x0": 701.108,
+                "y0": 827,
+                "x1": 884.308,
+                "y1": 935
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 701.108,
+                    "y": 827
+                  },
+                  {
+                    "x": 884.308,
+                    "y": 827
+                  },
+                  {
+                    "x": 884.308,
+                    "y": 935
+                  },
+                  {
+                    "x": 701.108,
+                    "y": 935
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 701.108,
+            "y0": 827,
+            "x1": 884.308,
+            "y1": 859
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "title": "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO"
+          ],
+          "layer0": 17,
+          "layer1": 17,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 2135.908,
+              "y0": 75.5,
+              "x1": 2306.308,
+              "y1": 196.5
+            },
+            "pieces": [
+              {
+                "x0": 2135.908,
+                "y0": 75.5,
+                "x1": 2306.308,
+                "y1": 196.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 2135.908,
+                    "y": 75.5
+                  },
+                  {
+                    "x": 2306.308,
+                    "y": 75.5
+                  },
+                  {
+                    "x": 2306.308,
+                    "y": 196.5
+                  },
+                  {
+                    "x": 2135.908,
+                    "y": 196.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 2135.908,
+            "y0": 75.5,
+            "x1": 2306.308,
+            "y1": 107.5
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ_R3",
+          "goalId": "target-e9c1d6fe2f2e4504",
+          "title": "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ_R3",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ"
+          ],
+          "layer0": 16,
+          "layer1": 16,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 2135.908,
+              "y0": 231,
+              "x1": 2306.308,
+              "y1": 339
+            },
+            "pieces": [
+              {
+                "x0": 2135.908,
+                "y0": 231,
+                "x1": 2306.308,
+                "y1": 339
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 2135.908,
+                    "y": 231
+                  },
+                  {
+                    "x": 2306.308,
+                    "y": 231
+                  },
+                  {
+                    "x": 2306.308,
+                    "y": 339
+                  },
+                  {
+                    "x": 2135.908,
+                    "y": 339
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 2135.908,
+            "y0": 231,
+            "x1": 2306.308,
+            "y1": 263
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+          "goalId": "target-b42a5b39e5c64e00",
+          "title": "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL"
+          ],
+          "layer0": 16,
+          "layer1": 16,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 1059.108,
+              "y0": 231,
+              "x1": 1229.508,
+              "y1": 339
+            },
+            "pieces": [
+              {
+                "x0": 1059.108,
+                "y0": 231,
+                "x1": 1229.508,
+                "y1": 339
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1059.108,
+                    "y": 231
+                  },
+                  {
+                    "x": 1229.508,
+                    "y": 231
+                  },
+                  {
+                    "x": 1229.508,
+                    "y": 339
+                  },
+                  {
+                    "x": 1059.108,
+                    "y": 339
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1059.108,
+            "y0": 231,
+            "x1": 1229.508,
+            "y1": 263
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM_R2",
+          "goalId": "target-edc1768dffc24b58",
+          "title": "LAMBDA_REL_C_F_DELTA_CLOSED_FORM_R2",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM"
+          ],
+          "layer0": 15,
+          "layer1": 15,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 701.108,
+              "y0": 380,
+              "x1": 865.108,
+              "y1": 488
+            },
+            "pieces": [
+              {
+                "x0": 701.108,
+                "y0": 380,
+                "x1": 865.108,
+                "y1": 488
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 701.108,
+                    "y": 380
+                  },
+                  {
+                    "x": 865.108,
+                    "y": 380
+                  },
+                  {
+                    "x": 865.108,
+                    "y": 488
+                  },
+                  {
+                    "x": 701.108,
+                    "y": 488
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 701.108,
+            "y0": 380,
+            "x1": 865.108,
+            "y1": 412
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+          "goalId": "target-010707150dde42a6",
+          "title": "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT"
+          ],
+          "layer0": 16,
+          "layer1": 16,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 1771.508,
+              "y0": 224.5,
+              "x1": 1941.908,
+              "y1": 345.5
+            },
+            "pieces": [
+              {
+                "x0": 1771.508,
+                "y0": 224.5,
+                "x1": 1941.908,
+                "y1": 345.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1771.508,
+                    "y": 224.5
+                  },
+                  {
+                    "x": 1941.908,
+                    "y": 224.5
+                  },
+                  {
+                    "x": 1941.908,
+                    "y": 345.5
+                  },
+                  {
+                    "x": 1771.508,
+                    "y": 345.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1771.508,
+            "y0": 224.5,
+            "x1": 1941.908,
+            "y1": 256.5
+          }
+        },
+        {
+          "id": "draft:LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+          "goalId": "target-010707150dde42a6",
+          "title": "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT",
+          "state": "resolved",
+          "memberLabels": [
+            "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT"
+          ],
+          "layer0": 16,
+          "layer1": 16,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 1530.308,
+              "y0": 231,
+              "x1": 1713.508,
+              "y1": 339
+            },
+            "pieces": [
+              {
+                "x0": 1530.308,
+                "y0": 231,
+                "x1": 1713.508,
+                "y1": 339
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1530.308,
+                    "y": 231
+                  },
+                  {
+                    "x": 1713.508,
+                    "y": 231
+                  },
+                  {
+                    "x": 1713.508,
+                    "y": 339
+                  },
+                  {
+                    "x": 1530.308,
+                    "y": 339
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1530.308,
+            "y0": 231,
+            "x1": 1713.508,
+            "y1": 263
+          }
+        },
+        {
+          "id": "draft:N4_STT_SUBA_GAMMA_BASIS",
+          "goalId": "target-63a4845fbe1b4505",
+          "title": "N4_STT_SUBA_GAMMA_BASIS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_SUBA_GAMMA_BASIS"
+          ],
+          "layer0": 6,
+          "layer1": 6,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1172.21,
+              "y0": 1727.5,
+              "x1": 1355.41,
+              "y1": 1822.5
+            },
+            "pieces": [
+              {
+                "x0": 1172.21,
+                "y0": 1727.5,
+                "x1": 1355.41,
+                "y1": 1822.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1172.21,
+                    "y": 1727.5
+                  },
+                  {
+                    "x": 1355.41,
+                    "y": 1727.5
+                  },
+                  {
+                    "x": 1355.41,
+                    "y": 1822.5
+                  },
+                  {
+                    "x": 1172.21,
+                    "y": 1822.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1172.21,
+            "y0": 1727.5,
+            "x1": 1355.41,
+            "y1": 1759.5
+          }
+        },
+        {
+          "id": "draft:N4_STT_SUBA_KAPPA_NORMALIZATION",
+          "goalId": "target-63a4845fbe1b4505",
+          "title": "N4_STT_SUBA_KAPPA_NORMALIZATION",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_SUBA_KAPPA_NORMALIZATION"
+          ],
+          "layer0": 8,
+          "layer1": 8,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1155.566,
+              "y0": 1423,
+              "x1": 1300.366,
+              "y1": 1531
+            },
+            "pieces": [
+              {
+                "x0": 1155.566,
+                "y0": 1423,
+                "x1": 1300.366,
+                "y1": 1531
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1155.566,
+                    "y": 1423
+                  },
+                  {
+                    "x": 1300.366,
+                    "y": 1423
+                  },
+                  {
+                    "x": 1300.366,
+                    "y": 1531
+                  },
+                  {
+                    "x": 1155.566,
+                    "y": 1531
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1155.566,
+            "y0": 1423,
+            "x1": 1300.366,
+            "y1": 1455
+          }
+        },
+        {
+          "id": "draft:N4_STT_SUBA_LEVEL1_FERMIONS",
+          "goalId": "target-63a4845fbe1b4505",
+          "title": "N4_STT_SUBA_LEVEL1_FERMIONS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_SUBA_LEVEL1_FERMIONS"
+          ],
+          "layer0": 7,
+          "layer1": 7,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1186.752,
+              "y0": 1572,
+              "x1": 1337.952,
+              "y1": 1680
+            },
+            "pieces": [
+              {
+                "x0": 1186.752,
+                "y0": 1572,
+                "x1": 1337.952,
+                "y1": 1680
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1186.752,
+                    "y": 1572
+                  },
+                  {
+                    "x": 1337.952,
+                    "y": 1572
+                  },
+                  {
+                    "x": 1337.952,
+                    "y": 1680
+                  },
+                  {
+                    "x": 1186.752,
+                    "y": 1680
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1186.752,
+            "y0": 1572,
+            "x1": 1337.952,
+            "y1": 1604
+          }
+        },
+        {
+          "id": "draft:N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+          "goalId": "target-63a4845fbe1b4505",
+          "title": "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS"
+          ],
+          "layer0": 8,
+          "layer1": 8,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1358.366,
+              "y0": 1423,
+              "x1": 1541.566,
+              "y1": 1531
+            },
+            "pieces": [
+              {
+                "x0": 1358.366,
+                "y0": 1423,
+                "x1": 1541.566,
+                "y1": 1531
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1358.366,
+                    "y": 1423
+                  },
+                  {
+                    "x": 1541.566,
+                    "y": 1423
+                  },
+                  {
+                    "x": 1541.566,
+                    "y": 1531
+                  },
+                  {
+                    "x": 1358.366,
+                    "y": 1531
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1358.366,
+            "y0": 1423,
+            "x1": 1541.566,
+            "y1": 1455
+          }
+        },
+        {
+          "id": "draft:N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+          "goalId": "target-ea47eb8503a24c5c",
+          "title": "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_SUBB_LEVEL3_SUPERCURRENTS"
+          ],
+          "layer0": 9,
+          "layer1": 9,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 768.97,
+              "y0": 1274,
+              "x1": 920.17,
+              "y1": 1382
+            },
+            "pieces": [
+              {
+                "x0": 768.97,
+                "y0": 1274,
+                "x1": 920.17,
+                "y1": 1382
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 768.97,
+                    "y": 1274
+                  },
+                  {
+                    "x": 920.17,
+                    "y": 1274
+                  },
+                  {
+                    "x": 920.17,
+                    "y": 1382
+                  },
+                  {
+                    "x": 768.97,
+                    "y": 1382
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 768.97,
+            "y0": 1274,
+            "x1": 920.17,
+            "y1": 1306
+          }
+        },
+        {
+          "id": "draft:N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+          "goalId": "target-ea47eb8503a24c5c",
+          "title": "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE",
+          "state": "resolved",
+          "memberLabels": [
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+          ],
+          "layer0": 10,
+          "layer1": 10,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 778.366,
+              "y0": 1125,
+              "x1": 961.566,
+              "y1": 1233
+            },
+            "pieces": [
+              {
+                "x0": 778.366,
+                "y0": 1125,
+                "x1": 961.566,
+                "y1": 1233
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 778.366,
+                    "y": 1125
+                  },
+                  {
+                    "x": 961.566,
+                    "y": 1125
+                  },
+                  {
+                    "x": 961.566,
+                    "y": 1233
+                  },
+                  {
+                    "x": 778.366,
+                    "y": 1233
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 778.366,
+            "y0": 1125,
+            "x1": 961.566,
+            "y1": 1157
+          }
+        },
+        {
+          "id": "draft:SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+          "goalId": "target-0783770a94ee422a",
+          "title": "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+          "state": "resolved",
+          "memberLabels": [
+            "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR"
+          ],
+          "layer0": 3,
+          "layer1": 3,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 768.97,
+              "y0": 2168,
+              "x1": 945.77,
+              "y1": 2276
+            },
+            "pieces": [
+              {
+                "x0": 768.97,
+                "y0": 2168,
+                "x1": 945.77,
+                "y1": 2276
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 768.97,
+                    "y": 2168
+                  },
+                  {
+                    "x": 945.77,
+                    "y": 2168
+                  },
+                  {
+                    "x": 945.77,
+                    "y": 2276
+                  },
+                  {
+                    "x": 768.97,
+                    "y": 2276
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 768.97,
+            "y0": 2168,
+            "x1": 945.77,
+            "y1": 2200
+          }
+        },
+        {
+          "id": "draft:SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+          "goalId": "target-0783770a94ee422a",
+          "title": "SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+          "state": "resolved",
+          "memberLabels": [
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING"
+          ],
+          "layer0": 6,
+          "layer1": 6,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 768.97,
+              "y0": 1721,
+              "x1": 939.37,
+              "y1": 1829
+            },
+            "pieces": [
+              {
+                "x0": 768.97,
+                "y0": 1721,
+                "x1": 939.37,
+                "y1": 1829
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 768.97,
+                    "y": 1721
+                  },
+                  {
+                    "x": 939.37,
+                    "y": 1721
+                  },
+                  {
+                    "x": 939.37,
+                    "y": 1829
+                  },
+                  {
+                    "x": 768.97,
+                    "y": 1829
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 768.97,
+            "y0": 1721,
+            "x1": 939.37,
+            "y1": 1753
+          }
+        },
+        {
+          "id": "draft:SUSY_ALGEBRA_R_LORENTZ_ACTION",
+          "goalId": "target-0783770a94ee422a",
+          "title": "SUSY_ALGEBRA_R_LORENTZ_ACTION",
+          "state": "resolved",
+          "memberLabels": [
+            "SUSY_ALGEBRA_R_LORENTZ_ACTION"
+          ],
+          "layer0": 4,
+          "layer1": 4,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 768.97,
+              "y0": 2019,
+              "x1": 945.77,
+              "y1": 2127
+            },
+            "pieces": [
+              {
+                "x0": 768.97,
+                "y0": 2019,
+                "x1": 945.77,
+                "y1": 2127
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 768.97,
+                    "y": 2019
+                  },
+                  {
+                    "x": 945.77,
+                    "y": 2019
+                  },
+                  {
+                    "x": 945.77,
+                    "y": 2127
+                  },
+                  {
+                    "x": 768.97,
+                    "y": 2127
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 768.97,
+            "y0": 2019,
+            "x1": 945.77,
+            "y1": 2051
+          }
+        },
+        {
+          "id": "draft:SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE",
+          "goalId": "target-0783770a94ee422a",
+          "title": "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE",
+          "state": "resolved",
+          "memberLabels": [
+            "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+          ],
+          "layer0": 5,
+          "layer1": 5,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 768.97,
+              "y0": 1863.5,
+              "x1": 913.77,
+              "y1": 1984.5
+            },
+            "pieces": [
+              {
+                "x0": 768.97,
+                "y0": 1863.5,
+                "x1": 913.77,
+                "y1": 1984.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 768.97,
+                    "y": 1863.5
+                  },
+                  {
+                    "x": 913.77,
+                    "y": 1863.5
+                  },
+                  {
+                    "x": 913.77,
+                    "y": 1984.5
+                  },
+                  {
+                    "x": 768.97,
+                    "y": 1984.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 768.97,
+            "y0": 1863.5,
+            "x1": 913.77,
+            "y1": 1895.5
+          }
+        }
+      ],
+      "goals": [
+        {
+          "id": "target-00d99e8642484e97",
+          "title": "Digest: N=4 stress-tensor multiplet conventions and coefficients",
+          "state": "completed",
+          "stageIds": [
+            "draft:DIGESTER_BELITSKY_COMPONENT_EXTRACTION",
+            "draft:DIGESTER_BELITSKY_CONVENTIONS",
+            "draft:DIGESTER_DO_BELITSKY_COEFFICIENT_TABLE",
+            "draft:DIGESTER_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "draft:DIGESTER_DO_CONVENTIONS",
+            "draft:DIGESTER_DO_MULTIPLET_CONTENT",
+            "draft:DIGESTER_DO_SUSY_TRANSFORMATIONS",
+            "draft:DIGESTER_DO_TWO_POINT_NORMALIZATIONS"
+          ],
+          "memberLabels": [
+            "N4_STT_BELITSKY_COMPONENT_EXTRACTION",
+            "N4_STT_BELITSKY_CONVENTIONS",
+            "N4_STT_DO_BELITSKY_COEFFICIENT_TABLE",
+            "N4_STT_DO_BELITSKY_TRANSLATION_DICTIONARY",
+            "N4_STT_DO_CONVENTIONS",
+            "N4_STT_DO_MULTIPLET_CONTENT",
+            "N4_STT_DO_SUSY_TRANSFORMATIONS",
+            "N4_STT_DO_TWO_POINT_NORMALIZATIONS"
+          ],
+          "layer0": 0,
+          "layer1": 9,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 112,
+              "y0": 1176,
+              "x1": 634.97,
+              "y1": 2758
+            },
+            "pieces": [
+              {
+                "x0": 112,
+                "y0": 1176,
+                "x1": 634.97,
+                "y1": 2758
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 112,
+                    "y": 1176
+                  },
+                  {
+                    "x": 634.97,
+                    "y": 1176
+                  },
+                  {
+                    "x": 634.97,
+                    "y": 2758
+                  },
+                  {
+                    "x": 112,
+                    "y": 2758
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 112,
+            "y0": 1176,
+            "x1": 634.97,
+            "y1": 1222
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-010707150dde42a6",
+          "title": "lambda relation D: cross-checks",
+          "state": "completed",
+          "stageIds": [
+            "draft:LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+            "draft:LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_D_CHECK_II_NIRSCHL_SOURCEGAP_AND_VERDICT",
+            "LAMBDA_REL_D_CHECK_I_DO_DEGENERATE_LIMIT"
+          ],
+          "layer0": 16,
+          "layer1": 16,
+          "leafCount": 2,
+          "surface": {
+            "bounds": {
+              "x0": 1470.308,
+              "y0": 126.5,
+              "x1": 2001.908,
+              "y1": 375.5
+            },
+            "pieces": [
+              {
+                "x0": 1470.308,
+                "y0": 126.5,
+                "x1": 2001.908,
+                "y1": 375.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1470.308,
+                    "y": 126.5
+                  },
+                  {
+                    "x": 2001.908,
+                    "y": 126.5
+                  },
+                  {
+                    "x": 2001.908,
+                    "y": 375.5
+                  },
+                  {
+                    "x": 1470.308,
+                    "y": 375.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1470.308,
+            "y0": 126.5,
+            "x1": 2001.908,
+            "y1": 172.5
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-0783770a94ee422a",
+          "title": "Supersymmetry algebra",
+          "state": "completed",
+          "stageIds": [
+            "draft:SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+            "draft:SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+            "draft:SUSY_ALGEBRA_R_LORENTZ_ACTION",
+            "draft:SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+          ],
+          "memberLabels": [
+            "SUSY_ALGEBRA_CONFORMAL_POINCARE_SUSY_SECTOR",
+            "SUSY_ALGEBRA_HALF_BPS_SHORTENING",
+            "SUSY_ALGEBRA_R_LORENTZ_ACTION",
+            "SUSY_ALGEBRA_SUPERCONFORMAL_QS_CLOSURE"
+          ],
+          "layer0": 3,
+          "layer1": 6,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 708.97,
+              "y0": 1623,
+              "x1": 1005.77,
+              "y1": 2311
+            },
+            "pieces": [
+              {
+                "x0": 708.97,
+                "y0": 1623,
+                "x1": 1005.77,
+                "y1": 2311
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 708.97,
+                    "y": 1623
+                  },
+                  {
+                    "x": 1005.77,
+                    "y": 1623
+                  },
+                  {
+                    "x": 1005.77,
+                    "y": 2311
+                  },
+                  {
+                    "x": 708.97,
+                    "y": 2311
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 708.97,
+            "y0": 1623,
+            "x1": 1005.77,
+            "y1": 1669
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-1c2a888b53f446b8",
+          "title": "lambda relation B2: Psi to T descent and assembly",
+          "state": "completed",
+          "stageIds": [
+            "draft:LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+            "draft:LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_B2_LEVEL4_PSI_TO_T_SUBTRACTION",
+            "LAMBDA_REL_B2_N4_SINGLE_LEG_DESCENT_O2_TO_T"
+          ],
+          "layer0": 13,
+          "layer1": 14,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1479.166,
+              "y0": 431,
+              "x1": 1788.766,
+              "y1": 821
+            },
+            "pieces": [
+              {
+                "x0": 1479.166,
+                "y0": 431,
+                "x1": 1788.766,
+                "y1": 821
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1479.166,
+                    "y": 431
+                  },
+                  {
+                    "x": 1788.766,
+                    "y": 431
+                  },
+                  {
+                    "x": 1788.766,
+                    "y": 821
+                  },
+                  {
+                    "x": 1479.166,
+                    "y": 821
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1479.166,
+            "y0": 431,
+            "x1": 1788.766,
+            "y1": 477
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-48c6ce053d864da6",
+          "title": "lambda relation B: N=4 single-leg descent operator",
+          "state": "completed",
+          "stageIds": [
+            "draft:LAMBDA_REL_B_N4_SINGLE_LEG_DESCENT_OPERATOR_D3"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_B1_N4_SINGLE_LEG_DESCENT_OPERATOR"
+          ],
+          "layer0": 12,
+          "layer1": 12,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 641.108,
+              "y0": 729,
+              "x1": 944.308,
+              "y1": 970
+            },
+            "pieces": [
+              {
+                "x0": 641.108,
+                "y0": 729,
+                "x1": 944.308,
+                "y1": 970
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 641.108,
+                    "y": 729
+                  },
+                  {
+                    "x": 944.308,
+                    "y": 729
+                  },
+                  {
+                    "x": 944.308,
+                    "y": 970
+                  },
+                  {
+                    "x": 641.108,
+                    "y": 970
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 641.108,
+            "y0": 729,
+            "x1": 944.308,
+            "y1": 775
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-63a4845fbe1b4505",
+          "title": "Stress tensor multiplet: primary to R-current (Sub-A)",
+          "state": "completed",
+          "stageIds": [
+            "draft:N4_STT_SUBA_GAMMA_BASIS",
+            "draft:N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "draft:N4_STT_SUBA_LEVEL1_FERMIONS",
+            "draft:N4_STT_SUBA_LEVEL2_DIM3_OPERATORS"
+          ],
+          "memberLabels": [
+            "N4_STT_SUBA_GAMMA_BASIS",
+            "N4_STT_SUBA_KAPPA_NORMALIZATION",
+            "N4_STT_SUBA_LEVEL1_FERMIONS",
+            "N4_STT_SUBA_LEVEL2_DIM3_OPERATORS"
+          ],
+          "layer0": 6,
+          "layer1": 8,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1095.566,
+              "y0": 1325,
+              "x1": 1601.566,
+              "y1": 1864
+            },
+            "pieces": [
+              {
+                "x0": 1095.566,
+                "y0": 1325,
+                "x1": 1601.566,
+                "y1": 1864
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1095.566,
+                    "y": 1325
+                  },
+                  {
+                    "x": 1601.566,
+                    "y": 1325
+                  },
+                  {
+                    "x": 1601.566,
+                    "y": 1864
+                  },
+                  {
+                    "x": 1095.566,
+                    "y": 1864
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1095.566,
+            "y0": 1325,
+            "x1": 1601.566,
+            "y1": 1371
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-9b73bf66afe9482c",
+          "title": "lambda relation A: three-point setup",
+          "state": "completed",
+          "stageIds": [
+            "draft:LAMBDA_REL_A_O2O2O_SETUP",
+            "draft:LAMBDA_REL_A_TTO_SETUP"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_A_O2O2O_SETUP",
+            "LAMBDA_REL_A_TTO_SETUP"
+          ],
+          "layer0": 11,
+          "layer1": 13,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 1095.566,
+              "y0": 586.5,
+              "x1": 1405.166,
+              "y1": 1119
+            },
+            "pieces": [
+              {
+                "x0": 1095.566,
+                "y0": 586.5,
+                "x1": 1405.166,
+                "y1": 1119
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 1095.566,
+                    "y": 586.5
+                  },
+                  {
+                    "x": 1405.166,
+                    "y": 586.5
+                  },
+                  {
+                    "x": 1405.166,
+                    "y": 1119
+                  },
+                  {
+                    "x": 1095.566,
+                    "y": 1119
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 1095.566,
+            "y0": 586.5,
+            "x1": 1405.166,
+            "y1": 632.5
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-b42a5b39e5c64e00",
+          "title": "C-followup: definitive second-leg a-projection cross-check (f=J1^2)",
+          "state": "completed",
+          "stageIds": [
+            "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE2_GATE_FAIL"
+          ],
+          "layer0": 16,
+          "layer1": 16,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 999.108,
+              "y0": 133,
+              "x1": 1289.508,
+              "y1": 374
+            },
+            "pieces": [
+              {
+                "x0": 999.108,
+                "y0": 133,
+                "x1": 1289.508,
+                "y1": 374
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 999.108,
+                    "y": 133
+                  },
+                  {
+                    "x": 1289.508,
+                    "y": 133
+                  },
+                  {
+                    "x": 1289.508,
+                    "y": 374
+                  },
+                  {
+                    "x": 999.108,
+                    "y": 374
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 999.108,
+            "y0": 133,
+            "x1": 1289.508,
+            "y1": 179
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-e9c1d6fe2f2e4504",
+          "title": "C-followup Route 1: independent package a-projection of the conserved two-leg descent",
+          "state": "completed",
+          "stageIds": [
+            "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+            "draft:LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ_R3"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_R4_PURE_DESCENDANT_NOGO",
+            "LAMBDA_REL_C_FOLLOWUP_ROUTE1_TWOLEG_APROJ"
+          ],
+          "layer0": 16,
+          "layer1": 17,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 2075.908,
+              "y0": -22.5,
+              "x1": 2366.308,
+              "y1": 374
+            },
+            "pieces": [
+              {
+                "x0": 2075.908,
+                "y0": -22.5,
+                "x1": 2366.308,
+                "y1": 374
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 2075.908,
+                    "y": -22.5
+                  },
+                  {
+                    "x": 2366.308,
+                    "y": -22.5
+                  },
+                  {
+                    "x": 2366.308,
+                    "y": 374
+                  },
+                  {
+                    "x": 2075.908,
+                    "y": 374
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 2075.908,
+            "y0": -22.5,
+            "x1": 2366.308,
+            "y1": 23.5
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-ea47eb8503a24c5c",
+          "title": "Stress tensor multiplet: supercurrents to stress tensor (Sub-B)",
+          "state": "completed",
+          "stageIds": [
+            "draft:N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+            "draft:N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+          ],
+          "memberLabels": [
+            "N4_STT_SUBB_LEVEL3_SUPERCURRENTS",
+            "N4_STT_SUBB_LEVEL4_STRESS_TENSOR_AND_TABLE"
+          ],
+          "layer0": 9,
+          "layer1": 10,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 708.97,
+              "y0": 1027,
+              "x1": 1021.566,
+              "y1": 1417
+            },
+            "pieces": [
+              {
+                "x0": 708.97,
+                "y0": 1027,
+                "x1": 1021.566,
+                "y1": 1417
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 708.97,
+                    "y": 1027
+                  },
+                  {
+                    "x": 1021.566,
+                    "y": 1027
+                  },
+                  {
+                    "x": 1021.566,
+                    "y": 1417
+                  },
+                  {
+                    "x": 708.97,
+                    "y": 1417
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 708.97,
+            "y0": 1027,
+            "x1": 1021.566,
+            "y1": 1073
+          },
+          "contentY0": null
+        },
+        {
+          "id": "target-edc1768dffc24b58",
+          "title": "lambda relation C: execute descent, read off f(Delta)",
+          "state": "ready",
+          "stageIds": [
+            "draft:LAMBDA_REL_C_F_DELTA_CLOSED_FORM_R2"
+          ],
+          "memberLabels": [
+            "LAMBDA_REL_C_F_DELTA_CLOSED_FORM"
+          ],
+          "layer0": 15,
+          "layer1": 15,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 641.108,
+              "y0": 282,
+              "x1": 925.108,
+              "y1": 523
+            },
+            "pieces": [
+              {
+                "x0": 641.108,
+                "y0": 282,
+                "x1": 925.108,
+                "y1": 523
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 641.108,
+                    "y": 282
+                  },
+                  {
+                    "x": 925.108,
+                    "y": 282
+                  },
+                  {
+                    "x": 925.108,
+                    "y": 523
+                  },
+                  {
+                    "x": 641.108,
+                    "y": 523
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 641.108,
+            "y0": 282,
+            "x1": 925.108,
+            "y1": 328
+          },
+          "contentY0": null
+        }
+      ],
+      "diagnostics": {
+        "nodeCount": 29,
+        "stageCount": 29,
+        "goalCount": 11,
+        "maxLayer": 17,
+        "rowPitch": 149,
+        "sourceViewBox": {
+          "x": 0,
+          "y": -150,
+          "width": 2479,
+          "height": 2932
+        }
+      }
+    }
+  }
+}

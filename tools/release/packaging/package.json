@@ -1,0 +1,8 @@
+{
+  "name": "openphysics-release-packaging",
+  "private": true,
+  "description": "Locked VSIX packaging toolchain for tools/build.sh. Install with --ignore-scripts; lifecycle scripts never run here.",
+  "devDependencies": {
+    "@vscode/vsce": "3.9.2"
+  }
+}

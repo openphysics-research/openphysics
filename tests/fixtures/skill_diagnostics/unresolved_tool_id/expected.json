@@ -1,0 +1,7 @@
+{
+  "class": "unresolved_tool_id",
+  "severity": "error",
+  "field": "primary_tools",
+  "value": "get_contxt",
+  "source_relative_path": "skill-source/roles/deriver.md"
+}

@@ -1,0 +1,7 @@
+{
+  "class": "type_mismatch",
+  "severity": "error",
+  "field": "startup_contract",
+  "value": "",
+  "source_relative_path": "skill-source/roles/deriver.md"
+}

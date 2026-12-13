@@ -1,0 +1,6 @@
+{
+  "recommendations": [
+    "redhat.vscode-yaml"
+  ],
+  "_comment_for_humans": "Red Hat YAML is recommended as a convenience for plain .yaml files in the workspace. The OpenPhysics skill-authoring experience (completion / hover / definition / on-edit diagnostics for skill source markdown frontmatter) is provided directly by the OpenPhysics VSCode extension and does NOT require Red Hat YAML."
+}

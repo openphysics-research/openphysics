@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=schemas/sections.schema.json
+#
+# Declares role-bundle sections in z-order. The id of each entry becomes the
+# role frontmatter field name; the display field becomes the rendered heading.
+# accepts_kinds restricts which fragment kinds can be referenced from each
+# section; render selects the per-section render mode.
+
+- id: startup_contract
+  display: "Startup Steps"
+  z_order: 10
+  accepts_kinds: [startup_step]
+  render: bullet_list
+
+# v_workflow bodies render verbatim (WYSIWYG), like behavior_rules: each
+# fragment carries its own structure; internal headings nest under this
+# section's `##` heading as `###`.
+# Startup conduct: standing doctrine for the opening of every turn — the
+# curated status first — referenced from the mains.
+# Prose render: behavior_rule bodies carry their own bullets.
+- id: startup_conduct
+  display: "Startup conduct"
+  z_order: 12
+  accepts_kinds: [behavior_rule]
+  render: prose
+
+- id: v_workflow
+  display: "V Workflow"
+  z_order: 15
+  accepts_kinds: [v_workflow]
+  render: prose
+
+# Situation entries render verbatim; each fragment is one trigger→move
+# entry, name-keyed, and the section's framing declares entry order
+# meaningless (merged bundles concatenate per role in display order).
+- id: situations
+  display: "How sessions run"
+  z_order: 18
+  accepts_kinds: [situation]
+  render: prose
+
+# behavior_rule bodies render verbatim (WYSIWYG): a one-line rule carries its
+# own `- `; a structured block (own bullets, code fences) needs no marker.
+- id: behavior_rules
+  display: "Behavior Rules"
+  z_order: 20
+  accepts_kinds: [behavior_rule]
+  render: prose
+
+# Standing constraints. Unlike the failure_modes section (whose entries are
+# captured into the report checklist and dropped from the body), fragments
+# wired here render in the bundle — this is the delivery path for main-slot
+# boundaries, failure-mode kind included.
+- id: boundaries
+  display: "Boundaries"
+  z_order: 22
+  accepts_kinds: [behavior_rule, failure_mode]
+  render: prose
+
+- id: failure_modes
+  display: "Failure Modes"
+  z_order: 30
+  accepts_kinds: [failure_mode]
+  render: bullet_list
+
+- id: tools
+  display: "Tools"
+  z_order: 40
+  accepts_kinds: [tool_group]
+  render: tools
+
+# Reference: act-time mechanics — format specs and procedures referenced
+# from situation entries (target form mechanics, dispatch mechanics, form-fill).
+- id: reference
+  display: "Reference"
+  z_order: 45
+  accepts_kinds: [behavior_rule, v_workflow]
+  render: prose
+
+- id: caller_passes
+  display: "Inputs"
+  z_order: 50
+  accepts_kinds: [handoff_slot]
+  render: named_bullet_list
+
+- id: role_returns
+  display: "Outputs"
+  z_order: 60
+  accepts_kinds: [handoff_slot]
+  render: named_bullet_list
+
+- id: durable_outputs
+  display: "Durable Outputs"
+  z_order: 70
+  accepts_kinds: [deliverable_kind]
+  render: named_bullet_list
+
+- id: success_criteria
+  display: "Success Criteria"
+  z_order: 80
+  accepts_kinds: [success_criterion]
+  render: bullet_list

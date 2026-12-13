@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "producer": "district_fold",
+    "command": "district_fold.ts <input.json> <output.svg> --hybrid --lod=node --stage-shape=boxy --stage-collision=clean --stage-members=cards --routing-spacing=52 --scene-json=<scene.json>",
+    "configuration": {
+      "stageShape": "boxy",
+      "stageCollision": "clean",
+      "stageMembers": "cards",
+      "routingSpacing": 52,
+      "modelScale": 1,
+      "coordinateQuantum": 0.001
+    },
+    "generatedBy": "openphysics-extension/src/test/fixtures/hierarchy/generateParityFixtures.mjs",
+    "excludes": [
+      "dependency edges",
+      "cable routes",
+      "routing diagnostics",
+      "SVG paths"
+    ]
+  },
+  "fixture": {
+    "id": "synthetic",
+    "inputIdentity": "b271062570d54148af25c6d6fd9cd567a383e422867e4cf6af9a488d5b81586c",
+    "input": {
+      "nodes": [
+        {
+          "label": "SYN_A",
+          "createdAt": "2026-01-01T00:00:00Z",
+          "dependencies": [],
+          "literature": false,
+          "goalId": "g1"
+        },
+        {
+          "label": "SYN_B",
+          "createdAt": "2026-01-01T00:00:01Z",
+          "dependencies": [
+            "SYN_A"
+          ],
+          "literature": false,
+          "goalId": "g1"
+        },
+        {
+          "label": "SYN_C",
+          "createdAt": "2026-01-01T00:00:02Z",
+          "dependencies": [
+            "SYN_B"
+          ],
+          "literature": false,
+          "goalId": "g1"
+        },
+        {
+          "label": "SYN_D",
+          "createdAt": "2026-01-01T00:00:03Z",
+          "dependencies": [
+            "SYN_A"
+          ],
+          "literature": false,
+          "goalId": "g2"
+        },
+        {
+          "label": "SYN_E",
+          "createdAt": "2026-01-01T00:00:04Z",
+          "dependencies": [
+            "SYN_D"
+          ],
+          "literature": false,
+          "goalId": "g2"
+        },
+        {
+          "label": "SYN_LITERATURE_ROOT",
+          "createdAt": "2026-01-01T00:00:05Z",
+          "dependencies": [],
+          "literature": true,
+          "goalId": null
+        }
+      ],
+      "stages": [
+        {
+          "handle": "s1",
+          "description": "Synthetic foundation",
+          "state": "",
+          "goalId": "g1",
+          "createdAt": "",
+          "updatedAt": "",
+          "resolvedAt": null,
+          "memberLabels": [
+            "SYN_A",
+            "SYN_B"
+          ]
+        },
+        {
+          "handle": "s2",
+          "description": "Synthetic consequence",
+          "state": "",
+          "goalId": "g1",
+          "createdAt": "",
+          "updatedAt": "",
+          "resolvedAt": null,
+          "memberLabels": [
+            "SYN_C"
+          ]
+        },
+        {
+          "handle": "s3",
+          "description": "Synthetic alternate branch",
+          "state": "",
+          "goalId": "g2",
+          "createdAt": "",
+          "updatedAt": "",
+          "resolvedAt": null,
+          "memberLabels": [
+            "SYN_D"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "label": "Goal one",
+          "state": "inflight",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "",
+          "updatedAt": ""
+        },
+        {
+          "id": "g2",
+          "label": "Goal two",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "",
+          "updatedAt": ""
+        }
+      ]
+    },
+    "ordering": {
+      "nodes": [
+        "SYN_A",
+        "SYN_B",
+        "SYN_C",
+        "SYN_D",
+        "SYN_E",
+        "SYN_LITERATURE_ROOT"
+      ],
+      "stages": [
+        "loose:1",
+        "loose:2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "goals": [
+        "__untargeted__",
+        "g1",
+        "g2"
+      ]
+    },
+    "expected": {
+      "nodes": [
+        {
+          "label": "SYN_A",
+          "x": 557.6,
+          "y": 592,
+          "width": 54,
+          "height": 29,
+          "layer": 0,
+          "goalId": "g1",
+          "stageId": "s1"
+        },
+        {
+          "label": "SYN_B",
+          "x": 557.6,
+          "y": 444,
+          "width": 54,
+          "height": 29,
+          "layer": 1,
+          "goalId": "g1",
+          "stageId": "s1"
+        },
+        {
+          "label": "SYN_C",
+          "x": 557.6,
+          "y": 296,
+          "width": 54,
+          "height": 29,
+          "layer": 2,
+          "goalId": "g1",
+          "stageId": "s2"
+        },
+        {
+          "label": "SYN_D",
+          "x": 819.6,
+          "y": 444,
+          "width": 54,
+          "height": 29,
+          "layer": 1,
+          "goalId": "g2",
+          "stageId": "s3"
+        },
+        {
+          "label": "SYN_E",
+          "x": 819.6,
+          "y": 296,
+          "width": 54,
+          "height": 29,
+          "layer": 2,
+          "goalId": "g2",
+          "stageId": "loose:1"
+        },
+        {
+          "label": "SYN_LITERATURE_ROOT",
+          "x": 250.8,
+          "y": 148,
+          "width": 143.6,
+          "height": 29,
+          "layer": 3,
+          "goalId": null,
+          "stageId": "loose:2"
+        }
+      ],
+      "stages": [
+        {
+          "id": "loose:1",
+          "goalId": "g2",
+          "title": "Loose stage 1",
+          "state": "",
+          "memberLabels": [
+            "SYN_E"
+          ],
+          "layer0": 2,
+          "layer1": 2,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 785.6,
+              "y0": 235.5,
+              "x1": 853.6,
+              "y1": 330.5
+            },
+            "pieces": [
+              {
+                "x0": 785.6,
+                "y0": 235.5,
+                "x1": 853.6,
+                "y1": 330.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 785.6,
+                    "y": 235.5
+                  },
+                  {
+                    "x": 853.6,
+                    "y": 235.5
+                  },
+                  {
+                    "x": 853.6,
+                    "y": 330.5
+                  },
+                  {
+                    "x": 785.6,
+                    "y": 330.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 785.6,
+            "y0": 235.5,
+            "x1": 853.6,
+            "y1": 267.5
+          }
+        },
+        {
+          "id": "loose:2",
+          "goalId": null,
+          "title": "Loose stage 2",
+          "state": "",
+          "memberLabels": [
+            "SYN_LITERATURE_ROOT"
+          ],
+          "layer0": 3,
+          "layer1": 3,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 172,
+              "y0": 87.5,
+              "x1": 329.6,
+              "y1": 182.5
+            },
+            "pieces": [
+              {
+                "x0": 172,
+                "y0": 87.5,
+                "x1": 329.6,
+                "y1": 182.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 172,
+                    "y": 87.5
+                  },
+                  {
+                    "x": 329.6,
+                    "y": 87.5
+                  },
+                  {
+                    "x": 329.6,
+                    "y": 182.5
+                  },
+                  {
+                    "x": 172,
+                    "y": 182.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 172,
+            "y0": 87.5,
+            "x1": 329.6,
+            "y1": 119.5
+          }
+        },
+        {
+          "id": "s1",
+          "goalId": "g1",
+          "title": "s1",
+          "state": "",
+          "memberLabels": [
+            "SYN_A",
+            "SYN_B"
+          ],
+          "layer0": 0,
+          "layer1": 1,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 523.6,
+              "y0": 383.5,
+              "x1": 591.6,
+              "y1": 626.5
+            },
+            "pieces": [
+              {
+                "x0": 523.6,
+                "y0": 383.5,
+                "x1": 591.6,
+                "y1": 626.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 523.6,
+                    "y": 383.5
+                  },
+                  {
+                    "x": 591.6,
+                    "y": 383.5
+                  },
+                  {
+                    "x": 591.6,
+                    "y": 626.5
+                  },
+                  {
+                    "x": 523.6,
+                    "y": 626.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 523.6,
+            "y0": 383.5,
+            "x1": 591.6,
+            "y1": 415.5
+          }
+        },
+        {
+          "id": "s2",
+          "goalId": "g1",
+          "title": "s2",
+          "state": "",
+          "memberLabels": [
+            "SYN_C"
+          ],
+          "layer0": 2,
+          "layer1": 2,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 523.6,
+              "y0": 235.5,
+              "x1": 591.6,
+              "y1": 330.5
+            },
+            "pieces": [
+              {
+                "x0": 523.6,
+                "y0": 235.5,
+                "x1": 591.6,
+                "y1": 330.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 523.6,
+                    "y": 235.5
+                  },
+                  {
+                    "x": 591.6,
+                    "y": 235.5
+                  },
+                  {
+                    "x": 591.6,
+                    "y": 330.5
+                  },
+                  {
+                    "x": 523.6,
+                    "y": 330.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 523.6,
+            "y0": 235.5,
+            "x1": 591.6,
+            "y1": 267.5
+          }
+        },
+        {
+          "id": "s3",
+          "goalId": "g2",
+          "title": "s3",
+          "state": "",
+          "memberLabels": [
+            "SYN_D"
+          ],
+          "layer0": 1,
+          "layer1": 1,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 785.6,
+              "y0": 383.5,
+              "x1": 853.6,
+              "y1": 478.5
+            },
+            "pieces": [
+              {
+                "x0": 785.6,
+                "y0": 383.5,
+                "x1": 853.6,
+                "y1": 478.5
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 785.6,
+                    "y": 383.5
+                  },
+                  {
+                    "x": 853.6,
+                    "y": 383.5
+                  },
+                  {
+                    "x": 853.6,
+                    "y": 478.5
+                  },
+                  {
+                    "x": 785.6,
+                    "y": 478.5
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 785.6,
+            "y0": 383.5,
+            "x1": 853.6,
+            "y1": 415.5
+          }
+        }
+      ],
+      "goals": [
+        {
+          "id": "__untargeted__",
+          "title": "Untargeted results",
+          "state": "",
+          "stageIds": [
+            "loose:2"
+          ],
+          "memberLabels": [
+            "SYN_LITERATURE_ROOT"
+          ],
+          "layer0": 3,
+          "layer1": 3,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 112,
+              "y0": -10.5,
+              "x1": 389.6,
+              "y1": 224
+            },
+            "pieces": [
+              {
+                "x0": 112,
+                "y0": -10.5,
+                "x1": 389.6,
+                "y1": 224
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 112,
+                    "y": -10.5
+                  },
+                  {
+                    "x": 389.6,
+                    "y": -10.5
+                  },
+                  {
+                    "x": 389.6,
+                    "y": 224
+                  },
+                  {
+                    "x": 112,
+                    "y": 224
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 112,
+            "y0": -10.5,
+            "x1": 389.6,
+            "y1": 35.5
+          },
+          "contentY0": null
+        },
+        {
+          "id": "g1",
+          "title": "Goal one",
+          "state": "inflight",
+          "stageIds": [
+            "s1",
+            "s2"
+          ],
+          "memberLabels": [
+            "SYN_A",
+            "SYN_B",
+            "SYN_C"
+          ],
+          "layer0": 0,
+          "layer1": 2,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 463.6,
+              "y0": 137.5,
+              "x1": 651.6,
+              "y1": 668
+            },
+            "pieces": [
+              {
+                "x0": 463.6,
+                "y0": 137.5,
+                "x1": 651.6,
+                "y1": 668
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 463.6,
+                    "y": 137.5
+                  },
+                  {
+                    "x": 651.6,
+                    "y": 137.5
+                  },
+                  {
+                    "x": 651.6,
+                    "y": 668
+                  },
+                  {
+                    "x": 463.6,
+                    "y": 668
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 463.6,
+            "y0": 137.5,
+            "x1": 651.6,
+            "y1": 183.5
+          },
+          "contentY0": null
+        },
+        {
+          "id": "g2",
+          "title": "Goal two",
+          "state": "completed",
+          "stageIds": [
+            "loose:1",
+            "s3"
+          ],
+          "memberLabels": [
+            "SYN_D",
+            "SYN_E"
+          ],
+          "layer0": 1,
+          "layer1": 2,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 725.6,
+              "y0": 137.5,
+              "x1": 913.6,
+              "y1": 520
+            },
+            "pieces": [
+              {
+                "x0": 725.6,
+                "y0": 137.5,
+                "x1": 913.6,
+                "y1": 520
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 725.6,
+                    "y": 137.5
+                  },
+                  {
+                    "x": 913.6,
+                    "y": 137.5
+                  },
+                  {
+                    "x": 913.6,
+                    "y": 520
+                  },
+                  {
+                    "x": 725.6,
+                    "y": 520
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 725.6,
+            "y0": 137.5,
+            "x1": 913.6,
+            "y1": 183.5
+          },
+          "contentY0": null
+        }
+      ],
+      "diagnostics": {
+        "nodeCount": 6,
+        "stageCount": 5,
+        "goalCount": 3,
+        "maxLayer": 3,
+        "rowPitch": 148,
+        "sourceViewBox": {
+          "x": 0,
+          "y": -150,
+          "width": 1026,
+          "height": 842
+        }
+      }
+    }
+  }
+}

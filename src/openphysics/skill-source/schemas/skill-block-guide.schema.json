@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics guide skill block (v2)",
+  "description": "YAML frontmatter for a guide file under skill-source/guides/. A guide is an authored, user-invokable skill that always renders as a standalone skill file on every provider. Unlike a capability it is not a host affordance and carries no enable/toggle flag.",
+  "type": "object",
+  "required": [
+    "block_id",
+    "kind",
+    "guide_id",
+    "display_name",
+    "skill_summary",
+    "readers"
+  ],
+  "properties": {
+    "block_id": {
+      "type": "string",
+      "pattern": "^guide\\.[a-z][a-z0-9_]*$"
+    },
+    "kind": {
+      "const": "guide"
+    },
+    "guide_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "description": "One-sentence summary surfaced as the standalone SKILL.md description. Substitutions expand at compose time."
+    },
+    "readers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]*$"
+      },
+      "description": "The role ids this guide is written for. Curation, not access control: each reader's bundle lists the guide in its skills block, the guide's author may assume the intersection of the readers' bundle grammar, and non-reader subagent roles have it subtracted from harness catalogs where the harness supports that."
+    },
+    "provides_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provides_substitutions": {
+      "type": "array",
+      "description": "Guide-supplied substitution tokens. Each entry registers a `{{token}}` whose value is computed by calling `source_callable` (a no-arg dotted import path) once per compose and formatting the result via `formatter` (or a default formatter). Compose-context tokens supplied by the compositor (e.g. `system:*`) are available without a declaration.",
+      "items": {
+        "type": "object",
+        "required": [
+          "token",
+          "source_callable"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_:]*$"
+          },
+          "source_callable": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)+$"
+          },
+          "formatter": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "max_words": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}

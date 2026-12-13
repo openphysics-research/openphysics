@@ -1,0 +1,31 @@
+/* Shared, local-only font assets for the scientific reader. */
+@import url("../katex/katex.min.css");
+
+@font-face {
+  font-family: "OpenPhysics Latin Modern";
+  src: url("fonts/lmroman10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenPhysics Latin Modern";
+  src: url("fonts/lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenPhysics Latin Modern";
+  src: url("fonts/lmroman10-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenPhysics Latin Modern";
+  src: url("fonts/lmroman10-bolditalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

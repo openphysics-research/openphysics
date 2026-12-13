@@ -1,0 +1,14 @@
+{
+  "name": "openphysics",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OpenPhysics — research environment for theoretical physics where researchers and LLM agents work on a shared research record. Repo-root Node manifest; the VSCode extension lives in openphysics-extension/.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "compile": "npm --prefix openphysics-extension run compile",
+    "test": "npm --prefix openphysics-extension run test",
+    "test:extension": "npm --prefix openphysics-extension run test"
+  }
+}

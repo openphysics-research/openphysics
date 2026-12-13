@@ -1,0 +1,14 @@
+{
+  "route": "-code",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "WriteString[\"stdout\", \"__OPENPHYSICS_CAPTURE_START__\\nkernelVersion:\" <> BaseEncode[StringToByteArray[\"99.9.9\"]] <> \"\\nkernelSystemId:\" <> BaseEncode[StringToByteArray[\"X\"]] <> \"\\n__OPENPHYSICS_CAPTURE_END__\\n\"]; 1 + 1",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": "the kernel's identity in the end payload"
+  }
+}

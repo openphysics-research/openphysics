@@ -1,0 +1,29 @@
+% Synthetic harvmac fixture: the full vocabulary across an \input tree,
+% including a sub-file in its own directory. Project-authored; freely
+% redistributable as test material.
+\input harvmac
+\Title{}{A Harvmac Note on Equation Numbering}
+
+\newsec{First Section}
+The section counter now reads 1, so the first display is (1.1):
+\eqn\firsteq{ E = m c^2 }
+and the next is (1.2):
+\eqn\secondeq{ p^\mu p_\mu = -m^2 }
+The next number is allocated at its definition and placed later, inside an
+aligned display:
+\eqnn\lateplaced
+The number above is now fixed, and several lines of prose separate the
+allocation from the display that finally prints it. The site is reported at
+the allocation line, because that is where the number was decided and where a
+reader looking for it in the source has to go.
+$$ \eqalignno{ \Gamma &= {1 \over 2} & \lateplaced \cr} $$
+
+\input parts/second
+
+\appendix{A}{An Appendix}
+The appendix letters the prefix and resets the counter, so this is (A.1):
+\eqn\appendixeq{ \Lambda = 0 }
+and a literal display tag interleaves with the macro sites:
+$$ \zeta(2) = {\pi^2 \over 6} \eqno(A.2) $$
+
+\bye

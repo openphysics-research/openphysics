@@ -1,0 +1,9 @@
+{
+  "openphysics-extension/package-lock.json": [
+    "esbuild@0.21.5"
+  ],
+  "tools/release/packaging/package-lock.json": [
+    "@vscode/vsce-sign@2.0.9",
+    "keytar@7.9.0"
+  ]
+}

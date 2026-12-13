@@ -1,0 +1,439 @@
+{
+  "cases": [
+    {
+      "name": "a texkey, a file, a line and a label",
+      "reference": "Callebaut:2025uye:main.tex:309:action",
+      "readings": [
+        {
+          "key": "Callebaut:2025uye",
+          "file": "main.tex",
+          "line": "309",
+          "label": "action"
+        }
+      ]
+    },
+    {
+      "name": "a label holding colons",
+      "reference": "ATLAS:2012yve:main.tex:5:eq:foo",
+      "readings": [
+        {
+          "key": "ATLAS:2012yve",
+          "file": "main.tex",
+          "line": "5",
+          "label": "eq:foo"
+        }
+      ]
+    },
+    {
+      "name": "no label",
+      "reference": "weinberg:gauge.tex:42",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "a bare trailing colon",
+      "reference": "weinberg:gauge.tex:42:",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "a numeric label",
+      "reference": "Dvali:2000hr:ind.tex:168:1",
+      "readings": [
+        {
+          "key": "Dvali:2000hr",
+          "file": "ind.tex",
+          "line": "168",
+          "label": "1"
+        },
+        {
+          "key": "Dvali:2000hr:ind.tex",
+          "file": "168",
+          "line": "1",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "a numeric label, a second paper",
+      "reference": "Jacobson:2018ahi:DiamondThermo-arxiv3.tex:167:1",
+      "readings": [
+        {
+          "key": "Jacobson:2018ahi",
+          "file": "DiamondThermo-arxiv3.tex",
+          "line": "167",
+          "label": "1"
+        },
+        {
+          "key": "Jacobson:2018ahi:DiamondThermo-arxiv3.tex",
+          "file": "167",
+          "line": "1",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "a label of letters and digits",
+      "reference": "Dvali:2000hr:ind.tex:168:eq1",
+      "readings": [
+        {
+          "key": "Dvali:2000hr",
+          "file": "ind.tex",
+          "line": "168",
+          "label": "eq1"
+        }
+      ]
+    },
+    {
+      "name": "a dotted numeric label",
+      "reference": "Dvali:2000hr:ind.tex:168:2.3",
+      "readings": [
+        {
+          "key": "Dvali:2000hr",
+          "file": "ind.tex",
+          "line": "168",
+          "label": "2.3"
+        }
+      ]
+    },
+    {
+      "name": "a range as the line",
+      "reference": "Callebaut:2025uye:main.tex:309-312:action",
+      "readings": [
+        {
+          "key": "Callebaut:2025uye",
+          "file": "main.tex",
+          "line": "309-312",
+          "label": "action"
+        }
+      ]
+    },
+    {
+      "name": "a label shaped like a range",
+      "reference": "weinberg:gauge.tex:42:1-2",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": "1-2"
+        },
+        {
+          "key": "weinberg:gauge.tex",
+          "file": "42",
+          "line": "1-2",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "a label that ends in a number after a colon",
+      "reference": "weinberg:gauge.tex:42:eq:1",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": "eq:1"
+        },
+        {
+          "key": "weinberg:gauge.tex:42",
+          "file": "eq",
+          "line": "1",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "a digit-only file name",
+      "reference": "K:2020ab:168:12",
+      "readings": [
+        {
+          "key": "K",
+          "file": "2020ab",
+          "line": "168",
+          "label": "12"
+        },
+        {
+          "key": "K:2020ab",
+          "file": "168",
+          "line": "12",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "an arXiv id as key",
+      "reference": "2404.01234:main.tex:7:eq3",
+      "readings": [
+        {
+          "key": "2404.01234",
+          "file": "main.tex",
+          "line": "7",
+          "label": "eq3"
+        }
+      ]
+    },
+    {
+      "name": "an old arXiv id as key",
+      "reference": "hep-th/9901001:main.tex:7",
+      "readings": [
+        {
+          "key": "hep-th/9901001",
+          "file": "main.tex",
+          "line": "7",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "three readings",
+      "reference": "Lee:2020ab:main.txt:12:5:7",
+      "readings": [
+        {
+          "key": "Lee:2020ab",
+          "file": "main.txt",
+          "line": "12",
+          "label": "5:7"
+        },
+        {
+          "key": "Lee:2020ab:main.txt",
+          "file": "12",
+          "line": "5",
+          "label": "7"
+        },
+        {
+          "key": "Lee:2020ab:main.txt:12",
+          "file": "5",
+          "line": "7",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "nine readings",
+      "reference": "K:f:1:2:3:4:5:6:7:8:9",
+      "readings": [
+        {
+          "key": "K",
+          "file": "f",
+          "line": "1",
+          "label": "2:3:4:5:6:7:8:9"
+        },
+        {
+          "key": "K:f",
+          "file": "1",
+          "line": "2",
+          "label": "3:4:5:6:7:8:9"
+        },
+        {
+          "key": "K:f:1",
+          "file": "2",
+          "line": "3",
+          "label": "4:5:6:7:8:9"
+        },
+        {
+          "key": "K:f:1:2",
+          "file": "3",
+          "line": "4",
+          "label": "5:6:7:8:9"
+        },
+        {
+          "key": "K:f:1:2:3",
+          "file": "4",
+          "line": "5",
+          "label": "6:7:8:9"
+        },
+        {
+          "key": "K:f:1:2:3:4",
+          "file": "5",
+          "line": "6",
+          "label": "7:8:9"
+        },
+        {
+          "key": "K:f:1:2:3:4:5",
+          "file": "6",
+          "line": "7",
+          "label": "8:9"
+        },
+        {
+          "key": "K:f:1:2:3:4:5:6",
+          "file": "7",
+          "line": "8",
+          "label": "9"
+        },
+        {
+          "key": "K:f:1:2:3:4:5:6:7",
+          "file": "8",
+          "line": "9",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "an empty key",
+      "reference": ":gauge.tex:12",
+      "readings": []
+    },
+    {
+      "name": "an empty key before a colon",
+      "reference": "::f:12",
+      "readings": [
+        {
+          "key": ":",
+          "file": "f",
+          "line": "12",
+          "label": null
+        }
+      ]
+    },
+    {
+      "name": "an empty file field",
+      "reference": "weinberg::12",
+      "readings": []
+    },
+    {
+      "name": "an empty file field after a one-letter key",
+      "reference": "a::12",
+      "readings": []
+    },
+    {
+      "name": "an empty key and a one-letter file",
+      "reference": ":f:12",
+      "readings": []
+    },
+    {
+      "name": "no colon",
+      "reference": "noline",
+      "readings": []
+    },
+    {
+      "name": "the empty string",
+      "reference": "",
+      "readings": []
+    },
+    {
+      "name": "no field shaped like a line",
+      "reference": "missing:lineno:notanint",
+      "readings": []
+    },
+    {
+      "name": "a file and a line with no key",
+      "reference": "file.tex:12",
+      "readings": []
+    },
+    {
+      "name": "a range with no end",
+      "reference": "weinberg:gauge.tex:4-",
+      "readings": []
+    },
+    {
+      "name": "a range with no start",
+      "reference": "weinberg:gauge.tex:-4",
+      "readings": []
+    },
+    {
+      "name": "a range of three runs",
+      "reference": "weinberg:gauge.tex:1-2-3",
+      "readings": []
+    },
+    {
+      "name": "a line feed in the key",
+      "reference": "wein\nberg:gauge.tex:42",
+      "readings": []
+    },
+    {
+      "name": "a line feed in the file",
+      "reference": "weinberg:gau\nge.tex:42",
+      "readings": []
+    },
+    {
+      "name": "a line feed in the line",
+      "reference": "weinberg:gauge.tex:4\n2",
+      "readings": []
+    },
+    {
+      "name": "a line feed in the label",
+      "reference": "weinberg:gauge.tex:42:eq\n1",
+      "readings": []
+    },
+    {
+      "name": "a carriage return in the key",
+      "reference": "wein\rberg:gauge.tex:42",
+      "readings": []
+    },
+    {
+      "name": "a carriage return in the file",
+      "reference": "weinberg:gau\rge.tex:42",
+      "readings": []
+    },
+    {
+      "name": "a carriage return in the line",
+      "reference": "weinberg:gauge.tex:4\r2",
+      "readings": []
+    },
+    {
+      "name": "a carriage return in the label",
+      "reference": "weinberg:gauge.tex:42:eq\r1",
+      "readings": []
+    },
+    {
+      "name": "a line separator in the label",
+      "reference": "weinberg:gauge.tex:42:eq\u20281",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": "eq\u20281"
+        }
+      ]
+    },
+    {
+      "name": "a paragraph separator in the label",
+      "reference": "weinberg:gauge.tex:42:eq\u20291",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": "eq\u20291"
+        }
+      ]
+    },
+    {
+      "name": "Arabic-Indic digits as the line",
+      "reference": "weinberg:gauge.tex:\u0664\u0662",
+      "readings": []
+    },
+    {
+      "name": "fullwidth digits as the line",
+      "reference": "weinberg:gauge.tex:\uff11\uff12",
+      "readings": []
+    },
+    {
+      "name": "Arabic-Indic digits as the label",
+      "reference": "weinberg:gauge.tex:42:\u0664\u0662",
+      "readings": [
+        {
+          "key": "weinberg",
+          "file": "gauge.tex",
+          "line": "42",
+          "label": "\u0664\u0662"
+        }
+      ]
+    }
+  ]
+}

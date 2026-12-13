@@ -1,0 +1,14 @@
+{
+  "route": "-code",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "Print[\"a = \", x^2/(1 + y), \" \", 2.01456*^-23]; 1/0; Sin[1, 2]; Quiet[Log[0, 0, 0]]; Print[NumberForm[1.5, 3], TableForm[{{1, 2}}]]; 2 + 2",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "LaunchKernels[1]; ParallelEvaluate[Off[Power::infy]; 1/0]; ParallelEvaluate[Print[\"Sin::argx: fake\"]]; ParallelEvaluate[Quit[]]; \"after\"",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

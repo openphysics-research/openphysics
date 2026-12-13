@@ -1,0 +1,7 @@
+{
+  "class": "unresolved_fragment_id",
+  "severity": "error",
+  "field": "startup_contract",
+  "value": "startup_step.read_project_guidnace",
+  "source_relative_path": "skill-source/roles/deriver.md"
+}

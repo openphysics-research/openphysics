@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics skill-authoring diagnostic classes",
+  "description": "Canonical enum of diagnostic class names emitted by both the daemon-side validate_source_library pipeline and the extension's in-editor diagnostics provider. Adding a class requires a matching fixture under tests/fixtures/skill_diagnostics/<class>/ and detection support in both validators.",
+  "classes": [
+    "yaml_parse_error",
+    "schema_violation",
+    "required_field_missing",
+    "type_mismatch",
+    "unresolved_fragment_id",
+    "unresolved_tool_id",
+    "duplicate_in_list"
+  ]
+}

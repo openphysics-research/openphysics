@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "LaunchKernels[2]; ParallelEvaluate[Sin[1, 2]]; ParallelTable[1/0, {i, 4}]; ParallelEvaluate[Print[\"Sin::argx\"]]; \"done\"",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

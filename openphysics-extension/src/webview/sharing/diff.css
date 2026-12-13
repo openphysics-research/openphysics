@@ -1,0 +1,40 @@
+#sharingHome[hidden], #diffZone[hidden], #previewZone[hidden] { display: none; }
+#diffZone { container: sharing-diff / inline-size; border: 0; margin: 0; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sh-diff-header { flex: none; padding: 10px 16px 12px; border-bottom: 1px solid var(--vscode-panel-border); }
+.sh-diff-pickers { display: flex; align-items: center; gap: 12px; }
+.sh-diff-caption { margin-top: 8px; font-size: 12px; color: var(--vscode-descriptionForeground); }
+.sh-diff-pickers label { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.sh-diff-pickers select { width: 100%; min-width: 0; color: var(--vscode-dropdown-foreground); background: var(--vscode-dropdown-background); }
+.sh-diff-layout { display: grid; grid-template-columns: minmax(160px, 290px) minmax(0, 1fr); flex: 1; min-height: 0; }
+.sh-diff-list, .sh-diff-reading { overflow: auto; }
+.sh-diff-list { border-right: 1px solid var(--vscode-panel-border); padding: 6px 0 16px; }
+.sh-diff-list h3 { font-size: 11.5px; font-weight: 400; color: var(--vscode-descriptionForeground); margin: 12px 14px 5px; }
+.sh-diff-reading { padding: 14px 22px 22px; }
+.sh-diff-title { display: flex; align-items: baseline; gap: 10px; }
+.sh-diff-reading h3 { font-family: var(--vscode-editor-font-family, monospace); font-size: 13px; margin: 0; }
+.sh-diff-title span { color: var(--vscode-descriptionForeground); font-size: 12px; }
+.sh-diff-unit { display: block; width: 100%; min-width: 0; text-align: left; color: inherit; background: transparent; padding: 7px 8px; border: 1px solid transparent; }
+.sh-diff-unit:hover { background: var(--vscode-list-hoverBackground); }
+.sh-diff-unit[aria-pressed=true] { background: var(--vscode-list-inactiveSelectionBackground); }
+.sh-diff-unit strong, .sh-diff-unit small { display: block; overflow-wrap: anywhere; }
+.sh-diff-unit small { color: var(--vscode-descriptionForeground); margin-top: 3px; }
+#previewZone:not([hidden]):has(#heldPreview:not([hidden])) { display: flex; flex-direction: column; flex: 1; min-height: 0; border: 0; margin: 0; box-sizing: border-box; }
+#heldPreview:not([hidden]) { min-height: 0; flex: 1; }
+@container sharing-diff (max-width: 600px) {
+  .sh-diff-layout { grid-template-columns: 1fr; grid-template-rows: minmax(80px, 30%) minmax(0, 1fr); }
+  .sh-diff-list { border-right: 0; border-bottom: 1px solid var(--vscode-panel-border); }
+  .sh-diff-reading { padding: 12px 16px; }
+  .sh-review-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+.sh-diff-pickers { flex-wrap: wrap; gap: 8px; }
+.sh-diff-pickers strong { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); border-radius: 3px; }
+.sh-diff-pickers label { flex: 0 1 auto; }
+.sh-diff-pickers select { max-width: min(32vw, 380px); }
+.sh-diff-unit { position: relative; padding-left: 39px; border-radius: 0; }
+.sh-diff-unit::before { content: "±"; position: absolute; top: 8px; left: 14px; width: 16px; text-align: center; border-radius: 4px; color: var(--vscode-charts-blue); background: color-mix(in srgb, var(--vscode-charts-blue) 15%, transparent); }
+.sh-diff-unit[data-kind="added"]::before { content: "+"; color: var(--vscode-charts-green); }
+.sh-diff-unit[data-kind="removed"]::before { content: "−"; color: var(--vscode-charts-red); }
+.sh-diff-unit strong { font-family: var(--vscode-editor-font-family); font-weight: 500; }
+.sh-diff-unit[aria-pressed=true] { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.sh-diff-unit[aria-pressed=true] small { color: inherit; }

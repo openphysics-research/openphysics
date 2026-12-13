@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "g::big = \"`1`\"; {Timing[Message[g::big, Image[RandomReal[1, {2000, 2000}]]]][[1]], Timing[Message[g::big, NumericArray[RandomReal[1, 10^6]]]][[1]], Timing[Message[g::big, Graphics[Table[Disk[{i, i}], {i, 5000}]]]][[1]], Timing[Message[g::big, StringRepeat[\"s\", 10^6]]][[1]]}",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

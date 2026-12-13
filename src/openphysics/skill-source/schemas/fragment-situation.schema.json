@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics situation fragment",
+  "description": "YAML frontmatter for a fragment under skill-source/fragments/situation/. One entry of a role's 'How sessions run' section: an observable trigger, the move it calls for, an optional depth pointer, an optional exit hint. Entries are name-keyed; the section declares that their order carries no meaning.",
+  "type": "object",
+  "required": ["fragment_id", "display_name"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^situation\\.[a-z][a-z0-9_]*$"
+    },
+    "display_name": { "type": "string", "minLength": 1 },
+    "applies_when": {
+      "type": "object",
+      "description": "Optional predicate describing when this entry composes. AND-of-key-membership over the four state namespaces (scalar = equality, list = set membership).",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

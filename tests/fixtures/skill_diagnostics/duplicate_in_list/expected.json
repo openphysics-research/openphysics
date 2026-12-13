@@ -1,0 +1,7 @@
+{
+  "class": "duplicate_in_list",
+  "severity": "warning",
+  "field": "startup_contract",
+  "value": "startup_step.call_comm_get_brief",
+  "source_relative_path": "skill-source/roles/deriver.md"
+}

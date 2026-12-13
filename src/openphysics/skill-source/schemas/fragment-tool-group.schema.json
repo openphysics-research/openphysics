@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics tool-group fragment",
+  "description": "YAML frontmatter for a fragment under skill-source/fragments/tool_group/. Body is a description of the group; tool_ids is the explicit member list.",
+  "type": "object",
+  "required": ["fragment_id", "display_name", "tool_ids"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^tool_group\\.[a-z][a-z0-9_]*$"
+    },
+    "display_name": { "type": "string", "minLength": 1 },
+    "tool_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Tool ids that comprise this group. Cross-checked against the MCP registry."
+    },
+    "applies_when": {
+      "type": "object",
+      "description": "Optional predicate describing when this tool group is composed into a role's bundle. AND-of-key-membership over the four state namespaces (scalar = equality, list = set membership).",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

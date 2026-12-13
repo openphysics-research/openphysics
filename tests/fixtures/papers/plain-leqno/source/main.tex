@@ -1,0 +1,19 @@
+% Synthetic plain-TeX fixture: \leqno puts the tag at the LEFT margin, which
+% the PDF side recognizes by the standalone-box rule rather than the
+% right-margin one. Project-authored; freely redistributable as test material.
+\magnification=1200
+\centerline{\bf Left-Numbered Displays}
+\bigskip
+\noindent
+The tag sits on the left of this display:
+$$ \nabla \cdot E = \rho \leqno(1) $$
+\noindent
+and of this one:
+$$ \nabla \times B = J + \dot E \leqno(2) $$
+\noindent
+A right-numbered display in the same paper still works:
+$$ \nabla \cdot B = 0 \eqno(3) $$
+\noindent
+and the last is left-numbered again:
+$$ \nabla \times E = -\dot B \leqno(4) $$
+\bye

@@ -1,0 +1,81 @@
+[project]
+name = "openphysics"
+version = "1.0.0"
+description = "OpenPhysics — research environment for theoretical physics where researchers and LLM agents work on a shared research record"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "curl_cffi>=0.10.0",
+    "fastapi>=0.116.0",
+    "httpx>=0.28.0",
+    "jsonschema>=4.0.0",
+    "mcp>=1.26.0",
+    "pdfminer.six>=20250506",
+    "psutil>=7.1.0",
+    "pydantic>=2.11.0",
+    "pypdf>=6.0.0",
+    "PyYAML>=6.0.2",
+    "uvicorn>=0.35.0",
+    "watchdog>=6.0.0",
+    "zstandard>=0.23.0",
+]
+
+[project.scripts]
+openphysics = "openphysics.cli:main"
+
+[build-system]
+# >=77 for PEP 639 SPDX license metadata (license = "Apache-2.0" + license-files).
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# The authored trees are directly-tracked package data: they ship in the wheel
+# exactly as they sit in the tree. `skill-source/` carries the JSON Schemas
+# that validate it at `skill-source/schemas/`.
+# The `.*` patterns are load-bearing: `**/*` skips dotfiles, which would drop
+# the `.gitkeep` markers that carry the template's empty `sections/`/`img/` dirs.
+# `vendored_texmf/` is the additive TeX search tree appended to every TeX
+# child's TEXINPUTS; each file in it is redistributed unmodified under a
+# verified license, recorded in the tree's own README.
+# `hooks/_shim/**/*` is the OpenCode plugin: the adapter registers it by
+# absolute path out of the installed package, so a wheel without it is a dead
+# hook surface for that harness.
+openphysics = [
+    "layout/runtime/*.cjs",
+    "hooks/_shim/**/*",
+    "skill-source/**/*",
+    "skill-source/**/.*",
+    "templates/**/*",
+    "templates/**/.*",
+    "vendored_texmf/**/*",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.1.0",
+    "pytest-xdist>=3.8.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q -n auto --maxprocesses=4 --dist=worksteal"
+asyncio_mode = "strict"
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
+testpaths = ["tests"]
+markers = [
+    "live: requires real external services or local toolchain processes; enabled with --live",
+    "needs_git: exercises real git behavior; skipped when git is not installed",
+    "creates_project_venv: drives real project-venv creation (`uv venv`); every other test gets the no-op stub",
+    "explicit_node_target: the node-target requirement itself is the subject; the harness supplies no default target",
+    "sharing_perf: times the sharing operations on 1,000- and 10,000-node workspaces; runs only with OPENPHYSICS_SHARING_PERF=1",
+    "opencode_major(major): seeds the OpenCode version memo with that major's verdict instead of the default OpenCode 1 seed",
+]

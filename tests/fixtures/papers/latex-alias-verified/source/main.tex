@@ -1,0 +1,53 @@
+% Synthetic LaTeX fixture whose displays are opened and closed entirely through
+% the author's own macros: the \def\be{\begin{equation}} idiom, which is the
+% commonest way the corpus writes displays and which a scanner reading only
+% literal \begin sees as a paper with no equations at all.
+% Project-authored; freely redistributable as test material.
+\documentclass{article}
+\usepackage{amsmath}
+
+\def\be{\begin{equation}}
+\def\ee{\end{equation}}
+\def\bea{\begin{eqnarray}}
+\def\eea{\end{eqnarray}}
+\def\bes{\begin{equation*}}
+\def\ees{\end{equation*}}
+
+% Not delimiter aliases: the bodies carry more than one delimiter, so nothing
+% is registered for them and the displays they wrap stay invisible to the scan.
+\def\bel{\begin{equation}\label{eq:wrapped}}
+\newcommand{\bearg}[1]{\begin{eqnarray} #1}
+
+\begin{document}
+
+\section{Aliased Displays}
+
+A single display, opened and closed by macro:
+\be
+  E = m c^2 \label{eq:energy}
+\ee
+
+An aligned environment the same way, two numbered rows:
+\bea
+  a &=& b \label{eq:first} \\
+  c &=& d
+\eea
+
+A starred alias numbers nothing, keeping the starred rules:
+\bes
+  x = y
+\ees
+
+But a starred display carrying a hand-written tag still prints it. The tag is
+chosen to keep the printed sequence increasing, since a tag that reorders it
+would break the gate's monotone discipline by design:
+\bes
+  z = w \tag{3b}
+\ees
+
+The counter carries on from where the automatic numbering left it:
+\be
+  p^\mu p_\mu = -m^2 \label{eq:momentum}
+\ee
+
+\end{document}

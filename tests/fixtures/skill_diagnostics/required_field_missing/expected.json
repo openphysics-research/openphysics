@@ -1,0 +1,7 @@
+{
+  "class": "required_field_missing",
+  "severity": "error",
+  "field": "",
+  "value": "role_returns",
+  "source_relative_path": "skill-source/roles/deriver.md"
+}

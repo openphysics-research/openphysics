@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "script",
+    "source": "ClearAll[\"Global`*\"];\nSeedRandom[$OpenPhysicsSeed];\nPrint[\"r = \", RandomInteger[10^6]];\nWriteString[\"stdout\", \"raw from script\\n\"];\nPrint[Null];\nx = 3;\nx^2\n",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

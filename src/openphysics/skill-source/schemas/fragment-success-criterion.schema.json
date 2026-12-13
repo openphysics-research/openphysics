@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics success-criterion fragment",
+  "description": "YAML frontmatter for a fragment under skill-source/fragments/success_criterion/. Body is a one-line checklist item phrased so a report can satisfy it; briefs may extend these items.",
+  "type": "object",
+  "required": ["fragment_id", "display_name"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^success_criterion\\.[a-z][a-z0-9_]*$"
+    },
+    "display_name": { "type": "string", "minLength": 1 },
+    "applies_when": {
+      "type": "object",
+      "description": "Optional predicate describing when this success criterion is in force. AND-of-key-membership over the four state namespaces (scalar = equality, list = set membership).",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

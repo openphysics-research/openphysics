@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "producer": "district_fold",
+    "command": "district_fold.ts <input.json> <output.svg> --hybrid --lod=node --stage-shape=boxy --stage-collision=clean --stage-members=cards --routing-spacing=52 --scene-json=<scene.json>",
+    "configuration": {
+      "stageShape": "boxy",
+      "stageCollision": "clean",
+      "stageMembers": "cards",
+      "routingSpacing": 52,
+      "modelScale": 1,
+      "coordinateQuantum": 0.001
+    },
+    "generatedBy": "openphysics-extension/src/test/fixtures/hierarchy/generateParityFixtures.mjs",
+    "excludes": [
+      "dependency edges",
+      "cable routes",
+      "routing diagnostics",
+      "SVG paths"
+    ]
+  },
+  "fixture": {
+    "id": "maxwell",
+    "inputIdentity": "616f06216b70796842aab6a48df60ed6c00226a524ad637c754a95d81ae70c4f",
+    "input": {
+      "nodes": [
+        {
+          "label": "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+          "createdAt": "2026-07-27T10:03:26Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_BIANCHI_IDENTITY",
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ],
+          "literature": true,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_BIANCHI_IDENTITY",
+          "createdAt": "2026-07-27T10:03:14Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_DUAL_TENSOR"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_CONTINUITY",
+          "createdAt": "2026-07-27T10:03:42Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ",
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+          "createdAt": "2026-07-27T10:04:11Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION",
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ",
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION",
+          "createdAt": "2026-07-27T10:03:59Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_DUAL_TENSOR",
+            "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY"
+          ],
+          "literature": true,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_DUAL_TENSOR",
+          "createdAt": "2026-07-27T10:02:01Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+          "createdAt": "2026-07-27T10:02:27Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ",
+          "createdAt": "2026-07-27T10:02:20Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+            "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY"
+          ],
+          "literature": true,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+          "createdAt": "2026-07-27T10:01:39Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY",
+          "createdAt": "2026-07-27T10:01:29Z",
+          "dependencies": [],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_LIMITING_CASE",
+          "createdAt": "2026-07-27T10:04:30Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+            "MAXWELL_MAGNETIC_CONTINUITY",
+            "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+            "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+          "createdAt": "2026-07-27T10:02:55Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ],
+          "literature": false,
+          "goalId": "target-8279c57920ac4275"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ",
+          "createdAt": "2026-07-27T10:02:44Z",
+          "dependencies": [
+            "MAXWELL_MAGNETIC_DUAL_TENSOR",
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ"
+          ],
+          "literature": true,
+          "goalId": "target-8279c57920ac4275"
+        }
+      ],
+      "stages": [
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING",
+          "description": "Ordinary Bianchi identity partial^nu *F_mu,nu = 0 for globally-defined F, its failure once magnetic sources are present, and the cited (not developed) Dirac-string resolution",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:43:52Z",
+          "updatedAt": "2026-07-27T09:43:52Z",
+          "resolvedAt": "2026-07-27T10:03:30Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+            "MAXWELL_MAGNETIC_BIANCHI_IDENTITY"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_CONTINUITY",
+          "description": "Continuity conditions partial^mu j_mu = 0 and partial^mu j_m,mu = 0 derived from antisymmetry of F and *F alone, independent of signature or epsilon sign choices and of the coefficient kappa",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:43:52Z",
+          "updatedAt": "2026-07-27T09:43:52Z",
+          "resolvedAt": "2026-07-27T10:03:46Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_CONTINUITY"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_DUALITY_INVARIANCE",
+          "description": "Finite duality rotation invariance of the covariant pair; the field-tensor rotation must be F to F cos(theta) minus *F sin(theta) (compensating the dual-tensor sign-critical node's flip) to induce the standard E,B 3-vector rotation while the current rotation is exactly as stated",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:43:52Z",
+          "updatedAt": "2026-07-27T09:43:52Z",
+          "resolvedAt": "2026-07-27T10:04:17Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+            "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_DUAL_TENSOR",
+          "description": "SIGN-CRITICAL NODE: explicit *F_{mu nu} = (1/2) epsilon_{mu nu sigma tau} F^{sigma tau} matrix under epsilon_0123=+1; overall sign differs from the naive E-to-B, B-to-minus-E guess",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:43:04Z",
+          "updatedAt": "2026-07-27T09:43:04Z",
+          "resolvedAt": "2026-07-27T10:02:03Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_DUAL_TENSOR"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+          "description": "Covariant equation partial^nu F_{mu nu} = -(4pi/c) j_mu derived from the physical Gauss-law anchor, and its electric-sourced 3-vector reduction",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:43:04Z",
+          "updatedAt": "2026-07-27T09:43:04Z",
+          "resolvedAt": "2026-07-27T10:02:30Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_F_DICTIONARY",
+          "description": "F_{mu nu} to (E,B) dictionary and both explicit 4x4 F_{mu nu}, F^{sigma tau} matrices under eta=diag(+1,-1,-1,-1)",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:42:07Z",
+          "updatedAt": "2026-07-27T09:42:39Z",
+          "resolvedAt": "2026-07-27T10:01:43Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+            "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_LIMITING_CASE",
+          "description": "Explicit check that all source-full results reduce to the standard source-free-magnetic system as rho_m to 0, j_m to 0",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:44:02Z",
+          "updatedAt": "2026-07-27T09:44:02Z",
+          "resolvedAt": "2026-07-27T10:04:33Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_LIMITING_CASE"
+          ]
+        },
+        {
+          "handle": "draft:MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+          "description": "Covariant equation partial^nu *F_{mu nu} = +(4pi/c) j_m,mu (opposite sign from the electric equation, traced to the dual-tensor sign-critical node) and its magnetic-sourced 3-vector reduction; also the explicit demonstration that the covariant magnetic equation reduces to the two magnetic 3-vector equations",
+          "state": "resolved",
+          "goalId": "target-8279c57920ac4275",
+          "createdAt": "2026-07-27T09:43:19Z",
+          "updatedAt": "2026-07-27T09:43:19Z",
+          "resolvedAt": "2026-07-27T10:03:02Z",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "id": "target-128819b1ab204a85",
+          "label": "Write up a short pdf about the result.",
+          "state": "inflight",
+          "active": true,
+          "dependencies": [],
+          "createdAt": "2026-07-27T08:53:08Z",
+          "updatedAt": "2026-07-27T10:23:52Z"
+        },
+        {
+          "id": "target-8279c57920ac4275",
+          "label": "Derive maxwell equations with magnetic sources",
+          "state": "completed",
+          "active": false,
+          "dependencies": [],
+          "createdAt": "2026-07-27T08:52:44Z",
+          "updatedAt": "2026-07-27T09:59:09Z"
+        }
+      ]
+    },
+    "ordering": {
+      "nodes": [
+        "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+        "MAXWELL_MAGNETIC_BIANCHI_IDENTITY",
+        "MAXWELL_MAGNETIC_CONTINUITY",
+        "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+        "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION",
+        "MAXWELL_MAGNETIC_DUAL_TENSOR",
+        "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+        "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ",
+        "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+        "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY",
+        "MAXWELL_MAGNETIC_LIMITING_CASE",
+        "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+        "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+      ],
+      "stages": [
+        "draft:MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING",
+        "draft:MAXWELL_MAGNETIC_CONTINUITY",
+        "draft:MAXWELL_MAGNETIC_DUALITY_INVARIANCE",
+        "draft:MAXWELL_MAGNETIC_DUAL_TENSOR",
+        "draft:MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+        "draft:MAXWELL_MAGNETIC_F_DICTIONARY",
+        "draft:MAXWELL_MAGNETIC_LIMITING_CASE",
+        "draft:MAXWELL_MAGNETIC_MAGNETIC_3VECTOR"
+      ],
+      "goals": [
+        "target-8279c57920ac4275"
+      ]
+    },
+    "expected": {
+      "nodes": [
+        {
+          "label": "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+          "x": 266.8,
+          "y": 296,
+          "width": 175.6,
+          "height": 42,
+          "layer": 4,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_BIANCHI_IDENTITY",
+          "x": 266.8,
+          "y": 444,
+          "width": 175.6,
+          "height": 42,
+          "layer": 3,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_CONTINUITY",
+          "x": 717.2,
+          "y": 296,
+          "width": 124.4,
+          "height": 42,
+          "layer": 4,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_CONTINUITY"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+          "x": 971.2,
+          "y": 296,
+          "width": 175.6,
+          "height": 42,
+          "layer": 4,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_DUALITY_INVARIANCE"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION",
+          "x": 971.2,
+          "y": 444,
+          "width": 175.6,
+          "height": 42,
+          "layer": 3,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_DUALITY_INVARIANCE"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_DUAL_TENSOR",
+          "x": 258.64,
+          "y": 592,
+          "width": 156.4,
+          "height": 42,
+          "layer": 2,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_DUAL_TENSOR"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+          "x": 733.2,
+          "y": 444,
+          "width": 124.4,
+          "height": 42,
+          "layer": 3,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_ELECTRIC_3VECTOR"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ",
+          "x": 733.2,
+          "y": 592,
+          "width": 156.4,
+          "height": 42,
+          "layer": 2,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_ELECTRIC_3VECTOR"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+          "x": 268.24,
+          "y": 740,
+          "width": 137.2,
+          "height": 42,
+          "layer": 1,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_F_DICTIONARY"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY",
+          "x": 268.24,
+          "y": 888,
+          "width": 175.6,
+          "height": 42,
+          "layer": 0,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_F_DICTIONARY"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_LIMITING_CASE",
+          "x": 242.64,
+          "y": 148,
+          "width": 124.4,
+          "height": 42,
+          "layer": 5,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_LIMITING_CASE"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+          "x": 500.8,
+          "y": 296,
+          "width": 124.4,
+          "height": 42,
+          "layer": 4,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_MAGNETIC_3VECTOR"
+        },
+        {
+          "label": "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ",
+          "x": 504.8,
+          "y": 444,
+          "width": 156.4,
+          "height": 42,
+          "layer": 3,
+          "goalId": "target-8279c57920ac4275",
+          "stageId": "draft:MAXWELL_MAGNETIC_MAGNETIC_3VECTOR"
+        }
+      ],
+      "stages": [
+        {
+          "id": "draft:MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+            "MAXWELL_MAGNETIC_BIANCHI_IDENTITY"
+          ],
+          "layer0": 3,
+          "layer1": 4,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 172,
+              "y0": 229,
+              "x1": 361.6,
+              "y1": 485
+            },
+            "pieces": [
+              {
+                "x0": 172,
+                "y0": 229,
+                "x1": 361.6,
+                "y1": 485
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 172,
+                    "y": 229
+                  },
+                  {
+                    "x": 361.6,
+                    "y": 229
+                  },
+                  {
+                    "x": 361.6,
+                    "y": 485
+                  },
+                  {
+                    "x": 172,
+                    "y": 485
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 172,
+            "y0": 229,
+            "x1": 361.6,
+            "y1": 261
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_CONTINUITY",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_CONTINUITY",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_CONTINUITY"
+          ],
+          "layer0": 4,
+          "layer1": 4,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 648,
+              "y0": 229,
+              "x1": 786.4,
+              "y1": 337
+            },
+            "pieces": [
+              {
+                "x0": 648,
+                "y0": 229,
+                "x1": 786.4,
+                "y1": 337
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 648,
+                    "y": 229
+                  },
+                  {
+                    "x": 786.4,
+                    "y": 229
+                  },
+                  {
+                    "x": 786.4,
+                    "y": 337
+                  },
+                  {
+                    "x": 648,
+                    "y": 337
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 648,
+            "y0": 229,
+            "x1": 786.4,
+            "y1": 261
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_DUALITY_INVARIANCE",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_DUALITY_INVARIANCE",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+            "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION"
+          ],
+          "layer0": 3,
+          "layer1": 4,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 876.4,
+              "y0": 229,
+              "x1": 1066,
+              "y1": 485
+            },
+            "pieces": [
+              {
+                "x0": 876.4,
+                "y0": 229,
+                "x1": 1066,
+                "y1": 485
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 876.4,
+                    "y": 229
+                  },
+                  {
+                    "x": 1066,
+                    "y": 229
+                  },
+                  {
+                    "x": 1066,
+                    "y": 485
+                  },
+                  {
+                    "x": 876.4,
+                    "y": 485
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 876.4,
+            "y0": 229,
+            "x1": 1066,
+            "y1": 261
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_DUAL_TENSOR",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_DUAL_TENSOR",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_DUAL_TENSOR"
+          ],
+          "layer0": 2,
+          "layer1": 2,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 173.44,
+              "y0": 525,
+              "x1": 343.84,
+              "y1": 633
+            },
+            "pieces": [
+              {
+                "x0": 173.44,
+                "y0": 525,
+                "x1": 343.84,
+                "y1": 633
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 173.44,
+                    "y": 525
+                  },
+                  {
+                    "x": 343.84,
+                    "y": 525
+                  },
+                  {
+                    "x": 343.84,
+                    "y": 633
+                  },
+                  {
+                    "x": 173.44,
+                    "y": 633
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 173.44,
+            "y0": 525,
+            "x1": 343.84,
+            "y1": 557
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ"
+          ],
+          "layer0": 2,
+          "layer1": 3,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 648,
+              "y0": 377,
+              "x1": 818.4,
+              "y1": 633
+            },
+            "pieces": [
+              {
+                "x0": 648,
+                "y0": 377,
+                "x1": 818.4,
+                "y1": 633
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 648,
+                    "y": 377
+                  },
+                  {
+                    "x": 818.4,
+                    "y": 377
+                  },
+                  {
+                    "x": 818.4,
+                    "y": 633
+                  },
+                  {
+                    "x": 648,
+                    "y": 633
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 648,
+            "y0": 377,
+            "x1": 818.4,
+            "y1": 409
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_F_DICTIONARY",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_F_DICTIONARY",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+            "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY"
+          ],
+          "layer0": 0,
+          "layer1": 1,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 173.44,
+              "y0": 673,
+              "x1": 363.04,
+              "y1": 929
+            },
+            "pieces": [
+              {
+                "x0": 173.44,
+                "y0": 673,
+                "x1": 363.04,
+                "y1": 929
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 173.44,
+                    "y": 673
+                  },
+                  {
+                    "x": 363.04,
+                    "y": 673
+                  },
+                  {
+                    "x": 363.04,
+                    "y": 929
+                  },
+                  {
+                    "x": 173.44,
+                    "y": 929
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 173.44,
+            "y0": 673,
+            "x1": 363.04,
+            "y1": 705
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_LIMITING_CASE",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_LIMITING_CASE",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_LIMITING_CASE"
+          ],
+          "layer0": 5,
+          "layer1": 5,
+          "leafCount": 1,
+          "surface": {
+            "bounds": {
+              "x0": 173.44,
+              "y0": 81,
+              "x1": 311.84,
+              "y1": 189
+            },
+            "pieces": [
+              {
+                "x0": 173.44,
+                "y0": 81,
+                "x1": 311.84,
+                "y1": 189
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 173.44,
+                    "y": 81
+                  },
+                  {
+                    "x": 311.84,
+                    "y": 81
+                  },
+                  {
+                    "x": 311.84,
+                    "y": 189
+                  },
+                  {
+                    "x": 173.44,
+                    "y": 189
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 173.44,
+            "y0": 81,
+            "x1": 311.84,
+            "y1": 113
+          }
+        },
+        {
+          "id": "draft:MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+          "goalId": "target-8279c57920ac4275",
+          "title": "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+          "state": "resolved",
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ],
+          "layer0": 3,
+          "layer1": 4,
+          "leafCount": 0,
+          "surface": {
+            "bounds": {
+              "x0": 419.6,
+              "y0": 229,
+              "x1": 590,
+              "y1": 485
+            },
+            "pieces": [
+              {
+                "x0": 419.6,
+                "y0": 229,
+                "x1": 590,
+                "y1": 485
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 419.6,
+                    "y": 229
+                  },
+                  {
+                    "x": 590,
+                    "y": 229
+                  },
+                  {
+                    "x": 590,
+                    "y": 485
+                  },
+                  {
+                    "x": 419.6,
+                    "y": 485
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 419.6,
+            "y0": 229,
+            "x1": 590,
+            "y1": 261
+          }
+        }
+      ],
+      "goals": [
+        {
+          "id": "target-8279c57920ac4275",
+          "title": "Derive maxwell equations with magnetic sources",
+          "state": "completed",
+          "stageIds": [
+            "draft:MAXWELL_MAGNETIC_BIANCHI_DIRAC_STRING",
+            "draft:MAXWELL_MAGNETIC_CONTINUITY",
+            "draft:MAXWELL_MAGNETIC_DUALITY_INVARIANCE",
+            "draft:MAXWELL_MAGNETIC_DUAL_TENSOR",
+            "draft:MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+            "draft:MAXWELL_MAGNETIC_F_DICTIONARY",
+            "draft:MAXWELL_MAGNETIC_LIMITING_CASE",
+            "draft:MAXWELL_MAGNETIC_MAGNETIC_3VECTOR"
+          ],
+          "memberLabels": [
+            "MAXWELL_MAGNETIC_BIANCHI_FAILURE_DIRAC_STRING",
+            "MAXWELL_MAGNETIC_BIANCHI_IDENTITY",
+            "MAXWELL_MAGNETIC_CONTINUITY",
+            "MAXWELL_MAGNETIC_DUALITY_COVARIANT_INVARIANCE",
+            "MAXWELL_MAGNETIC_DUALITY_FIELD_ROTATION",
+            "MAXWELL_MAGNETIC_DUAL_TENSOR",
+            "MAXWELL_MAGNETIC_ELECTRIC_3VECTOR",
+            "MAXWELL_MAGNETIC_ELECTRIC_COVARIANT_EQ",
+            "MAXWELL_MAGNETIC_F_EXPLICIT_MATRICES",
+            "MAXWELL_MAGNETIC_F_LOWER_DICTIONARY",
+            "MAXWELL_MAGNETIC_LIMITING_CASE",
+            "MAXWELL_MAGNETIC_MAGNETIC_3VECTOR",
+            "MAXWELL_MAGNETIC_MAGNETIC_COVARIANT_EQ"
+          ],
+          "layer0": 0,
+          "layer1": 5,
+          "leafCount": 2,
+          "surface": {
+            "bounds": {
+              "x0": 112,
+              "y0": -17,
+              "x1": 1126,
+              "y1": 964
+            },
+            "pieces": [
+              {
+                "x0": 112,
+                "y0": -17,
+                "x1": 1126,
+                "y1": 964
+              }
+            ],
+            "outlines": [
+              {
+                "points": [
+                  {
+                    "x": 112,
+                    "y": -17
+                  },
+                  {
+                    "x": 1126,
+                    "y": -17
+                  },
+                  {
+                    "x": 1126,
+                    "y": 964
+                  },
+                  {
+                    "x": 112,
+                    "y": 964
+                  }
+                ]
+              }
+            ]
+          },
+          "headerBounds": {
+            "x0": 112,
+            "y0": -17,
+            "x1": 1126,
+            "y1": 29
+          },
+          "contentY0": null
+        }
+      ],
+      "diagnostics": {
+        "nodeCount": 13,
+        "stageCount": 8,
+        "goalCount": 1,
+        "maxLayer": 5,
+        "rowPitch": 148,
+        "sourceViewBox": {
+          "x": 0,
+          "y": -150,
+          "width": 1238,
+          "height": 1138
+        }
+      }
+    }
+  }
+}

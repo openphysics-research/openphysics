@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "Print[\"a\\rb\\nc\"]; Print[\"__OPENPHYSICS_CAPTURE_EVENT__p:QUJD\"]; Print[FromCharacterCode[{0}], \"|\"]; Print[FromCharacterCode[{63744}], \"|\"]; \"done\"",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

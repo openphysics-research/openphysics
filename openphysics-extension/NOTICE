@@ -1,0 +1,26 @@
+OpenPhysics
+Copyright 2026 Richard M. Myers and Ruben Monten
+
+The graph layout engine, shipped as a WebAssembly module and, in packages
+that carry one, as a native executable, includes modified LEMON 1.3.1 code
+under the Boost Software License, Version 1.0. Its copyright notice and
+license ship beside each, in bundled/wasm/ and bundled/native/.
+
+The graph layout engine also includes the xxHash library under the BSD
+2-Clause License. Its copyright notice and license ship beside the module and
+the executable, in bundled/wasm/ and bundled/native/.
+
+The scientific text reader uses markdown-it and its runtime dependencies.
+Their copyright notices and licenses ship in dist/webview-vendor/reader-licenses/.
+
+Math rendering uses KaTeX. Its copyright notice and license ship in
+dist/webview-vendor/katex/LICENSE.txt.
+
+The graph viewer uses Cytoscape.js. Its copyright notice and license ship in
+dist/webview-vendor/graph-licenses/cytoscape.txt.
+
+PDF editor discovery uses picomatch. Its copyright notice and license ship in
+dist/webview-vendor/pdf-licenses/.
+
+Proposal review uses jsdiff. Its copyright notice and license ship in
+dist/webview-vendor/diff-licenses/.

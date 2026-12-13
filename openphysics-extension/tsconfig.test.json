@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "out-test",
+    "sourceMap": false,
+    "types": [
+      "node",
+      "vscode"
+    ]
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/extension.ts",
+    "src/skillSource/completion.ts",
+    "src/skillSource/hover.ts",
+    "src/skillSource/definition.ts",
+    "src/skillSource/semanticTokens.ts",
+    "src/skillSource/diagnosticsProvider.ts"
+  ]
+}

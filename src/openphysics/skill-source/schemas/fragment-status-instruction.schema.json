@@ -1,0 +1,49 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "OpenPhysics status-instruction fragment",
+ "description": "YAML frontmatter for a fragment under skill-source/fragments/status_instruction/. Serve-delivered: the body ships through workflow.get_status when the serve-time predicate holds, attached to its signal block — never rendered into a role bundle. The body carries the imperative only; the producer's signal line states the condition.",
+ "type": "object",
+ "required": [
+  "fragment_id",
+  "display_name",
+  "render",
+  "attaches_to",
+  "applies_when"
+ ],
+ "properties": {
+  "fragment_id": {
+   "type": "string",
+   "pattern": "^status_instruction\\.[a-z][a-z0-9_]*$"
+  },
+  "display_name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "render": {
+   "type": "string",
+   "enum": ["on_entry", "while_active"],
+   "description": "on_entry: full body on the first serve after the predicate flips true and on every serve that carries one of its attachment blocks; a serve carrying none of them falls back to the one-line standing reminder. while_active: full body every serve, forcing a collapsed attachment block open (hard stops)."
+  },
+  "attaches_to": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_]*$"
+   },
+   "description": "Bare subscription ids whose block is this instruction's signal; the body renders under the first one present in the serve. An instruction never renders without a signal block."
+  },
+  "standing_label": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Short slug for the held-edge reminder line ('Standing: <label> (<detail>).'). on_entry fragments only; defaults to display_name."
+  },
+  "applies_when": {
+   "type": "object",
+   "minProperties": 1,
+   "description": "Serve-time predicate over the derived serve keys (composer.state_namespaces.SERVE_STATE_KEYS). Required and non-empty — the predicate is the delivery condition. Compose-time gating belongs on the role's declaration entry instead.",
+   "additionalProperties": true
+  }
+ },
+ "additionalProperties": true
+}

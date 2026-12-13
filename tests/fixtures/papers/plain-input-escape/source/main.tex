@@ -1,0 +1,17 @@
+% Synthetic security fixture: the source tries to \input files outside its own
+% tree. The scanner resolves every \input target and reads only what stays
+% inside source/; an escaping target is skipped as a macro package would be,
+% never read. Project-authored; freely redistributable as test material.
+\magnification=1200
+\input ../outside
+\input ../../etc/passwd
+\input /etc/passwd
+\input harvmac
+\centerline{\bf Confinement}
+\bigskip
+\noindent
+A numbered display in the file that is actually part of the paper:
+$$ a = b \eqno(1) $$
+\input inside
+$$ e = f \eqno(3) $$
+\bye

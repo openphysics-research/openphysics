@@ -1,0 +1,37 @@
+% Synthetic boundary fixture: a two-column plain-TeX layout that folds to
+% y-ordering and verifies anyway.
+%
+% Its columns are too narrow-set to separate — a full-width heading bridges
+% them into one merged interval — so the page is read in descending y, ignoring
+% columns. That fold is only wrong when the columns' equations interleave
+% vertically. Here they do not: both of the left column's displays sit above
+% both of the right column's, so descending y and column order are the same
+% order, the recovered sequence matches the paper's, and the gate verifies.
+%
+% The map it caches is correct, and not by luck: in a hand-boxed two-column
+% page the source order of the displays is the column order, so whenever the
+% fold and the column order agree the sites pair with the numbers they printed.
+% Project-authored; freely redistributable as test material.
+\magnification=1000
+\hsize=6.5in \vsize=8.5in
+\centerline{\bf A Folded Two-Column Note}
+\bigskip
+\newdimen\colwidth \colwidth=3.1in
+\setbox0=\vbox to 3.2in{\hsize=\colwidth
+\noindent The left column carries both of its displays high on the page:
+$$ a = b \eqno(1) $$
+\noindent and immediately after it, the second:
+$$ c = d \eqno(2) $$
+\vfil
+}
+\setbox1=\vbox to 3.2in{\hsize=\colwidth
+\vskip 2.0in
+\noindent The right column's displays begin below where the left column's
+have ended:
+$$ e = f \eqno(3) $$
+\noindent and close the sequence:
+$$ g = h \eqno(4) $$
+\vfil
+}
+\line{\box0 \hfil \box1}
+\bye

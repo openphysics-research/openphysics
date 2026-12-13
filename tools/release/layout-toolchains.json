@@ -1,0 +1,19 @@
+{
+  "zig": {
+    "version": "0.14.1",
+    "linux_x64": {
+      "tarball": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz",
+      "shasum": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+      "size": "49086504"
+    }
+  },
+  "emscripten": {
+    "version": "6.0.12",
+    "emsdk_release": "6e9f6885cb17a3d6c8fd488a5cff730f50aba61d"
+  },
+  "xxhash": {
+    "version": "0.8.3",
+    "file": "solver/include/xxhash.h",
+    "sha256": "17973c0dc49d9854ca26caa191f0e12f7a424b68858d9a78de3860d959d85e4b"
+  }
+}

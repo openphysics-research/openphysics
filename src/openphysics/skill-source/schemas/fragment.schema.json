@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics fragment (universal)",
+  "description": "YAML frontmatter common to every fragment under skill-source/fragments/<kind>/. Applies to a kind that declares no per-kind schema of its own; a schemas/fragment-<kind>.schema.json file takes precedence when present.",
+  "type": "object",
+  "required": ["fragment_id", "display_name"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
+      "description": "Kind-prefixed id: the parent folder name, a dot, then the bare name."
+    },
+    "display_name": { "type": "string", "minLength": 1 },
+    "applies_when": {
+      "type": "object",
+      "description": "Optional predicate gating inclusion. AND-of-key-membership over the four state namespaces (scalar = equality, list = set membership).",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

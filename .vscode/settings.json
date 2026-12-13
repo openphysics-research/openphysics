@@ -1,0 +1,20 @@
+{
+  "_comment_for_humans": "One entry per per-kind fragment schema, plus the four block schemas and sections.yaml. Two schema files under skill-source/schemas/ are deliberately unmapped: fragment.schema.json is the universal fallback for a kind with no per-kind schema of its own, and mapping it would need a fragments/**/*.md glob that collides with every per-kind entry above; diagnostic-classes.json is an enum list, not a block schema, and validates no file directly. tests/contract/test_vscode_schema_mappings.py holds the map to this rule.",
+  "yaml.schemas": {
+    "src/openphysics/skill-source/schemas/skill-block-role.schema.json": "src/openphysics/skill-source/roles/**/*.md",
+    "src/openphysics/skill-source/schemas/sections.schema.json": "src/openphysics/skill-source/sections.yaml",
+    "src/openphysics/skill-source/schemas/skill-block-capability.schema.json": "src/openphysics/skill-source/capabilities/**/*.md",
+    "src/openphysics/skill-source/schemas/skill-block-canon.schema.json": "src/openphysics/skill-source/canon/**/*.md",
+    "src/openphysics/skill-source/schemas/skill-block-guide.schema.json": "src/openphysics/skill-source/guides/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-startup-step.schema.json": "src/openphysics/skill-source/fragments/startup_step/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-behavior-rule.schema.json": "src/openphysics/skill-source/fragments/behavior_rule/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-deliverable-kind.schema.json": "src/openphysics/skill-source/fragments/deliverable_kind/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-success-criterion.schema.json": "src/openphysics/skill-source/fragments/success_criterion/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-handoff-slot.schema.json": "src/openphysics/skill-source/fragments/handoff_slot/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-failure-mode.schema.json": "src/openphysics/skill-source/fragments/failure_mode/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-tool-group.schema.json": "src/openphysics/skill-source/fragments/tool_group/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-status-instruction.schema.json": "src/openphysics/skill-source/fragments/status_instruction/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-situation.schema.json": "src/openphysics/skill-source/fragments/situation/**/*.md",
+    "src/openphysics/skill-source/schemas/fragment-v-workflow.schema.json": "src/openphysics/skill-source/fragments/v_workflow/**/*.md"
+  }
+}

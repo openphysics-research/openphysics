@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics V-workflow fragment",
+  "description": "YAML frontmatter for a fragment under skill-source/fragments/v_workflow/. Body is a structured V Framework workflow block rendered verbatim.",
+  "type": "object",
+  "required": ["fragment_id", "display_name"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^v_workflow\\.[a-z][a-z0-9_]*$"
+    },
+    "display_name": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

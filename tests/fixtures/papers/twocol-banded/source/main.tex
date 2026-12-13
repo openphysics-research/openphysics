@@ -1,0 +1,50 @@
+% Synthetic boundary fixture: a two-column plain-TeX layout whose columns each
+% carry enough body text, and stand far enough apart, to be recognized as
+% columns.
+%
+% The extractor separates columns only when the merged x-intervals leave more
+% than one holding at least `_MIN_BAND_LINES` text lines. This page clears that
+% bar, so the real band-separation path runs and the page is read column-wise —
+% and column-wise is this paper's printing order, so the sequence matches and
+% the gate verifies.
+%
+% The columns' equation y-ranges interleave (the right column's first display
+% sits between the left column's two), so the folded y-ordering this fixture
+% deliberately escapes would recover (1),(3),(2),(4) and refuse. Band
+% separation is what rescues the page, which is what makes this fixture worth
+% committing. Project-authored; freely redistributable as test material.
+% No full-width heading: a centred title straddles the gutter and bridges the
+% two columns into one merged interval, which is the folded case the sibling
+% fixture already pins. Here the columns must stand apart.
+\magnification=1000
+\hsize=6.5in \vsize=8.5in
+\nopagenumbers
+\newdimen\colwidth \colwidth=2.6in
+\setbox0=\vbox{\hsize=\colwidth
+\noindent The left column opens with several lines of ordinary prose, enough
+of it that the merged interval covering this column holds more text lines
+than the band threshold requires, so the column is recognized as a column
+rather than folded back into a single page-wide band.
+$$ a = b \eqno(1) $$
+\noindent More prose follows the first display, again running to several
+lines so that the left column stays comfortably above the threshold on its
+own, independently of whatever the right column happens to contain.
+$$ c = d \eqno(2) $$
+\noindent A closing paragraph of prose keeps the left column's line count
+well clear of the boundary, so this fixture exercises band separation and
+not the folded path its sibling fixture pins.
+}
+\setbox1=\vbox{\hsize=\colwidth
+\noindent The right column likewise opens with several lines of prose, so
+that it too is recognized as a column and the page separates into two bands
+rather than collapsing to one.
+$$ e = f \eqno(3) $$
+\noindent More prose follows here as well, running to enough lines that the
+right column's merged interval clears the threshold on its own without help
+from any display or tag box.
+$$ g = h \eqno(4) $$
+\noindent A final paragraph closes the right column, keeping its line count
+above the boundary just as the left column's is.
+}
+\line{\box0 \hfil \box1}
+\bye

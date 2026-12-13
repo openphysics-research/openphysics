@@ -1,0 +1,20 @@
+% Synthetic plain-TeX fixture: literal \eqno tags, no macro package.
+% Project-authored; freely redistributable as test material.
+\magnification=1200
+\centerline{\bf A Plain-TeX Note on Literal Equation Numbers}
+\bigskip
+\noindent
+The first display carries its own printed tag:
+$$ E = m c^2 \eqno(1.1) $$
+% A commented-out display must not count as a numbering site:
+% $$ X = Y \eqno(9.9) $$
+and the second continues the section:
+$$ p^\mu p_\mu = -m^2 \eqno(1.2) $$
+\noindent
+An unnumbered display in between:
+$$ S = \int dt\, L $$
+\noindent
+then numbering resumes in a second section:
+$$ \Gamma = {1 \over 2} \eqno(2.1) $$
+$$ \Lambda = 0 \eqno(2.2) $$
+\bye

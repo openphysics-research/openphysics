@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "Print[\"before\"]; DeleteFile[\"/tmp/zz_t4_probe\"]",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol alone",
+    "variant": null
+  }
+}

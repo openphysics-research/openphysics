@@ -1,0 +1,48 @@
+# Project runtime (created at `openphysics init`)
+.openphysics/
+.claude/
+.codex/
+
+# Authoring-mode scratch (daemon-owned; never committed)
+.tmp/
+.openphysics-marker/daemon.json
+.openphysics-marker/daemon.json.lock
+
+# Python environment + caches
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Python build outputs. dist/ carries latest/ (the current build) and
+# archive/<version>/<hash>/ (previous builds the build step moves aside);
+# neither is committed — the durable copy of a release is its GitHub Release.
+dist/
+build/
+*.egg-info/
+
+# Node / extension
+node_modules/
+out/
+out-test/
+*.vsix
+
+# Root npm lockfile (workspace root carries no lock; the extension's is tracked)
+/package-lock.json
+
+# Release build staging (build output)
+openphysics-extension/bundled/
+openphysics-extension/docs/
+openphysics-extension/QUICK-START.md
+openphysics-extension/CHANGELOG.md
+openphysics-extension/RELEASE-NOTES.md
+
+# Test results / DBs
+.results/
+*.db
+
+# Editor + OS
+.DS_Store
+*.swp
+.idea/

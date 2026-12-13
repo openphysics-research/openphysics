@@ -1,0 +1,113 @@
+{
+  "_provenance": "Hand-authored node-detail payload mirroring GET /node/{label} + /blame shapes (store/node_reads.py, store/changelog.py). Shared by nodeInspectorView.test.ts and dev/build-inspector-harness.mjs.",
+  "detail": {
+    "node": {
+      "label": "RAYCHAUDHURI_NULL_CONGRUENCE",
+      "status": "verified",
+      "review_state": "reviewed",
+      "flagged": true,
+      "flag_reason": "Shear-term sign disagrees with the cited convention in eq. (12).",
+      "flag_source_label": null,
+      "created_at": "2026-07-02T09:14:00",
+      "tags": ["congruence", "focusing", "GR"],
+      "variables_introduced": ["\\theta", "\\sigma_{ab}"],
+      "variables_used": ["k^a", "R_{ab}"],
+      "assumptions": ["null geodesic congruence, affinely parametrized"],
+      "description": "Focusing equation for a null congruence; the workhorse for the singularity argument downstream.",
+      "content": "For an affinely parametrized null congruence with tangent $k^a$: $$\\frac{d\\theta}{d\\lambda} = -\\tfrac{1}{2}\\theta^2 - \\sigma_{ab}\\sigma^{ab} + \\omega_{ab}\\omega^{ab} - R_{ab}k^a k^b.$$",
+      "notes": "Check Wald's sign convention against Poisson before clearing the flag."
+    },
+    "downstream_affected": 3,
+    "dependency_details": [
+      { "label": "NULL_CONGRUENCE_KINEMATICS", "status": "verified", "flagged": false },
+      { "label": "RICCI_IDENTITY", "status": "locked", "flagged": false },
+      { "label": "EXPANSION_SHEAR_TWIST_DECOMPOSITION", "status": "provisional", "flagged": false }
+    ],
+    "dependent_details": [
+      { "label": "FOCUSING_THEOREM", "status": "provisional", "flagged": true },
+      { "label": "CONJUGATE_POINT_EXISTENCE", "status": "provisional", "flagged": true },
+      { "label": "NULL_GENERIC_CONDITION_LEMMA", "status": "provisional", "flagged": true }
+    ],
+    "annotations": [
+      {
+        "annotation_id": 7,
+        "content": "Prefer the $(-,+,+,+)$ signature throughout; Poisson eq. (2.4.7) matches.",
+        "actor": "human",
+        "created_at": "2026-07-05T16:20:00",
+        "updated_at": "2026-07-05T16:20:00"
+      },
+      {
+        "annotation_id": 9,
+        "content": "Twist term vanishes for hypersurface-orthogonal congruences — used downstream without restating.",
+        "actor": "agent",
+        "created_at": "2026-07-06T11:02:00",
+        "updated_at": "2026-07-06T11:40:00"
+      }
+    ],
+    "provenance": [
+      {
+        "provenance_id": 3,
+        "backend": "sympy-check",
+        "input": "ricci_contraction(k, k)",
+        "output": "consistent (rank-0, matches eq. 12 up to sign)",
+        "libraries": ["sympy 1.12"],
+        "session_id": "sess-20260702-a41",
+        "created_at": "2026-07-02T09:15:00"
+      }
+    ],
+    "change_history": [
+      { "operation": "create", "field": null, "actor": "agent", "created_at": "2026-07-02T09:14:00" },
+      { "operation": "update", "field": "content", "actor": "agent", "created_at": "2026-07-02T14:41:00" },
+      { "operation": "review_pass", "field": null, "actor": "agent", "created_at": "2026-07-03T10:05:00" },
+      { "operation": "verify", "field": null, "actor": "agent", "created_at": "2026-07-03T10:06:00" },
+      { "operation": "flag", "field": null, "actor": "human", "created_at": "2026-07-08T18:30:00" }
+    ]
+  },
+  "context": {
+    "label": "RAYCHAUDHURI_NULL_CONGRUENCE",
+    "cumulative_variables": {
+      "B_{ab}": ["NULL_CONGRUENCE_KINEMATICS"],
+      "R_{ab}": ["RICCI_IDENTITY"],
+      "\\hat{h}_{ab}": ["EXPANSION_SHEAR_TWIST_DECOMPOSITION"],
+      "\\nabla_a": ["METRIC_COMPATIBILITY_AXIOMS"],
+      "\\sigma_{ab}": ["EXPANSION_SHEAR_TWIST_DECOMPOSITION"],
+      "g_{ab}": ["METRIC_COMPATIBILITY_AXIOMS"],
+      "k^a": ["NULL_CONGRUENCE_KINEMATICS"]
+    },
+    "cumulative_assumptions": {
+      "congruence is null and affinely parametrized: $k^a k_a = 0$, $k^b \\nabla_b k^a = 0$": ["NULL_CONGRUENCE_KINEMATICS"],
+      "smooth Lorentzian manifold with a torsion-free metric connection": ["METRIC_COMPATIBILITY_AXIOMS"]
+    },
+    "available_results": [],
+    "shadowing_warnings": [
+      {
+        "variable": "\\sigma_{ab}",
+        "introduced_here": "RAYCHAUDHURI_NULL_CONGRUENCE",
+        "upstream_sources": ["EXPANSION_SHEAR_TWIST_DECOMPOSITION"]
+      }
+    ],
+    "cycle_warnings": []
+  },
+  "blame": {
+    "label": "RAYCHAUDHURI_NULL_CONGRUENCE",
+    "node_id": 41,
+    "created": {
+      "change": { "operation": "create", "actor": "agent", "attribution_status": "attributed" },
+      "session": {
+        "session_id": "sess-20260702-a41",
+        "display_name": "Worker — congruence pass",
+        "session_kind": "worker",
+        "provider": "anthropic",
+        "model": "claude-opus-4-8",
+        "role_attribution": "worker",
+        "role_attribution_confidence": "high"
+      },
+      "turn": { "turn_id": "turn-118" }
+    },
+    "last_modified": {
+      "change": { "operation": "flag", "actor": "human", "attribution_status": "attributed" },
+      "session": { "session_id": "vscode-human", "display_name": "Researcher (VS Code)", "session_kind": "human" }
+    }
+  },
+  "flagRepairMode": false
+}

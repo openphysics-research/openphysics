@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": -9,
+  "killed_after_seconds": 6.0,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "Print[\"step 1\"]; 1/0; Print[\"step 2\"]; Pause[60]; Print[\"never\"]",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

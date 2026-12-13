@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics startup-step fragment",
+  "description": "YAML frontmatter for a fragment under skill-source/fragments/startup_step/. Body is the imperative prose that goes into the role's Startup Steps section.",
+  "type": "object",
+  "required": ["fragment_id", "display_name"],
+  "properties": {
+    "fragment_id": {
+      "type": "string",
+      "pattern": "^startup_step\\.[a-z][a-z0-9_]*$",
+      "description": "Kind-prefixed id, e.g. 'startup_step.call_comm_get_brief'."
+    },
+    "display_name": { "type": "string", "minLength": 1 },
+    "applies_when": {
+      "type": "object",
+      "description": "Optional predicate describing when this step is relevant. AND-of-key-membership over the four state namespaces (scalar = equality, list = set membership).",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

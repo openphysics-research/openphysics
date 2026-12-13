@@ -1,0 +1,27 @@
+% Synthetic LaTeX fixture the source scan CANNOT read: the paper numbers its
+% displays through a custom wrapper macro, which is statically invisible — the
+% scan predicts nothing where the paper prints numbers, the gate refuses, and
+% the LaTeX compile probe serves the paper instead. This is the fixture that
+% keeps the probe path pinned. Project-authored; freely redistributable.
+\documentclass{article}
+\usepackage{amsmath}
+
+% The wrapper: a numbered display whose body and optional label are arguments.
+% Nothing in the scanner's grammar can see the equation environment inside it.
+\makeatletter
+\newcommand{\eqn}[2][]{%
+  \begin{equation}#2\if\relax\detokenize{#1}\relax\else\label{#1}\fi\end{equation}%
+}
+\makeatother
+
+\begin{document}
+
+\section{Introduction}
+
+\eqn[eq:energy]{E = m c^2}
+
+\eqn{p^\mu p_\mu = -m^2}
+
+\eqn[eq:action]{S = \int dt\, L}
+
+\end{document}

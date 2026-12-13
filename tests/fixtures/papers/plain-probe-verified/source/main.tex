@@ -1,0 +1,48 @@
+\magnification=1200
+\parindent=0pt
+\baselineskip=14pt
+
+% This paper numbers its displays through a scheme of its own: a \display
+% wrapper that bakes the next tag into a macro and hands it to TeX's own
+% \eqno. The tags are section letters over a per-section
+% counter, which is not a scheme the source scanner reads — nothing in the
+% file text spells a printed tag, and the scanner's vocabulary has no entry
+% for \display. A compile, on the other hand, logs every number TeX prints.
+
+\newcount\eqcount
+\def\part#1{\gdef\partsym{#1}\global\eqcount=0
+  \medskip\centerline{\bf Part \partsym}\medskip}
+\gdef\partsym{A}
+
+% The tag is settled into fully-expanded text before it reaches \eqno, the
+% way plain-TeX numbering macros are written.
+\def\display#1{\global\advance\eqcount by 1
+  \xdef\thetag{(\partsym.\the\eqcount)}%
+  $$#1\eqno\thetag$$}
+
+\centerline{\bf A paper whose numbering scheme only the engine reads}
+\bigskip
+
+\part{A}
+
+The first display of the first part.
+\display{ E = mc^2 }
+
+The second.
+\display{ \nabla \cdot B = 0 }
+
+A plain unnumbered display prints nothing at all.
+$$ x \mapsto y $$
+
+The third.
+\display{ \oint_C F \cdot dr = 0 }
+
+\part{B}
+
+The counter resets with the part, and the prefix changes with it.
+\display{ \int_0^1 x\,dx = {1\over 2} }
+
+And one more to show it kept going.
+\display{ \sum_{n=1}^\infty {1\over n^2} = {\pi^2\over 6} }
+
+\bye

@@ -1,0 +1,10 @@
+.openphysics/
+.claude/
+.codex/
+openphysics_context/
+wolfram-scripts/
+
+# Project-mirror files rendered by initialize_project / compose runs.
+CLAUDE.md
+AGENTS.md
+PROJECT.md

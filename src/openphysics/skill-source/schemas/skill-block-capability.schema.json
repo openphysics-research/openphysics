@@ -1,0 +1,1588 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenPhysics capability skill block (v2)",
+  "description": "YAML frontmatter for a capability file under skill-source/capabilities/. Capabilities are self-contained, role-agnostic skill bundles. They own their own prose body and contribute fragments to attaching roles.",
+  "type": "object",
+  "required": [
+    "block_id",
+    "kind",
+    "capability_id",
+    "display_name"
+  ],
+  "properties": {
+    "block_id": {
+      "type": "string",
+      "pattern": "^capability\\.[a-z][a-z0-9_]*$"
+    },
+    "kind": {
+      "const": "capability"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "render_as_separate_skill_file": {
+      "type": "boolean",
+      "description": "When true, the capability body renders to a standalone skill file; attaching role bundles receive only the 'pointer:' prose."
+    },
+    "render_when_unattached": {
+      "type": "boolean",
+      "description": "When true together with render_as_separate_skill_file, the standalone file is emitted even if no active role attaches the capability."
+    },
+    "composes_capabilities": {
+      "type": "array",
+      "description": "Child capability ids composed into this parent's single rendered skill file as '## <child>' sections, each gated on its own availability. A child is inlined (never standalone) \u2014 a child must not set render_as_separate_skill_file. One level only: a child may not itself compose children.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "package_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+      "description": "The importable/installable package name for a composed child, when it differs from the capability_id \u2014 e.g. Julia's symbolics \u2192 Symbolics, diffeq \u2192 DifferentialEquations. The availability probe and Install action use it; defaults to the capability_id when unset (e.g. Python's sympy). One name serves as both the import name and the install name (they coincide for every shipped child); the pattern keeps it a plain identifier \u2014 it reaches subprocess argv."
+    },
+    "skill_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "description": "One-sentence summary surfaced as the standalone SKILL.md description. Substitutions expand at compose time."
+    },
+    "pointer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Prose inserted into attaching role bundles under '## Capability: <display_name>'. Substitutions expand at compose time."
+    },
+    "pointer_overrides": {
+      "type": "array",
+      "description": "Audience-conditioned pointer variants. Evaluated in order at compose against the member's compose state (bundle-shape keys such as state.bundle_has_assistant included); the first passing entry replaces 'pointer' in that bundle.",
+      "items": {
+        "type": "object",
+        "required": [
+          "pointer",
+          "applies_when"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applies_when": {
+            "type": "object",
+            "minProperties": 1
+          }
+        }
+      }
+    },
+    "provides_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provides_substitutions": {
+      "type": "array",
+      "description": "Capability-supplied substitution tokens. Each entry registers a `{{token}}` whose value is computed by calling `source_callable` (a no-arg dotted import path) once per compose and formatting the result via `formatter` (or a default formatter).",
+      "items": {
+        "type": "object",
+        "required": [
+          "token",
+          "source_callable"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_:]*$"
+          },
+          "source_callable": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)+$"
+          },
+          "formatter": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "max_words": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "startup_contract": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^startup_step\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "startup_step.call_comm_get_brief",
+              "startup_step.call_workflow_get_status",
+              "startup_step.inspect_target_nodes",
+              "startup_step.read_target_nodes",
+              "startup_step.read_target_sections",
+              "startup_step.review_open_prenodes"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^startup_step\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "startup_step.call_comm_get_brief",
+                  "startup_step.call_workflow_get_status",
+                  "startup_step.inspect_target_nodes",
+                  "startup_step.read_target_nodes",
+                  "startup_step.read_target_sections",
+                  "startup_step.review_open_prenodes"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "startup_conduct": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^behavior_rule\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "behavior_rule.act_on_curated_status_first",
+              "behavior_rule.adhoc_dependencies_allowed",
+              "behavior_rule.adhoc_dependencies_restricted",
+              "behavior_rule.agent_target_edit_gate",
+              "behavior_rule.analyst_report_shape",
+              "behavior_rule.artifact_final_pass",
+              "behavior_rule.assess_current_facts_before_replying",
+              "behavior_rule.assistant_fill_helper",
+              "behavior_rule.audit_verification_not_theater",
+              "behavior_rule.author_owns_target_prenodes",
+              "behavior_rule.author_report_contents",
+              "behavior_rule.batch_registrations",
+              "behavior_rule.boundary_context_hygiene",
+              "behavior_rule.boundary_directories",
+              "behavior_rule.boundary_dispatch_gates",
+              "behavior_rule.boundary_graph_entry",
+              "behavior_rule.build_on_established_nodes_not_reprove",
+              "behavior_rule.build_on_prior_digests",
+              "behavior_rule.build_on_shared_working_directory",
+              "behavior_rule.calculator_axioms_no_speculation",
+              "behavior_rule.calculator_dual_deliverable",
+              "behavior_rule.candidate_sources",
+              "behavior_rule.citation_format",
+              "behavior_rule.cite_judgment_inputs",
+              "behavior_rule.cluster_by_coherent_subgraph",
+              "behavior_rule.coder_axioms_no_speculation",
+              "behavior_rule.codex_long_waits",
+              "behavior_rule.codex_no_full_context_forks",
+              "behavior_rule.codex_no_progress_mail",
+              "behavior_rule.critic_adversarial_mandate",
+              "behavior_rule.critic_anti_rubber_stamping_xref",
+              "behavior_rule.critic_attack_vectors",
+              "behavior_rule.critic_audit_calculator_no_speculation",
+              "behavior_rule.critic_audit_coder_no_speculation",
+              "behavior_rule.critic_audit_writer_no_speculation",
+              "behavior_rule.critic_faithful_labelling_audit",
+              "behavior_rule.critic_feedback_is_adversarial_input",
+              "behavior_rule.critic_report_contents",
+              "behavior_rule.critic_skip_already_approved",
+              "behavior_rule.critic_source_discipline",
+              "behavior_rule.curator_node_granularity",
+              "behavior_rule.curator_repair_surgery",
+              "behavior_rule.digester_do_not_build_upon_sources",
+              "behavior_rule.digester_source_speculation",
+              "behavior_rule.draft_from_verified_sources",
+              "behavior_rule.escalate_on_unbounded_work",
+              "behavior_rule.exercise_code_and_validate",
+              "behavior_rule.fail_fast_and_loud",
+              "behavior_rule.finding_on_prenode_reproving_established_node",
+              "behavior_rule.finding_on_round_narrative_in_artifact",
+              "behavior_rule.graph_math_only",
+              "behavior_rule.grill_before_committing",
+              "behavior_rule.ground_in_sources_by_precedence",
+              "behavior_rule.instruments_earn_their_place",
+              "behavior_rule.judge_target_completion",
+              "behavior_rule.judgment_contents",
+              "behavior_rule.literature_directory",
+              "behavior_rule.llm_suggestion_must_be_verified",
+              "behavior_rule.mathematica_sandbox_escalation",
+              "behavior_rule.mirror_run_scope_to_code_critic",
+              "behavior_rule.never_assume_libraries_loaded",
+              "behavior_rule.note_findings_in_report",
+              "behavior_rule.plan_or_decompose_when_stages_absent",
+              "behavior_rule.prenode_queue_curation",
+              "behavior_rule.read_your_verdicts",
+              "behavior_rule.report_checklist_discipline",
+              "behavior_rule.review_node",
+              "behavior_rule.reviewer_cone_dispatch",
+              "behavior_rule.search_economy",
+              "behavior_rule.settings_mechanics",
+              "behavior_rule.source_preference",
+              "behavior_rule.strategic_review_recommend_user_decides",
+              "behavior_rule.surface_blockers_and_decisions_to_user",
+              "behavior_rule.target_required_for_review_loops",
+              "behavior_rule.verify_tex_health_each_turn",
+              "behavior_rule.working_directory_discipline",
+              "behavior_rule.write_evidence_into_record_dir",
+              "behavior_rule.write_math_in_latex",
+              "behavior_rule.write_math_in_latex_in_text_fields",
+              "behavior_rule.write_report_last",
+              "behavior_rule.write_up_directory"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^behavior_rule\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "behavior_rule.act_on_curated_status_first",
+                  "behavior_rule.adhoc_dependencies_allowed",
+                  "behavior_rule.adhoc_dependencies_restricted",
+                  "behavior_rule.agent_target_edit_gate",
+                  "behavior_rule.analyst_report_shape",
+                  "behavior_rule.artifact_final_pass",
+                  "behavior_rule.assess_current_facts_before_replying",
+                  "behavior_rule.assistant_fill_helper",
+                  "behavior_rule.audit_verification_not_theater",
+                  "behavior_rule.author_owns_target_prenodes",
+                  "behavior_rule.author_report_contents",
+                  "behavior_rule.batch_registrations",
+                  "behavior_rule.boundary_context_hygiene",
+                  "behavior_rule.boundary_directories",
+                  "behavior_rule.boundary_dispatch_gates",
+                  "behavior_rule.boundary_graph_entry",
+                  "behavior_rule.build_on_established_nodes_not_reprove",
+                  "behavior_rule.build_on_prior_digests",
+                  "behavior_rule.build_on_shared_working_directory",
+                  "behavior_rule.calculator_axioms_no_speculation",
+                  "behavior_rule.calculator_dual_deliverable",
+                  "behavior_rule.candidate_sources",
+                  "behavior_rule.citation_format",
+                  "behavior_rule.cite_judgment_inputs",
+                  "behavior_rule.cluster_by_coherent_subgraph",
+                  "behavior_rule.coder_axioms_no_speculation",
+                  "behavior_rule.codex_long_waits",
+                  "behavior_rule.codex_no_full_context_forks",
+                  "behavior_rule.codex_no_progress_mail",
+                  "behavior_rule.critic_adversarial_mandate",
+                  "behavior_rule.critic_anti_rubber_stamping_xref",
+                  "behavior_rule.critic_attack_vectors",
+                  "behavior_rule.critic_audit_calculator_no_speculation",
+                  "behavior_rule.critic_audit_coder_no_speculation",
+                  "behavior_rule.critic_audit_writer_no_speculation",
+                  "behavior_rule.critic_faithful_labelling_audit",
+                  "behavior_rule.critic_feedback_is_adversarial_input",
+                  "behavior_rule.critic_report_contents",
+                  "behavior_rule.critic_skip_already_approved",
+                  "behavior_rule.critic_source_discipline",
+                  "behavior_rule.curator_node_granularity",
+                  "behavior_rule.curator_repair_surgery",
+                  "behavior_rule.digester_do_not_build_upon_sources",
+                  "behavior_rule.digester_source_speculation",
+                  "behavior_rule.draft_from_verified_sources",
+                  "behavior_rule.escalate_on_unbounded_work",
+                  "behavior_rule.exercise_code_and_validate",
+                  "behavior_rule.fail_fast_and_loud",
+                  "behavior_rule.finding_on_prenode_reproving_established_node",
+                  "behavior_rule.finding_on_round_narrative_in_artifact",
+                  "behavior_rule.graph_math_only",
+                  "behavior_rule.grill_before_committing",
+                  "behavior_rule.ground_in_sources_by_precedence",
+                  "behavior_rule.instruments_earn_their_place",
+                  "behavior_rule.judge_target_completion",
+                  "behavior_rule.judgment_contents",
+                  "behavior_rule.literature_directory",
+                  "behavior_rule.llm_suggestion_must_be_verified",
+                  "behavior_rule.mathematica_sandbox_escalation",
+                  "behavior_rule.mirror_run_scope_to_code_critic",
+                  "behavior_rule.never_assume_libraries_loaded",
+                  "behavior_rule.note_findings_in_report",
+                  "behavior_rule.plan_or_decompose_when_stages_absent",
+                  "behavior_rule.prenode_queue_curation",
+                  "behavior_rule.read_your_verdicts",
+                  "behavior_rule.report_checklist_discipline",
+                  "behavior_rule.review_node",
+                  "behavior_rule.reviewer_cone_dispatch",
+                  "behavior_rule.search_economy",
+                  "behavior_rule.settings_mechanics",
+                  "behavior_rule.source_preference",
+                  "behavior_rule.strategic_review_recommend_user_decides",
+                  "behavior_rule.surface_blockers_and_decisions_to_user",
+                  "behavior_rule.target_required_for_review_loops",
+                  "behavior_rule.verify_tex_health_each_turn",
+                  "behavior_rule.working_directory_discipline",
+                  "behavior_rule.write_evidence_into_record_dir",
+                  "behavior_rule.write_math_in_latex",
+                  "behavior_rule.write_math_in_latex_in_text_fields",
+                  "behavior_rule.write_report_last",
+                  "behavior_rule.write_up_directory"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "v_workflow": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^v_workflow\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "v_workflow.author_v",
+              "v_workflow.coder_critic_v",
+              "v_workflow.coder_v",
+              "v_workflow.critic_v",
+              "v_workflow.digester_paper_notes",
+              "v_workflow.digester_prenode_structuring",
+              "v_workflow.digester_v",
+              "v_workflow.dispatching",
+              "v_workflow.example_form_properties",
+              "v_workflow.example_reading",
+              "v_workflow.fidelity_v",
+              "v_workflow.orchestrator_v",
+              "v_workflow.refining_directions_and_commitments",
+              "v_workflow.refining_recommendations",
+              "v_workflow.research_program",
+              "v_workflow.suggested_computational_strategies",
+              "v_workflow.target_proposal",
+              "v_workflow.verification_strategies"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^v_workflow\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "v_workflow.author_v",
+                  "v_workflow.coder_critic_v",
+                  "v_workflow.coder_v",
+                  "v_workflow.critic_v",
+                  "v_workflow.digester_paper_notes",
+                  "v_workflow.digester_prenode_structuring",
+                  "v_workflow.digester_v",
+                  "v_workflow.dispatching",
+                  "v_workflow.example_form_properties",
+                  "v_workflow.example_reading",
+                  "v_workflow.fidelity_v",
+                  "v_workflow.orchestrator_v",
+                  "v_workflow.refining_directions_and_commitments",
+                  "v_workflow.refining_recommendations",
+                  "v_workflow.research_program",
+                  "v_workflow.suggested_computational_strategies",
+                  "v_workflow.target_proposal",
+                  "v_workflow.verification_strategies"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "situations": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^situation\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "situation.active_set_disagrees",
+              "situation.active_set_incoherent",
+              "situation.auto_target",
+              "situation.blocked_or_incomplete",
+              "situation.correction_or_preference",
+              "situation.decidable_now",
+              "situation.exploration",
+              "situation.flag",
+              "situation.help_or_broken",
+              "situation.how_sessions_run",
+              "situation.literature_intake",
+              "situation.long_horizon_goal",
+              "situation.loop_blocked",
+              "situation.new_project_or_new_user",
+              "situation.node_edit",
+              "situation.prenodes_await_curation",
+              "situation.relay_needed",
+              "situation.report_bears_on_direction",
+              "situation.results_landed",
+              "situation.settings",
+              "situation.sharing",
+              "situation.subagent_died",
+              "situation.target_awaits_dispatch",
+              "situation.unplanned_target",
+              "situation.upstream_in_doubt",
+              "situation.user_gap",
+              "situation.walkthrough",
+              "situation.wide_question"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^situation\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "situation.active_set_disagrees",
+                  "situation.active_set_incoherent",
+                  "situation.auto_target",
+                  "situation.blocked_or_incomplete",
+                  "situation.correction_or_preference",
+                  "situation.decidable_now",
+                  "situation.exploration",
+                  "situation.flag",
+                  "situation.help_or_broken",
+                  "situation.how_sessions_run",
+                  "situation.literature_intake",
+                  "situation.long_horizon_goal",
+                  "situation.loop_blocked",
+                  "situation.new_project_or_new_user",
+                  "situation.node_edit",
+                  "situation.prenodes_await_curation",
+                  "situation.relay_needed",
+                  "situation.report_bears_on_direction",
+                  "situation.results_landed",
+                  "situation.settings",
+                  "situation.sharing",
+                  "situation.subagent_died",
+                  "situation.target_awaits_dispatch",
+                  "situation.unplanned_target",
+                  "situation.upstream_in_doubt",
+                  "situation.user_gap",
+                  "situation.walkthrough",
+                  "situation.wide_question"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "behavior_rules": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^behavior_rule\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "behavior_rule.act_on_curated_status_first",
+              "behavior_rule.adhoc_dependencies_allowed",
+              "behavior_rule.adhoc_dependencies_restricted",
+              "behavior_rule.agent_target_edit_gate",
+              "behavior_rule.analyst_report_shape",
+              "behavior_rule.artifact_final_pass",
+              "behavior_rule.assess_current_facts_before_replying",
+              "behavior_rule.assistant_fill_helper",
+              "behavior_rule.audit_verification_not_theater",
+              "behavior_rule.author_owns_target_prenodes",
+              "behavior_rule.author_report_contents",
+              "behavior_rule.batch_registrations",
+              "behavior_rule.boundary_context_hygiene",
+              "behavior_rule.boundary_directories",
+              "behavior_rule.boundary_dispatch_gates",
+              "behavior_rule.boundary_graph_entry",
+              "behavior_rule.build_on_established_nodes_not_reprove",
+              "behavior_rule.build_on_prior_digests",
+              "behavior_rule.build_on_shared_working_directory",
+              "behavior_rule.calculator_axioms_no_speculation",
+              "behavior_rule.calculator_dual_deliverable",
+              "behavior_rule.candidate_sources",
+              "behavior_rule.citation_format",
+              "behavior_rule.cite_judgment_inputs",
+              "behavior_rule.cluster_by_coherent_subgraph",
+              "behavior_rule.coder_axioms_no_speculation",
+              "behavior_rule.codex_long_waits",
+              "behavior_rule.codex_no_full_context_forks",
+              "behavior_rule.codex_no_progress_mail",
+              "behavior_rule.critic_adversarial_mandate",
+              "behavior_rule.critic_anti_rubber_stamping_xref",
+              "behavior_rule.critic_attack_vectors",
+              "behavior_rule.critic_audit_calculator_no_speculation",
+              "behavior_rule.critic_audit_coder_no_speculation",
+              "behavior_rule.critic_audit_writer_no_speculation",
+              "behavior_rule.critic_faithful_labelling_audit",
+              "behavior_rule.critic_feedback_is_adversarial_input",
+              "behavior_rule.critic_report_contents",
+              "behavior_rule.critic_skip_already_approved",
+              "behavior_rule.critic_source_discipline",
+              "behavior_rule.curator_node_granularity",
+              "behavior_rule.curator_repair_surgery",
+              "behavior_rule.digester_do_not_build_upon_sources",
+              "behavior_rule.digester_source_speculation",
+              "behavior_rule.draft_from_verified_sources",
+              "behavior_rule.escalate_on_unbounded_work",
+              "behavior_rule.exercise_code_and_validate",
+              "behavior_rule.fail_fast_and_loud",
+              "behavior_rule.finding_on_prenode_reproving_established_node",
+              "behavior_rule.finding_on_round_narrative_in_artifact",
+              "behavior_rule.graph_math_only",
+              "behavior_rule.grill_before_committing",
+              "behavior_rule.ground_in_sources_by_precedence",
+              "behavior_rule.instruments_earn_their_place",
+              "behavior_rule.judge_target_completion",
+              "behavior_rule.judgment_contents",
+              "behavior_rule.literature_directory",
+              "behavior_rule.llm_suggestion_must_be_verified",
+              "behavior_rule.mathematica_sandbox_escalation",
+              "behavior_rule.mirror_run_scope_to_code_critic",
+              "behavior_rule.never_assume_libraries_loaded",
+              "behavior_rule.note_findings_in_report",
+              "behavior_rule.plan_or_decompose_when_stages_absent",
+              "behavior_rule.prenode_queue_curation",
+              "behavior_rule.read_your_verdicts",
+              "behavior_rule.report_checklist_discipline",
+              "behavior_rule.review_node",
+              "behavior_rule.reviewer_cone_dispatch",
+              "behavior_rule.search_economy",
+              "behavior_rule.settings_mechanics",
+              "behavior_rule.source_preference",
+              "behavior_rule.strategic_review_recommend_user_decides",
+              "behavior_rule.surface_blockers_and_decisions_to_user",
+              "behavior_rule.target_required_for_review_loops",
+              "behavior_rule.verify_tex_health_each_turn",
+              "behavior_rule.working_directory_discipline",
+              "behavior_rule.write_evidence_into_record_dir",
+              "behavior_rule.write_math_in_latex",
+              "behavior_rule.write_math_in_latex_in_text_fields",
+              "behavior_rule.write_report_last",
+              "behavior_rule.write_up_directory"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^behavior_rule\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "behavior_rule.act_on_curated_status_first",
+                  "behavior_rule.adhoc_dependencies_allowed",
+                  "behavior_rule.adhoc_dependencies_restricted",
+                  "behavior_rule.agent_target_edit_gate",
+                  "behavior_rule.analyst_report_shape",
+                  "behavior_rule.artifact_final_pass",
+                  "behavior_rule.assess_current_facts_before_replying",
+                  "behavior_rule.assistant_fill_helper",
+                  "behavior_rule.audit_verification_not_theater",
+                  "behavior_rule.author_owns_target_prenodes",
+                  "behavior_rule.author_report_contents",
+                  "behavior_rule.batch_registrations",
+                  "behavior_rule.boundary_context_hygiene",
+                  "behavior_rule.boundary_directories",
+                  "behavior_rule.boundary_dispatch_gates",
+                  "behavior_rule.boundary_graph_entry",
+                  "behavior_rule.build_on_established_nodes_not_reprove",
+                  "behavior_rule.build_on_prior_digests",
+                  "behavior_rule.build_on_shared_working_directory",
+                  "behavior_rule.calculator_axioms_no_speculation",
+                  "behavior_rule.calculator_dual_deliverable",
+                  "behavior_rule.candidate_sources",
+                  "behavior_rule.citation_format",
+                  "behavior_rule.cite_judgment_inputs",
+                  "behavior_rule.cluster_by_coherent_subgraph",
+                  "behavior_rule.coder_axioms_no_speculation",
+                  "behavior_rule.codex_long_waits",
+                  "behavior_rule.codex_no_full_context_forks",
+                  "behavior_rule.codex_no_progress_mail",
+                  "behavior_rule.critic_adversarial_mandate",
+                  "behavior_rule.critic_anti_rubber_stamping_xref",
+                  "behavior_rule.critic_attack_vectors",
+                  "behavior_rule.critic_audit_calculator_no_speculation",
+                  "behavior_rule.critic_audit_coder_no_speculation",
+                  "behavior_rule.critic_audit_writer_no_speculation",
+                  "behavior_rule.critic_faithful_labelling_audit",
+                  "behavior_rule.critic_feedback_is_adversarial_input",
+                  "behavior_rule.critic_report_contents",
+                  "behavior_rule.critic_skip_already_approved",
+                  "behavior_rule.critic_source_discipline",
+                  "behavior_rule.curator_node_granularity",
+                  "behavior_rule.curator_repair_surgery",
+                  "behavior_rule.digester_do_not_build_upon_sources",
+                  "behavior_rule.digester_source_speculation",
+                  "behavior_rule.draft_from_verified_sources",
+                  "behavior_rule.escalate_on_unbounded_work",
+                  "behavior_rule.exercise_code_and_validate",
+                  "behavior_rule.fail_fast_and_loud",
+                  "behavior_rule.finding_on_prenode_reproving_established_node",
+                  "behavior_rule.finding_on_round_narrative_in_artifact",
+                  "behavior_rule.graph_math_only",
+                  "behavior_rule.grill_before_committing",
+                  "behavior_rule.ground_in_sources_by_precedence",
+                  "behavior_rule.instruments_earn_their_place",
+                  "behavior_rule.judge_target_completion",
+                  "behavior_rule.judgment_contents",
+                  "behavior_rule.literature_directory",
+                  "behavior_rule.llm_suggestion_must_be_verified",
+                  "behavior_rule.mathematica_sandbox_escalation",
+                  "behavior_rule.mirror_run_scope_to_code_critic",
+                  "behavior_rule.never_assume_libraries_loaded",
+                  "behavior_rule.note_findings_in_report",
+                  "behavior_rule.plan_or_decompose_when_stages_absent",
+                  "behavior_rule.prenode_queue_curation",
+                  "behavior_rule.read_your_verdicts",
+                  "behavior_rule.report_checklist_discipline",
+                  "behavior_rule.review_node",
+                  "behavior_rule.reviewer_cone_dispatch",
+                  "behavior_rule.search_economy",
+                  "behavior_rule.settings_mechanics",
+                  "behavior_rule.source_preference",
+                  "behavior_rule.strategic_review_recommend_user_decides",
+                  "behavior_rule.surface_blockers_and_decisions_to_user",
+                  "behavior_rule.target_required_for_review_loops",
+                  "behavior_rule.verify_tex_health_each_turn",
+                  "behavior_rule.working_directory_discipline",
+                  "behavior_rule.write_evidence_into_record_dir",
+                  "behavior_rule.write_math_in_latex",
+                  "behavior_rule.write_math_in_latex_in_text_fields",
+                  "behavior_rule.write_report_last",
+                  "behavior_rule.write_up_directory"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^(behavior_rule\\.|failure_mode\\.)[a-z][a-z0-9_]*$",
+            "enum": [
+              "behavior_rule.act_on_curated_status_first",
+              "behavior_rule.adhoc_dependencies_allowed",
+              "behavior_rule.adhoc_dependencies_restricted",
+              "behavior_rule.agent_target_edit_gate",
+              "behavior_rule.analyst_report_shape",
+              "behavior_rule.artifact_final_pass",
+              "behavior_rule.assess_current_facts_before_replying",
+              "behavior_rule.assistant_fill_helper",
+              "behavior_rule.audit_verification_not_theater",
+              "behavior_rule.author_owns_target_prenodes",
+              "behavior_rule.author_report_contents",
+              "behavior_rule.batch_registrations",
+              "behavior_rule.boundary_context_hygiene",
+              "behavior_rule.boundary_directories",
+              "behavior_rule.boundary_dispatch_gates",
+              "behavior_rule.boundary_graph_entry",
+              "behavior_rule.build_on_established_nodes_not_reprove",
+              "behavior_rule.build_on_prior_digests",
+              "behavior_rule.build_on_shared_working_directory",
+              "behavior_rule.calculator_axioms_no_speculation",
+              "behavior_rule.calculator_dual_deliverable",
+              "behavior_rule.candidate_sources",
+              "behavior_rule.citation_format",
+              "behavior_rule.cite_judgment_inputs",
+              "behavior_rule.cluster_by_coherent_subgraph",
+              "behavior_rule.coder_axioms_no_speculation",
+              "behavior_rule.codex_long_waits",
+              "behavior_rule.codex_no_full_context_forks",
+              "behavior_rule.codex_no_progress_mail",
+              "behavior_rule.critic_adversarial_mandate",
+              "behavior_rule.critic_anti_rubber_stamping_xref",
+              "behavior_rule.critic_attack_vectors",
+              "behavior_rule.critic_audit_calculator_no_speculation",
+              "behavior_rule.critic_audit_coder_no_speculation",
+              "behavior_rule.critic_audit_writer_no_speculation",
+              "behavior_rule.critic_faithful_labelling_audit",
+              "behavior_rule.critic_feedback_is_adversarial_input",
+              "behavior_rule.critic_report_contents",
+              "behavior_rule.critic_skip_already_approved",
+              "behavior_rule.critic_source_discipline",
+              "behavior_rule.curator_node_granularity",
+              "behavior_rule.curator_repair_surgery",
+              "behavior_rule.digester_do_not_build_upon_sources",
+              "behavior_rule.digester_source_speculation",
+              "behavior_rule.draft_from_verified_sources",
+              "behavior_rule.escalate_on_unbounded_work",
+              "behavior_rule.exercise_code_and_validate",
+              "behavior_rule.fail_fast_and_loud",
+              "behavior_rule.finding_on_prenode_reproving_established_node",
+              "behavior_rule.finding_on_round_narrative_in_artifact",
+              "behavior_rule.graph_math_only",
+              "behavior_rule.grill_before_committing",
+              "behavior_rule.ground_in_sources_by_precedence",
+              "behavior_rule.instruments_earn_their_place",
+              "behavior_rule.judge_target_completion",
+              "behavior_rule.judgment_contents",
+              "behavior_rule.literature_directory",
+              "behavior_rule.llm_suggestion_must_be_verified",
+              "behavior_rule.mathematica_sandbox_escalation",
+              "behavior_rule.mirror_run_scope_to_code_critic",
+              "behavior_rule.never_assume_libraries_loaded",
+              "behavior_rule.note_findings_in_report",
+              "behavior_rule.plan_or_decompose_when_stages_absent",
+              "behavior_rule.prenode_queue_curation",
+              "behavior_rule.read_your_verdicts",
+              "behavior_rule.report_checklist_discipline",
+              "behavior_rule.review_node",
+              "behavior_rule.reviewer_cone_dispatch",
+              "behavior_rule.search_economy",
+              "behavior_rule.settings_mechanics",
+              "behavior_rule.source_preference",
+              "behavior_rule.strategic_review_recommend_user_decides",
+              "behavior_rule.surface_blockers_and_decisions_to_user",
+              "behavior_rule.target_required_for_review_loops",
+              "behavior_rule.verify_tex_health_each_turn",
+              "behavior_rule.working_directory_discipline",
+              "behavior_rule.write_evidence_into_record_dir",
+              "behavior_rule.write_math_in_latex",
+              "behavior_rule.write_math_in_latex_in_text_fields",
+              "behavior_rule.write_report_last",
+              "behavior_rule.write_up_directory",
+              "failure_mode.accept_calculation_without_taxonomy_checks",
+              "failure_mode.accept_code_without_taxonomy_checks",
+              "failure_mode.accept_writeup_without_taxonomy_checks",
+              "failure_mode.add_unbudgeted_instrument",
+              "failure_mode.alter_code_instead_of_reporting",
+              "failure_mode.alter_content_instead_of_handing_back",
+              "failure_mode.alter_section_instead_of_reporting",
+              "failure_mode.approve_laundered_source_claim",
+              "failure_mode.assemble_unapproved_or_unresolved",
+              "failure_mode.author_cluster_without_grounding",
+              "failure_mode.bypass_mcp_or_daemon_tools",
+              "failure_mode.continue_past_failure",
+              "failure_mode.correct_all_displayed_decompositions",
+              "failure_mode.draft_unsourced_claim",
+              "failure_mode.emit_prenode_without_dependencies",
+              "failure_mode.emit_prenode_without_paper_references",
+              "failure_mode.emit_superseding_content",
+              "failure_mode.fake_or_circular_cross_check",
+              "failure_mode.fix_reviewed_nodes",
+              "failure_mode.hardcode_results",
+              "failure_mode.hedge_over_missing_derivation",
+              "failure_mode.inflate_inherited_confidence",
+              "failure_mode.install_outside_project_venv",
+              "failure_mode.launder_unverified_source_claims",
+              "failure_mode.leave_approved_prenode_unpromoted",
+              "failure_mode.leave_internal_refs_in_output",
+              "failure_mode.leave_scoped_node_unjudged",
+              "failure_mode.leave_scoped_prenode_unjudged",
+              "failure_mode.make_forward_research_progress_reviewer",
+              "failure_mode.modify_author_working_directory",
+              "failure_mode.paste_apply_critic_suggested_diff",
+              "failure_mode.promote_graph_status_directly",
+              "failure_mode.reassess_handed_axioms",
+              "failure_mode.register_unprefixed_llm_suggestion",
+              "failure_mode.register_unverified_llm_suggestion",
+              "failure_mode.run_unverified_equation",
+              "failure_mode.ship_unvalidated_remote_code",
+              "failure_mode.silently_continue_from_flagged_inputs",
+              "failure_mode.skip_code_cross_validation",
+              "failure_mode.skip_cross_validation",
+              "failure_mode.skip_tex_health_verification",
+              "failure_mode.treat_prenode_dependencies_as_final_without_checking",
+              "failure_mode.treat_target_as_graph_truth",
+              "failure_mode.uncomputed_variable_in_answer",
+              "failure_mode.unjustified_parameter",
+              "failure_mode.write_state_files_directly"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(behavior_rule\\.|failure_mode\\.)[a-z][a-z0-9_]*$",
+                "enum": [
+                  "behavior_rule.act_on_curated_status_first",
+                  "behavior_rule.adhoc_dependencies_allowed",
+                  "behavior_rule.adhoc_dependencies_restricted",
+                  "behavior_rule.agent_target_edit_gate",
+                  "behavior_rule.analyst_report_shape",
+                  "behavior_rule.artifact_final_pass",
+                  "behavior_rule.assess_current_facts_before_replying",
+                  "behavior_rule.assistant_fill_helper",
+                  "behavior_rule.audit_verification_not_theater",
+                  "behavior_rule.author_owns_target_prenodes",
+                  "behavior_rule.author_report_contents",
+                  "behavior_rule.batch_registrations",
+                  "behavior_rule.boundary_context_hygiene",
+                  "behavior_rule.boundary_directories",
+                  "behavior_rule.boundary_dispatch_gates",
+                  "behavior_rule.boundary_graph_entry",
+                  "behavior_rule.build_on_established_nodes_not_reprove",
+                  "behavior_rule.build_on_prior_digests",
+                  "behavior_rule.build_on_shared_working_directory",
+                  "behavior_rule.calculator_axioms_no_speculation",
+                  "behavior_rule.calculator_dual_deliverable",
+                  "behavior_rule.candidate_sources",
+                  "behavior_rule.citation_format",
+                  "behavior_rule.cite_judgment_inputs",
+                  "behavior_rule.cluster_by_coherent_subgraph",
+                  "behavior_rule.coder_axioms_no_speculation",
+                  "behavior_rule.codex_long_waits",
+                  "behavior_rule.codex_no_full_context_forks",
+                  "behavior_rule.codex_no_progress_mail",
+                  "behavior_rule.critic_adversarial_mandate",
+                  "behavior_rule.critic_anti_rubber_stamping_xref",
+                  "behavior_rule.critic_attack_vectors",
+                  "behavior_rule.critic_audit_calculator_no_speculation",
+                  "behavior_rule.critic_audit_coder_no_speculation",
+                  "behavior_rule.critic_audit_writer_no_speculation",
+                  "behavior_rule.critic_faithful_labelling_audit",
+                  "behavior_rule.critic_feedback_is_adversarial_input",
+                  "behavior_rule.critic_report_contents",
+                  "behavior_rule.critic_skip_already_approved",
+                  "behavior_rule.critic_source_discipline",
+                  "behavior_rule.curator_node_granularity",
+                  "behavior_rule.curator_repair_surgery",
+                  "behavior_rule.digester_do_not_build_upon_sources",
+                  "behavior_rule.digester_source_speculation",
+                  "behavior_rule.draft_from_verified_sources",
+                  "behavior_rule.escalate_on_unbounded_work",
+                  "behavior_rule.exercise_code_and_validate",
+                  "behavior_rule.fail_fast_and_loud",
+                  "behavior_rule.finding_on_prenode_reproving_established_node",
+                  "behavior_rule.finding_on_round_narrative_in_artifact",
+                  "behavior_rule.graph_math_only",
+                  "behavior_rule.grill_before_committing",
+                  "behavior_rule.ground_in_sources_by_precedence",
+                  "behavior_rule.instruments_earn_their_place",
+                  "behavior_rule.judge_target_completion",
+                  "behavior_rule.judgment_contents",
+                  "behavior_rule.literature_directory",
+                  "behavior_rule.llm_suggestion_must_be_verified",
+                  "behavior_rule.mathematica_sandbox_escalation",
+                  "behavior_rule.mirror_run_scope_to_code_critic",
+                  "behavior_rule.never_assume_libraries_loaded",
+                  "behavior_rule.note_findings_in_report",
+                  "behavior_rule.plan_or_decompose_when_stages_absent",
+                  "behavior_rule.prenode_queue_curation",
+                  "behavior_rule.read_your_verdicts",
+                  "behavior_rule.report_checklist_discipline",
+                  "behavior_rule.review_node",
+                  "behavior_rule.reviewer_cone_dispatch",
+                  "behavior_rule.search_economy",
+                  "behavior_rule.settings_mechanics",
+                  "behavior_rule.source_preference",
+                  "behavior_rule.strategic_review_recommend_user_decides",
+                  "behavior_rule.surface_blockers_and_decisions_to_user",
+                  "behavior_rule.target_required_for_review_loops",
+                  "behavior_rule.verify_tex_health_each_turn",
+                  "behavior_rule.working_directory_discipline",
+                  "behavior_rule.write_evidence_into_record_dir",
+                  "behavior_rule.write_math_in_latex",
+                  "behavior_rule.write_math_in_latex_in_text_fields",
+                  "behavior_rule.write_report_last",
+                  "behavior_rule.write_up_directory",
+                  "failure_mode.accept_calculation_without_taxonomy_checks",
+                  "failure_mode.accept_code_without_taxonomy_checks",
+                  "failure_mode.accept_writeup_without_taxonomy_checks",
+                  "failure_mode.add_unbudgeted_instrument",
+                  "failure_mode.alter_code_instead_of_reporting",
+                  "failure_mode.alter_content_instead_of_handing_back",
+                  "failure_mode.alter_section_instead_of_reporting",
+                  "failure_mode.approve_laundered_source_claim",
+                  "failure_mode.assemble_unapproved_or_unresolved",
+                  "failure_mode.author_cluster_without_grounding",
+                  "failure_mode.bypass_mcp_or_daemon_tools",
+                  "failure_mode.continue_past_failure",
+                  "failure_mode.correct_all_displayed_decompositions",
+                  "failure_mode.draft_unsourced_claim",
+                  "failure_mode.emit_prenode_without_dependencies",
+                  "failure_mode.emit_prenode_without_paper_references",
+                  "failure_mode.emit_superseding_content",
+                  "failure_mode.fake_or_circular_cross_check",
+                  "failure_mode.fix_reviewed_nodes",
+                  "failure_mode.hardcode_results",
+                  "failure_mode.hedge_over_missing_derivation",
+                  "failure_mode.inflate_inherited_confidence",
+                  "failure_mode.install_outside_project_venv",
+                  "failure_mode.launder_unverified_source_claims",
+                  "failure_mode.leave_approved_prenode_unpromoted",
+                  "failure_mode.leave_internal_refs_in_output",
+                  "failure_mode.leave_scoped_node_unjudged",
+                  "failure_mode.leave_scoped_prenode_unjudged",
+                  "failure_mode.make_forward_research_progress_reviewer",
+                  "failure_mode.modify_author_working_directory",
+                  "failure_mode.paste_apply_critic_suggested_diff",
+                  "failure_mode.promote_graph_status_directly",
+                  "failure_mode.reassess_handed_axioms",
+                  "failure_mode.register_unprefixed_llm_suggestion",
+                  "failure_mode.register_unverified_llm_suggestion",
+                  "failure_mode.run_unverified_equation",
+                  "failure_mode.ship_unvalidated_remote_code",
+                  "failure_mode.silently_continue_from_flagged_inputs",
+                  "failure_mode.skip_code_cross_validation",
+                  "failure_mode.skip_cross_validation",
+                  "failure_mode.skip_tex_health_verification",
+                  "failure_mode.treat_prenode_dependencies_as_final_without_checking",
+                  "failure_mode.treat_target_as_graph_truth",
+                  "failure_mode.uncomputed_variable_in_answer",
+                  "failure_mode.unjustified_parameter",
+                  "failure_mode.write_state_files_directly"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "failure_modes": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^failure_mode\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "failure_mode.accept_calculation_without_taxonomy_checks",
+              "failure_mode.accept_code_without_taxonomy_checks",
+              "failure_mode.accept_writeup_without_taxonomy_checks",
+              "failure_mode.add_unbudgeted_instrument",
+              "failure_mode.alter_code_instead_of_reporting",
+              "failure_mode.alter_content_instead_of_handing_back",
+              "failure_mode.alter_section_instead_of_reporting",
+              "failure_mode.approve_laundered_source_claim",
+              "failure_mode.assemble_unapproved_or_unresolved",
+              "failure_mode.author_cluster_without_grounding",
+              "failure_mode.bypass_mcp_or_daemon_tools",
+              "failure_mode.continue_past_failure",
+              "failure_mode.correct_all_displayed_decompositions",
+              "failure_mode.draft_unsourced_claim",
+              "failure_mode.emit_prenode_without_dependencies",
+              "failure_mode.emit_prenode_without_paper_references",
+              "failure_mode.emit_superseding_content",
+              "failure_mode.fake_or_circular_cross_check",
+              "failure_mode.fix_reviewed_nodes",
+              "failure_mode.hardcode_results",
+              "failure_mode.hedge_over_missing_derivation",
+              "failure_mode.inflate_inherited_confidence",
+              "failure_mode.install_outside_project_venv",
+              "failure_mode.launder_unverified_source_claims",
+              "failure_mode.leave_approved_prenode_unpromoted",
+              "failure_mode.leave_internal_refs_in_output",
+              "failure_mode.leave_scoped_node_unjudged",
+              "failure_mode.leave_scoped_prenode_unjudged",
+              "failure_mode.make_forward_research_progress_reviewer",
+              "failure_mode.modify_author_working_directory",
+              "failure_mode.paste_apply_critic_suggested_diff",
+              "failure_mode.promote_graph_status_directly",
+              "failure_mode.reassess_handed_axioms",
+              "failure_mode.register_unprefixed_llm_suggestion",
+              "failure_mode.register_unverified_llm_suggestion",
+              "failure_mode.run_unverified_equation",
+              "failure_mode.ship_unvalidated_remote_code",
+              "failure_mode.silently_continue_from_flagged_inputs",
+              "failure_mode.skip_code_cross_validation",
+              "failure_mode.skip_cross_validation",
+              "failure_mode.skip_tex_health_verification",
+              "failure_mode.treat_prenode_dependencies_as_final_without_checking",
+              "failure_mode.treat_target_as_graph_truth",
+              "failure_mode.uncomputed_variable_in_answer",
+              "failure_mode.unjustified_parameter",
+              "failure_mode.write_state_files_directly"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^failure_mode\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "failure_mode.accept_calculation_without_taxonomy_checks",
+                  "failure_mode.accept_code_without_taxonomy_checks",
+                  "failure_mode.accept_writeup_without_taxonomy_checks",
+                  "failure_mode.add_unbudgeted_instrument",
+                  "failure_mode.alter_code_instead_of_reporting",
+                  "failure_mode.alter_content_instead_of_handing_back",
+                  "failure_mode.alter_section_instead_of_reporting",
+                  "failure_mode.approve_laundered_source_claim",
+                  "failure_mode.assemble_unapproved_or_unresolved",
+                  "failure_mode.author_cluster_without_grounding",
+                  "failure_mode.bypass_mcp_or_daemon_tools",
+                  "failure_mode.continue_past_failure",
+                  "failure_mode.correct_all_displayed_decompositions",
+                  "failure_mode.draft_unsourced_claim",
+                  "failure_mode.emit_prenode_without_dependencies",
+                  "failure_mode.emit_prenode_without_paper_references",
+                  "failure_mode.emit_superseding_content",
+                  "failure_mode.fake_or_circular_cross_check",
+                  "failure_mode.fix_reviewed_nodes",
+                  "failure_mode.hardcode_results",
+                  "failure_mode.hedge_over_missing_derivation",
+                  "failure_mode.inflate_inherited_confidence",
+                  "failure_mode.install_outside_project_venv",
+                  "failure_mode.launder_unverified_source_claims",
+                  "failure_mode.leave_approved_prenode_unpromoted",
+                  "failure_mode.leave_internal_refs_in_output",
+                  "failure_mode.leave_scoped_node_unjudged",
+                  "failure_mode.leave_scoped_prenode_unjudged",
+                  "failure_mode.make_forward_research_progress_reviewer",
+                  "failure_mode.modify_author_working_directory",
+                  "failure_mode.paste_apply_critic_suggested_diff",
+                  "failure_mode.promote_graph_status_directly",
+                  "failure_mode.reassess_handed_axioms",
+                  "failure_mode.register_unprefixed_llm_suggestion",
+                  "failure_mode.register_unverified_llm_suggestion",
+                  "failure_mode.run_unverified_equation",
+                  "failure_mode.ship_unvalidated_remote_code",
+                  "failure_mode.silently_continue_from_flagged_inputs",
+                  "failure_mode.skip_code_cross_validation",
+                  "failure_mode.skip_cross_validation",
+                  "failure_mode.skip_tex_health_verification",
+                  "failure_mode.treat_prenode_dependencies_as_final_without_checking",
+                  "failure_mode.treat_target_as_graph_truth",
+                  "failure_mode.uncomputed_variable_in_answer",
+                  "failure_mode.unjustified_parameter",
+                  "failure_mode.write_state_files_directly"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "reference": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^(behavior_rule\\.|v_workflow\\.)[a-z][a-z0-9_]*$",
+            "enum": [
+              "behavior_rule.act_on_curated_status_first",
+              "behavior_rule.adhoc_dependencies_allowed",
+              "behavior_rule.adhoc_dependencies_restricted",
+              "behavior_rule.agent_target_edit_gate",
+              "behavior_rule.analyst_report_shape",
+              "behavior_rule.artifact_final_pass",
+              "behavior_rule.assess_current_facts_before_replying",
+              "behavior_rule.assistant_fill_helper",
+              "behavior_rule.audit_verification_not_theater",
+              "behavior_rule.author_owns_target_prenodes",
+              "behavior_rule.author_report_contents",
+              "behavior_rule.batch_registrations",
+              "behavior_rule.boundary_context_hygiene",
+              "behavior_rule.boundary_directories",
+              "behavior_rule.boundary_dispatch_gates",
+              "behavior_rule.boundary_graph_entry",
+              "behavior_rule.build_on_established_nodes_not_reprove",
+              "behavior_rule.build_on_prior_digests",
+              "behavior_rule.build_on_shared_working_directory",
+              "behavior_rule.calculator_axioms_no_speculation",
+              "behavior_rule.calculator_dual_deliverable",
+              "behavior_rule.candidate_sources",
+              "behavior_rule.citation_format",
+              "behavior_rule.cite_judgment_inputs",
+              "behavior_rule.cluster_by_coherent_subgraph",
+              "behavior_rule.coder_axioms_no_speculation",
+              "behavior_rule.codex_long_waits",
+              "behavior_rule.codex_no_full_context_forks",
+              "behavior_rule.codex_no_progress_mail",
+              "behavior_rule.critic_adversarial_mandate",
+              "behavior_rule.critic_anti_rubber_stamping_xref",
+              "behavior_rule.critic_attack_vectors",
+              "behavior_rule.critic_audit_calculator_no_speculation",
+              "behavior_rule.critic_audit_coder_no_speculation",
+              "behavior_rule.critic_audit_writer_no_speculation",
+              "behavior_rule.critic_faithful_labelling_audit",
+              "behavior_rule.critic_feedback_is_adversarial_input",
+              "behavior_rule.critic_report_contents",
+              "behavior_rule.critic_skip_already_approved",
+              "behavior_rule.critic_source_discipline",
+              "behavior_rule.curator_node_granularity",
+              "behavior_rule.curator_repair_surgery",
+              "behavior_rule.digester_do_not_build_upon_sources",
+              "behavior_rule.digester_source_speculation",
+              "behavior_rule.draft_from_verified_sources",
+              "behavior_rule.escalate_on_unbounded_work",
+              "behavior_rule.exercise_code_and_validate",
+              "behavior_rule.fail_fast_and_loud",
+              "behavior_rule.finding_on_prenode_reproving_established_node",
+              "behavior_rule.finding_on_round_narrative_in_artifact",
+              "behavior_rule.graph_math_only",
+              "behavior_rule.grill_before_committing",
+              "behavior_rule.ground_in_sources_by_precedence",
+              "behavior_rule.instruments_earn_their_place",
+              "behavior_rule.judge_target_completion",
+              "behavior_rule.judgment_contents",
+              "behavior_rule.literature_directory",
+              "behavior_rule.llm_suggestion_must_be_verified",
+              "behavior_rule.mathematica_sandbox_escalation",
+              "behavior_rule.mirror_run_scope_to_code_critic",
+              "behavior_rule.never_assume_libraries_loaded",
+              "behavior_rule.note_findings_in_report",
+              "behavior_rule.plan_or_decompose_when_stages_absent",
+              "behavior_rule.prenode_queue_curation",
+              "behavior_rule.read_your_verdicts",
+              "behavior_rule.report_checklist_discipline",
+              "behavior_rule.review_node",
+              "behavior_rule.reviewer_cone_dispatch",
+              "behavior_rule.search_economy",
+              "behavior_rule.settings_mechanics",
+              "behavior_rule.source_preference",
+              "behavior_rule.strategic_review_recommend_user_decides",
+              "behavior_rule.surface_blockers_and_decisions_to_user",
+              "behavior_rule.target_required_for_review_loops",
+              "behavior_rule.verify_tex_health_each_turn",
+              "behavior_rule.working_directory_discipline",
+              "behavior_rule.write_evidence_into_record_dir",
+              "behavior_rule.write_math_in_latex",
+              "behavior_rule.write_math_in_latex_in_text_fields",
+              "behavior_rule.write_report_last",
+              "behavior_rule.write_up_directory",
+              "v_workflow.author_v",
+              "v_workflow.coder_critic_v",
+              "v_workflow.coder_v",
+              "v_workflow.critic_v",
+              "v_workflow.digester_paper_notes",
+              "v_workflow.digester_prenode_structuring",
+              "v_workflow.digester_v",
+              "v_workflow.dispatching",
+              "v_workflow.example_form_properties",
+              "v_workflow.example_reading",
+              "v_workflow.fidelity_v",
+              "v_workflow.orchestrator_v",
+              "v_workflow.refining_directions_and_commitments",
+              "v_workflow.refining_recommendations",
+              "v_workflow.research_program",
+              "v_workflow.suggested_computational_strategies",
+              "v_workflow.target_proposal",
+              "v_workflow.verification_strategies"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(behavior_rule\\.|v_workflow\\.)[a-z][a-z0-9_]*$",
+                "enum": [
+                  "behavior_rule.act_on_curated_status_first",
+                  "behavior_rule.adhoc_dependencies_allowed",
+                  "behavior_rule.adhoc_dependencies_restricted",
+                  "behavior_rule.agent_target_edit_gate",
+                  "behavior_rule.analyst_report_shape",
+                  "behavior_rule.artifact_final_pass",
+                  "behavior_rule.assess_current_facts_before_replying",
+                  "behavior_rule.assistant_fill_helper",
+                  "behavior_rule.audit_verification_not_theater",
+                  "behavior_rule.author_owns_target_prenodes",
+                  "behavior_rule.author_report_contents",
+                  "behavior_rule.batch_registrations",
+                  "behavior_rule.boundary_context_hygiene",
+                  "behavior_rule.boundary_directories",
+                  "behavior_rule.boundary_dispatch_gates",
+                  "behavior_rule.boundary_graph_entry",
+                  "behavior_rule.build_on_established_nodes_not_reprove",
+                  "behavior_rule.build_on_prior_digests",
+                  "behavior_rule.build_on_shared_working_directory",
+                  "behavior_rule.calculator_axioms_no_speculation",
+                  "behavior_rule.calculator_dual_deliverable",
+                  "behavior_rule.candidate_sources",
+                  "behavior_rule.citation_format",
+                  "behavior_rule.cite_judgment_inputs",
+                  "behavior_rule.cluster_by_coherent_subgraph",
+                  "behavior_rule.coder_axioms_no_speculation",
+                  "behavior_rule.codex_long_waits",
+                  "behavior_rule.codex_no_full_context_forks",
+                  "behavior_rule.codex_no_progress_mail",
+                  "behavior_rule.critic_adversarial_mandate",
+                  "behavior_rule.critic_anti_rubber_stamping_xref",
+                  "behavior_rule.critic_attack_vectors",
+                  "behavior_rule.critic_audit_calculator_no_speculation",
+                  "behavior_rule.critic_audit_coder_no_speculation",
+                  "behavior_rule.critic_audit_writer_no_speculation",
+                  "behavior_rule.critic_faithful_labelling_audit",
+                  "behavior_rule.critic_feedback_is_adversarial_input",
+                  "behavior_rule.critic_report_contents",
+                  "behavior_rule.critic_skip_already_approved",
+                  "behavior_rule.critic_source_discipline",
+                  "behavior_rule.curator_node_granularity",
+                  "behavior_rule.curator_repair_surgery",
+                  "behavior_rule.digester_do_not_build_upon_sources",
+                  "behavior_rule.digester_source_speculation",
+                  "behavior_rule.draft_from_verified_sources",
+                  "behavior_rule.escalate_on_unbounded_work",
+                  "behavior_rule.exercise_code_and_validate",
+                  "behavior_rule.fail_fast_and_loud",
+                  "behavior_rule.finding_on_prenode_reproving_established_node",
+                  "behavior_rule.finding_on_round_narrative_in_artifact",
+                  "behavior_rule.graph_math_only",
+                  "behavior_rule.grill_before_committing",
+                  "behavior_rule.ground_in_sources_by_precedence",
+                  "behavior_rule.instruments_earn_their_place",
+                  "behavior_rule.judge_target_completion",
+                  "behavior_rule.judgment_contents",
+                  "behavior_rule.literature_directory",
+                  "behavior_rule.llm_suggestion_must_be_verified",
+                  "behavior_rule.mathematica_sandbox_escalation",
+                  "behavior_rule.mirror_run_scope_to_code_critic",
+                  "behavior_rule.never_assume_libraries_loaded",
+                  "behavior_rule.note_findings_in_report",
+                  "behavior_rule.plan_or_decompose_when_stages_absent",
+                  "behavior_rule.prenode_queue_curation",
+                  "behavior_rule.read_your_verdicts",
+                  "behavior_rule.report_checklist_discipline",
+                  "behavior_rule.review_node",
+                  "behavior_rule.reviewer_cone_dispatch",
+                  "behavior_rule.search_economy",
+                  "behavior_rule.settings_mechanics",
+                  "behavior_rule.source_preference",
+                  "behavior_rule.strategic_review_recommend_user_decides",
+                  "behavior_rule.surface_blockers_and_decisions_to_user",
+                  "behavior_rule.target_required_for_review_loops",
+                  "behavior_rule.verify_tex_health_each_turn",
+                  "behavior_rule.working_directory_discipline",
+                  "behavior_rule.write_evidence_into_record_dir",
+                  "behavior_rule.write_math_in_latex",
+                  "behavior_rule.write_math_in_latex_in_text_fields",
+                  "behavior_rule.write_report_last",
+                  "behavior_rule.write_up_directory",
+                  "v_workflow.author_v",
+                  "v_workflow.coder_critic_v",
+                  "v_workflow.coder_v",
+                  "v_workflow.critic_v",
+                  "v_workflow.digester_paper_notes",
+                  "v_workflow.digester_prenode_structuring",
+                  "v_workflow.digester_v",
+                  "v_workflow.dispatching",
+                  "v_workflow.example_form_properties",
+                  "v_workflow.example_reading",
+                  "v_workflow.fidelity_v",
+                  "v_workflow.orchestrator_v",
+                  "v_workflow.refining_directions_and_commitments",
+                  "v_workflow.refining_recommendations",
+                  "v_workflow.research_program",
+                  "v_workflow.suggested_computational_strategies",
+                  "v_workflow.target_proposal",
+                  "v_workflow.verification_strategies"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "caller_passes": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^handoff_slot\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "handoff_slot.catalog_entry_references",
+              "handoff_slot.completed_report",
+              "handoff_slot.digested_paper_references",
+              "handoff_slot.durable_record_references",
+              "handoff_slot.relay_handoff",
+              "handoff_slot.unresolved_blockers"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^handoff_slot\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "handoff_slot.catalog_entry_references",
+                  "handoff_slot.completed_report",
+                  "handoff_slot.digested_paper_references",
+                  "handoff_slot.durable_record_references",
+                  "handoff_slot.relay_handoff",
+                  "handoff_slot.unresolved_blockers"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "role_returns": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^handoff_slot\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "handoff_slot.catalog_entry_references",
+              "handoff_slot.completed_report",
+              "handoff_slot.digested_paper_references",
+              "handoff_slot.durable_record_references",
+              "handoff_slot.relay_handoff",
+              "handoff_slot.unresolved_blockers"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^handoff_slot\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "handoff_slot.catalog_entry_references",
+                  "handoff_slot.completed_report",
+                  "handoff_slot.digested_paper_references",
+                  "handoff_slot.durable_record_references",
+                  "handoff_slot.relay_handoff",
+                  "handoff_slot.unresolved_blockers"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "durable_outputs": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^deliverable_kind\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "deliverable_kind.assembled_write_up",
+              "deliverable_kind.calculation_directory",
+              "deliverable_kind.cluster_graph_state",
+              "deliverable_kind.digester_prenodes",
+              "deliverable_kind.draft_resolution_actions",
+              "deliverable_kind.guidance_lessons_when_needed",
+              "deliverable_kind.literature_catalog_entries",
+              "deliverable_kind.paper_notes",
+              "deliverable_kind.prenodes",
+              "deliverable_kind.provisional_nodes_or_updates",
+              "deliverable_kind.review_judgments",
+              "deliverable_kind.runnable_code_artifact",
+              "deliverable_kind.write_up_outline",
+              "deliverable_kind.write_up_section_draft"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^deliverable_kind\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "deliverable_kind.assembled_write_up",
+                  "deliverable_kind.calculation_directory",
+                  "deliverable_kind.cluster_graph_state",
+                  "deliverable_kind.digester_prenodes",
+                  "deliverable_kind.draft_resolution_actions",
+                  "deliverable_kind.guidance_lessons_when_needed",
+                  "deliverable_kind.literature_catalog_entries",
+                  "deliverable_kind.paper_notes",
+                  "deliverable_kind.prenodes",
+                  "deliverable_kind.provisional_nodes_or_updates",
+                  "deliverable_kind.review_judgments",
+                  "deliverable_kind.runnable_code_artifact",
+                  "deliverable_kind.write_up_outline",
+                  "deliverable_kind.write_up_section_draft"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "success_criteria": {
+      "type": "array",
+      "x-openphysics-generated": "section-field",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^success_criterion\\.[a-z][a-z0-9_]*$",
+            "enum": [
+              "success_criterion.all_candidates_accounted_for",
+              "success_criterion.all_papers_accounted_for",
+              "success_criterion.all_targets_addressed",
+              "success_criterion.changed_lines_listed",
+              "success_criterion.literature_consistency_ok",
+              "success_criterion.outline_reported_for_approval",
+              "success_criterion.prenodes_backed_by_calculation_directory",
+              "success_criterion.prenodes_backed_by_code_record",
+              "success_criterion.promoted_drafts_resolved",
+              "success_criterion.question_answered_with_grounded_verdict",
+              "success_criterion.scoped_nodes_reviewed",
+              "success_criterion.section_drafted_for_brief",
+              "success_criterion.target_prenode_set_owned",
+              "success_criterion.tier_decision_justified",
+              "success_criterion.unclustered_worklist_addressed"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^success_criterion\\.[a-z][a-z0-9_]*$",
+                "enum": [
+                  "success_criterion.all_candidates_accounted_for",
+                  "success_criterion.all_papers_accounted_for",
+                  "success_criterion.all_targets_addressed",
+                  "success_criterion.changed_lines_listed",
+                  "success_criterion.literature_consistency_ok",
+                  "success_criterion.outline_reported_for_approval",
+                  "success_criterion.prenodes_backed_by_calculation_directory",
+                  "success_criterion.prenodes_backed_by_code_record",
+                  "success_criterion.promoted_drafts_resolved",
+                  "success_criterion.question_answered_with_grounded_verdict",
+                  "success_criterion.scoped_nodes_reviewed",
+                  "success_criterion.section_drafted_for_brief",
+                  "success_criterion.target_prenode_set_owned",
+                  "success_criterion.tier_decision_justified",
+                  "success_criterion.unclustered_worklist_addressed"
+                ]
+              },
+              "applies_when": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "render_as_separate_skill_file": {
+        "const": true
+      }
+    },
+    "required": [
+      "render_as_separate_skill_file"
+    ]
+  },
+  "then": {
+    "required": [
+      "skill_summary",
+      "pointer"
+    ]
+  }
+}

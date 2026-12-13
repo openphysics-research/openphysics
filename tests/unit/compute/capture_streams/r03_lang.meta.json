@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "f::t = \"x `1`\"; f::t::Spanish = \"equis `1`\"; Message[f::t::Spanish, 1]; Message[f::t, 2]; Message[f::t::es]; Message[\"text\"]; \"done\"",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

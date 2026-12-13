@@ -1,0 +1,14 @@
+{
+  "route": "-file",
+  "exit_code": 0,
+  "killed_after_seconds": null,
+  "stderr": "",
+  "program": {
+    "kind": "expression",
+    "source": "LaunchKernels[1]; ParallelEvaluate[Sin[1, 2]]; ParallelEvaluate[Print[\"sub print\"]]; ParallelEvaluate[1/0]; ParallelEvaluate[Print[\"Foo::bar: looks like a message\"]]; ParallelTable[i^2, {i, 3}]",
+    "output_form": "plain",
+    "sandboxed": true,
+    "guards": "the symbol and the path they refuse",
+    "variant": null
+  }
+}

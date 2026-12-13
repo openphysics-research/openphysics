@@ -1,0 +1,49 @@
+% Synthetic LaTeX fixture the source scan verifies and serves: the standard
+% amsmath idiom, with \nonumber, \tag and \label all exercised — including a
+% \label written BETWEEN two align rows, which binds to the FOLLOWING row.
+% Project-authored; freely redistributable as test material.
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+
+\section{Introduction}
+
+A single numbered display:
+\begin{equation}
+  E = m c^2 \label{eq:energy}
+\end{equation}
+
+A display whose printed tag is written by hand. It prints verbatim and does
+not advance the counter, so the automatic numbering below resumes at 2 rather
+than 3:
+\begin{equation}
+  \hbar = 1 \tag{1b}
+\end{equation}
+
+The counter therefore continues from where it was:
+\begin{equation}
+  p^\mu p_\mu = -m^2 \label{eq:momentum}
+\end{equation}
+
+\section{Aligned Displays}
+
+One row is unnumbered, and one label sits between two rows:
+\begin{align}
+  a &= b \\
+  \label{eq:between}
+  c &= d \\
+  e &= f \nonumber \\
+  g &= h \label{eq:onrow}
+\end{align}
+
+A starred environment numbers nothing:
+\begin{align*}
+  i &= j \\
+  k &= l
+\end{align*}
+
+\begin{multline}
+  m = n + o \\ + p \label{eq:multi}
+\end{multline}
+
+\end{document}
