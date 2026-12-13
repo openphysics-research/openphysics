@@ -13,6 +13,8 @@ OpenPhysics is an open source research environment built by and for working theo
 5. Open an empty folder in VS Code, open the OpenPhysics extension by selecting the ![the OpenPhysics icon](docs/img/ext-icon-openphysics.png) icon, and click **Set Up OpenPhysics** in the side panel.
 6. Open your provider and start your first session.
 
+![Installing OpenPhysics in VS Code: the extension installed from the Extensions view, the backend installed from the side panel, a folder opened and trusted, and the setup wizard opened with Set Up OpenPhysics](docs/img/install_v1.0.0.gif)
+
 [QUICK-START.md](QUICK-START.md) explains these steps in more detail. It guides you through the install and to a first calculation with OpenPhysics. Technical users can instead clone [this repository](https://github.com/openphysics-research/openphysics) and follow the headless track in the same document.
 
 ## What you get
