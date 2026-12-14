@@ -17,3 +17,22 @@ abstract: >-
 repository-code: "https://github.com/openphysics-research/openphysics"
 url: "https://github.com/openphysics-research/openphysics"
 license: Apache-2.0
+preferred-citation:
+  type: article
+  title: The OpenPhysics Research Environment
+  authors:
+    - family-names: Monten
+      given-names: Ruben
+      orcid: "https://orcid.org/0000-0003-3485-1543"
+    - family-names: Myers
+      given-names: Richard M.
+      orcid: "https://orcid.org/0000-0003-3687-0908"
+  year: 2026
+  month: 12
+  journal: arXiv
+  doi: 10.48550/arXiv.2612.18991
+  url: "https://arxiv.org/abs/2612.18991"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.18991"
+      description: The arXiv identifier

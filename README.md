@@ -4,6 +4,8 @@ OpenPhysics is an open source research environment built by and for working theo
 
 ![OpenPhysics in VS Code: the Graph Viewer zooming in on a result, the Assistant proposing a target in OpenCode beside the Dashboard, a paper opened in Literature, and a report opened in Communications](docs/img/tour_v1.0.0.gif)
 
+The whitepaper [The OpenPhysics Research Environment](https://inspirehep.net/literature/3241588) describes the principles and design behind OpenPhysics. To cite OpenPhysics, please cite R. Monten and R. M. Myers, "The OpenPhysics Research Environment" [arXiv:2612.18991](https://arxiv.org/abs/2612.18991).
+
 ## Install
 
 1. Install [VS Code](https://code.visualstudio.com).
