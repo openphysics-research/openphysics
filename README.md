@@ -9,7 +9,7 @@ The whitepaper [The OpenPhysics Research Environment](https://inspirehep.net/lit
 ## Install
 
 1. Install [VS Code](https://code.visualstudio.com).
-2. Install the OpenPhysics extension: open its [Marketplace page](https://marketplace.visualstudio.com/items?itemName=OpenPhysics.openphysics) and click **Install**, or open the Extensions view ![the Extensions icon](docs/img/vscode-extensions-view-icon.png) in the column of icons at the edge of the VS Code window and search "OpenPhysics".
+2. Install the OpenPhysics extension: open its [Marketplace page](https://marketplace.visualstudio.com/items?itemName=OpenPhysics.openphysics) and click **Install**, or open the Extensions view ![the Extensions icon](docs/img/vscode-extensions-view-icon.png) in the column of icons at the edge of the VS Code window and search `@id:openphysics.openphysics`.
 3. Open the OpenPhysics side panel and click **Finish installing** to install the backend.
 4. Install your AI provider and sign in: [Claude Code](https://docs.claude.com/en/docs/claude-code/ide-integrations) ![the Claude Code icon](docs/img/ext-icon-claude-code.png) or [Codex](https://developers.openai.com/codex/ide) ![the Codex icon](docs/img/ext-icon-codex.png) as VS Code extensions, or [OpenCode](https://opencode.ai/docs/) as a command-line tool in a terminal alongside VS Code.
 5. Open an empty folder in VS Code, open the OpenPhysics extension by selecting the ![the OpenPhysics icon](docs/img/ext-icon-openphysics.png) icon, and click **Set Up OpenPhysics** in the side panel.

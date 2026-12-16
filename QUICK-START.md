@@ -6,7 +6,7 @@ Fresh machine to first calculation in about 10 minutes, plus a one-time backend 
 
 1. **Install VS Code** — <https://code.visualstudio.com>.
 
-2. **Install the OpenPhysics extension.** In the Marketplace, search "OpenPhysics" and click Install.
+2. **Install the OpenPhysics extension.** In the Marketplace, search `@id:openphysics.openphysics` and click Install.
 
 3. **Finish installing.** The OpenPhysics side panel shows a **Finish installing** button, with the install location shown above it (click the pencil to change it). One click downloads and verifies the required software for the backend (a Python runtime and its libraries) into a single folder. Remove it any time with **OpenPhysics: Remove Installed Files…**.
 

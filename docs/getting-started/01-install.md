@@ -16,7 +16,7 @@ You need VS Code 1.90 or newer, a network connection for the engine download, an
 
 ## Install the extension and engine
 
-1. Open **Extensions** using the square-blocks icon ![the Extensions icon](../img/vscode-extensions-view-icon.png) in the activity bar, the column of icons at the edge of the VS Code window. Search for **OpenPhysics** and select **Install**. If you received a `.vsix` file, choose **Install from VSIX...** in the Extensions view's menu and select the file for your platform.
+1. Open **Extensions** using the square-blocks icon ![the Extensions icon](../img/vscode-extensions-view-icon.png) in the activity bar, the column of icons at the edge of the VS Code window. Search for `@id:openphysics.openphysics` and select **Install**. If you received a `.vsix` file, choose **Install from VSIX...** in the Extensions view's menu and select the file for your platform.
 2. Click the **OpenPhysics** icon in the activity bar. The side panel reads *OpenPhysics needs to finish installing before it can work.* The **Install location** line shows where the engine will go. To change it, click the pencil and pick a parent folder. OpenPhysics creates an `openphysics` folder inside it.
 3. Click **Finish installing** to download and verify the Python runtime and libraries. You can cancel the progress notification and resume from the side panel. Completed downloads are reused.
 
